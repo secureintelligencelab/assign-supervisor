@@ -1092,6 +1092,7 @@ button.sup-chip:hover{border-color:currentColor}
           <div id="sv-filters" class="sv-filters"></div>
           <div class="spacer"></div>
           <button class="btn btn-sm rm-btn" id="sv-match-btn" aria-controls="sv-match-panel" aria-expanded="false" title="Rank proposals by how well they match your research areas"><svg class="ic"><use href="#i-bolt"/></svg>Match my research</button>
+          <button class="btn btn-sm" id="sv-export-btn" title="Download these students as an Excel file"><svg class="ic"><use href="#i-download"/></svg>Download Excel</button>
           <div class="search-wrap">
             <span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span>
             <input type="text" id="sv-search" class="search-input" placeholder="Search name, ID or proposal…"/>
@@ -3255,6 +3256,7 @@ async function mountSupervisor(){
     newSearch.addEventListener('input',deb(svRefresh,150));
   }
   initSVMatch();
+  if(el('sv-export-btn')) el('sv-export-btn').onclick=openSVExport;
 
   if(canBrowseAllCampuses){
     showSVMain();
@@ -7928,6 +7930,7 @@ function svRefresh(){
   const f=(SV_FILTERS.find(x=>x[0]===svFilter)||SV_FILTERS[0])[2];
   const term=(el('sv-search')?.value||'').trim().toLowerCase();
   const list=rmApply(base.filter(f).filter(s=>!term || `${s.name} ${s.studentId} ${s.proposalTitle} ${s.proposalSummary||''}`.toLowerCase().includes(term)), base);
+  SV_LAST_LIST=list;
   renderSVTable(list, !!term || svFilter!=='all' || !!SV_MATCH);
 }
 /* ══════════════════════════════════════════════════════════
@@ -8215,6 +8218,69 @@ function rmApply(list, base){
   const pos=new Map(list.map((s,i)=>[s.id,i])), sc=s=>SV_MATCH.get(s.id)?.score||0;
   const sorted=[...list].sort((a,b)=>sc(b)-sc(a) || pos.get(a.id)-pos.get(b.id));
   return svMatch.mode==='only' ? sorted.filter(s=>SV_MATCH.has(s.id)) : sorted;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SUPERVISOR DASHBOARD — download students as Excel
+   Exports what the supervisor can already see on screen (no personal emails),
+   either the students in the current view (same campus, discipline, filter,
+   search and match order as the table) or only their own students.
+══════════════════════════════════════════════════════════ */
+let SV_LAST_LIST=[];
+function svExportRows(list, withSum){
+  const me=PROFILE?.uid, isAdm=PROFILE?.role==='admin';
+  const head=['#','Student Name','Student ID','Student Email','Campus','Discipline','Semester','Proposal Title'];
+  if(withSum) head.push('Proposal Summary');
+  head.push('Proposal Link','Status','Principal Supervisor','Co-Supervisor');
+  if(!isAdm) head.push('My Role');
+  head.push('Student Preference','Principal Allocated On');
+  if(SV_MATCH) head.push('Research Match','Matched Keywords');
+  const rows=[head];
+  list.forEach((s,i)=>{
+    const mine=s.principalSupervisorId===me, co=s.coSupervisorId===me;
+    const status=!s.principalSupervisorId?'Available':(!isAdm&&mine)?'My student':'Allocated';
+    const r=[s.slNo||i+1, s.name||'', s.studentId||'', s.email||'', CAMPUSES.find(c=>c.id===s.campus)?.name||s.campusName||'',
+      discLong(s.discipline)||'Not set', s.semesterName||SEMESTERS.find(x=>x.id===s.semester)?.name||'', s.proposalTitle||''];
+    if(withSum) r.push(s.proposalSummary||'');
+    r.push(safeUrl(s.proposalLink)||'', status, s.principalSupervisorName||'', s.coSupervisorName||'');
+    if(!isAdm) r.push(mine&&co?'Principal & co-supervisor':mine?'Principal supervisor':co?'Co-supervisor':'');
+    r.push(s.studentPreference||'', s.allocatedAt?fmtDate(s.allocatedAt):'');
+    if(SV_MATCH){ const mt=SV_MATCH.get(s.id); r.push(mt?RM_LEVEL[mt.level][0]:'No match', mt?[...mt.phrases.map(x=>x.t), ...mt.related.map(x=>'related: '+x)].join('; '):''); }
+    rows.push(r.map(v=>String(v??'')));
+  });
+  return rows;
+}
+function openSVExport(){
+  const me=PROFILE?.uid, isAdm=PROFILE?.role==='admin';
+  const view=SV_LAST_LIST||[];
+  const mineAll=svScoped().filter(s=>s.principalSupervisorId===me || s.coSupervisorId===me);
+  const m=miniModal('sv-export-modal', `${icon('i-download','ic-sm')}Students`);
+  m.querySelector('[data-mm-title]').textContent='Download students as Excel';
+  const body=m.querySelector('[data-mm-body]');
+  const viewNote=[svSemester?semesterLabel(svSemester):'', svCampus!=='all'?(CAMPUSES.find(c=>c.id===svCampus)?.name||''):'All campuses', svDisc!=='all'?discLong(svDisc):'', (SV_FILTERS.find(x=>x[0]===svFilter)||[])[1]||'', (el('sv-search')?.value||'').trim()?`search “${(el('sv-search').value||'').trim()}”`:'', SV_MATCH?'ranked by research match':''].filter(Boolean).join(' · ');
+  body.innerHTML=`<p class="modal-desc">Creates an Excel file (.xlsx) with the student, proposal and supervisor details you can see on this page.</p>
+    <label>Which students?</label>
+    <div class="plk-opts">
+      <label class="doc-opt"><input type="radio" name="svx-which" value="view" ${view.length?'checked':''} ${view.length?'':'disabled'}/> <span><strong>Students in this view (${view.length})</strong><br><span class="text-sm text-muted">${esc(viewNote)}</span></span></label>
+      ${isAdm?'':`<label class="doc-opt"><input type="radio" name="svx-which" value="mine" ${!view.length&&mineAll.length?'checked':''} ${mineAll.length?'':'disabled'}/> <span><strong>Only my students (${mineAll.length})</strong><br><span class="text-sm text-muted">Students you supervise as principal or co-supervisor${svSemester?' this semester':''}${svCampus!=='all'||svDisc!=='all'?', in the campus and discipline selected':''}.</span></span></label>`}
+    </div>
+    <label class="check-row"><input type="checkbox" id="svx-sum" checked/> <span>Include proposal summaries</span></label>
+    <div class="form-actions mt-16"><button class="btn btn-primary" id="svx-go">${icon('i-download')}Download</button><button class="btn btn-ghost" data-mm-close>Cancel</button></div>`;
+  el('svx-go').onclick=()=>{
+    const which=body.querySelector('input[name="svx-which"]:checked')?.value;
+    const list=which==='mine'?mineAll:which==='view'?view:[];
+    if(!list.length){ toast('There are no students to download','info'); return; }
+    const withSum=el('svx-sum').checked;
+    const sheets=[{name:which==='mine'?'My students':'Students', rows:svExportRows(list,withSum)}];
+    if(which==='view' && !isAdm){ const mine=list.filter(s=>s.principalSupervisorId===me || s.coSupervisorId===me); if(mine.length && mine.length<list.length) sheets.push({name:'My students',rows:svExportRows(mine,withSum)}); }
+    const day=new Date().toLocaleDateString('en-CA');
+    const name=['students', which==='mine'?'my-students':'', svSemester?safeName(semesterLabel(svSemester)):'', svCampus!=='all'?safeName(CAMPUSES.find(c=>c.id===svCampus)?.name||''):'', svDisc!=='all'?safeName(discLabel(svDisc)):'', day].filter(Boolean).join('_')+'.xlsx';
+    try{ downloadBlob(xlsxBlob(sheets), name); }
+    catch(e){ console.error('Excel export:',e); toast('Could not create the Excel file: '+(e?.message||e),'error',6000); return; }
+    m.classList.add('hidden');
+    toast(`Downloaded ${list.length} student${list.length===1?'':'s'}`,'success');
+  };
+  m.classList.remove('hidden');
 }
 
 window.svViewSummary=id=>{
