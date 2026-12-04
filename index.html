@@ -1328,7 +1328,7 @@ button.sup-chip:hover{border-color:currentColor}
                 <h3>Staff self-add links</h3>
                 <button class="btn btn-primary btn-sm" id="plk-new-btn"><svg class="ic"><use href="#i-link"/></svg>Create a staff link</button>
               </div>
-              <p class="text-sm text-muted" style="margin-top:2px;max-width:860px">For <strong>CIHE Australia internal staff</strong> (full-time, or sessional / casual). Share the link with them; whoever fills in the form is <strong>added straight to the supervisor pool</strong>, exactly as if you had added them, with <strong>no registration review</strong>. Use the public <a href="#" data-goto-tab="tab-registrations">registration form</a> for external supervisors.</p>
+              <p class="text-sm text-muted" style="margin-top:2px;max-width:860px">For <strong>CIHE Australia internal staff</strong> (full-time, or sessional / casual) in <strong>any discipline</strong> — Business, Accounting, IT or Early Childhood Education: each person ticks the discipline(s) they can supervise. Share the link with them; whoever fills in the form is <strong>added straight to the supervisor pool</strong>, exactly as if you had added them, with <strong>no registration review</strong>. Use the public <a href="#" data-goto-tab="tab-registrations">registration form</a> for external supervisors.</p>
               <div id="plk-host"><div class="text-sm text-muted mt-8">Loading…</div></div>
             </div>
           </div>
@@ -2289,6 +2289,7 @@ const ACT = {
   'pool.link.off':     {v:'closed a staff self-add link:',       c:'reg', i:'i-x', t:'danger'},
   'pool.link.on':      {v:'reopened a staff self-add link:',     c:'reg', i:'i-link'},
   'pool.link.delete':  {v:'deleted a staff self-add link:',      c:'reg', i:'i-trash', t:'danger'},
+  'pool.link.rename':  {v:'renamed a staff self-add link:',      c:'reg', i:'i-edit'},
   'pool.link.merge':   {v:'merged a staff self-add entry into',  c:'reg', i:'i-refresh'},
   'settings.edit':     {v:'changed settings',                   c:'system', i:'i-sliders'},
   'admin.promote':     {v:'made an admin:',                     c:'system', i:'i-shield'},
@@ -8935,13 +8936,14 @@ function plkRowHTML(l){
   const state = l.active===false ? '<span class="badge badge-gray">Closed</span>' : plkExpired(l) ? '<span class="badge badge-amber">Expired</span>' : '<span class="badge badge-green badge-dot">Open</span>';
   return `<div class="plk-row ${open?'':'off'}">
     <div style="min-width:0">
-      <div class="flex items-center gap-8" style="flex-wrap:wrap"><span class="fw-600">${esc(plkTitle(l))}</span>${l.label?`<span class="text-xs text-muted">${esc(PLK_FOR[l.affiliation]?.short||'')}</span>`:''}${affBadge(l.affiliation)}${state}</div>
+      <div class="flex items-center gap-8" style="flex-wrap:wrap"><span class="fw-600">${esc(plkTitle(l))}</span>${l.label?`<span class="text-xs text-muted">${esc(PLK_FOR[l.affiliation]?.short||'')}</span>`:''}${affBadge(l.affiliation)}<span class="badge badge-gray" title="Staff from any discipline can use this link; each person ticks the discipline(s) they can supervise">All disciplines</span>${state}</div>
       ${open?`<div class="link-field"><code>${esc(url)}</code><button class="btn btn-sm" data-plk="copy" data-id="${esc(l.id)}">${icon('i-copy')}Copy</button><a class="btn btn-sm btn-ghost" href="${esc(url)}" target="_blank" rel="noopener" title="Open the form as staff will see it">${icon('i-ext')}</a></div>`:''}
       <div class="plk-meta"><span>${exp?`${plkExpired(l)?'Expired':'Open until'} ${esc(fmtWhen(exp))}`:'No end date'}</span><span>Created ${esc(fmtDate(l.createdAt))}${l.createdByName?' by '+esc(l.createdByName):''}</span>${n?`<button type="button" class="read-more-btn" style="padding:0" data-plk="show" data-id="${esc(l.id)}">${n} joined — show them</button>`:'<span>Nobody has joined yet</span>'}</div>
     </div>
     <div class="plk-acts">
       ${open?`<button class="btn btn-sm" data-plk="share" data-id="${esc(l.id)}" title="Email text to send to staff">${icon('i-mail')}Email to staff</button><button class="btn btn-sm" data-plk="off" data-id="${esc(l.id)}" title="Stop anyone else using this link">${icon('i-x')}Close</button>`
             :`<button class="btn btn-sm" data-plk="on" data-id="${esc(l.id)}">${icon('i-refresh')}Reopen</button>`}
+      <button class="btn btn-sm btn-ghost" data-plk="rename" data-id="${esc(l.id)}" title="Rename this link (the name is only for you to tell links apart)" aria-label="Rename link">${icon('i-edit')}</button>
       <button class="btn btn-sm btn-ghost" data-plk="del" data-id="${esc(l.id)}" title="Delete this link (people who joined stay in the pool)" aria-label="Delete link">${icon('i-trash')}</button>
     </div></div>`;
 }
@@ -8962,6 +8964,7 @@ async function poolLinkAct(kind, l, btn){
   if(!l) return;
   if(kind==='copy') return copyText(JOIN_URL(l.id),'Staff link copied');
   if(kind==='share') return openPlkShare(l,false);
+  if(kind==='rename') return openPlkRename(l);
   if(kind==='show'){ poolLinkF=l.id; poolView='all'; POOL_CHECK.clear(); renderPool(); el('admin-pool-host')?.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   try{
     if(kind==='off'){
@@ -8993,10 +8996,11 @@ function openPoolLinkModal(pre){
   m.querySelector('[data-mm-title]').textContent='Create a staff self-add link';
   const body=m.querySelector('[data-mm-body]');
   body.innerHTML=`<p class="modal-desc">Whoever opens this link and fills in the form is <strong>added straight to the supervisor pool</strong>, with the affiliation you choose here, just as if you had added them. There is no review step, so send it only to CIHE Australia staff, for example from your work email.</p>
+    <div class="alert alert-info" style="margin:0 0 14px">Every link is open to staff in <strong>all disciplines</strong> (Business, Accounting, IT and Early Childhood Education). Each person ticks the discipline(s) they can supervise on the form, so one link can go to the whole college.</div>
     <label>Who is this link for?</label>
     <div class="plk-opts">${Object.entries(PLK_FOR).map(([k,v])=>`<label class="doc-opt"><input type="radio" name="plk-for" value="${k}" ${k===pre?'checked':''}/> <span><strong>${esc(v.short)}</strong><br><span class="text-sm text-muted">${esc(v.desc)}</span></span></label>`).join('')}</div>
     <div class="g2">
-      <div class="form-group"><label for="plk-label">Name for this link <span class="opt">(optional — helps you tell links apart)</span></label><input type="text" id="plk-label" maxlength="80" placeholder="e.g. School of IT full-time staff, Nov 2026"/></div>
+      <div class="form-group"><label for="plk-label">Name for this link <span class="opt">(optional — only helps you tell links apart; it does not limit the discipline)</span></label><input type="text" id="plk-label" maxlength="80" placeholder="e.g. All staff, Semester 1 2027"/></div>
       <div class="form-group"><label for="plk-exp">Link stays open for</label><select id="plk-exp">${PLK_EXPIRY.map(([v,l])=>`<option value="${v}" ${v==='30'?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
     </div>
     <div class="form-actions"><button class="btn btn-primary" id="plk-create">${icon('i-link')}Create link</button><button class="btn btn-ghost" data-mm-close>Cancel</button></div>`;
@@ -9022,10 +9026,32 @@ function openPoolLinkModal(pre){
   };
   m.classList.remove('hidden');
 }
+function openPlkRename(l){
+  const m=miniModal('plk-modal', `${icon('i-link','ic-sm')}Supervisor pool · staff link`);
+  m.querySelector('[data-mm-title]').textContent='Rename this link';
+  const body=m.querySelector('[data-mm-body]');
+  body.innerHTML=`<p class="modal-desc">The name only helps you tell links apart. It does not limit who can use the link: staff from <strong>any discipline</strong> can join through it. Leave it empty to show "${esc(PLK_FOR[l.affiliation]?.short||'Staff link')}".</p>
+    <div class="form-group"><label for="plk-rename">Name for this link <span class="opt">(optional)</span></label><input type="text" id="plk-rename" maxlength="80" value="${esc(l.label||'')}" placeholder="e.g. All staff, Semester 1 2027"/></div>
+    <div class="form-actions"><button class="btn btn-primary" id="plk-rename-save">${icon('i-check')}Save</button><button class="btn btn-ghost" data-mm-close>Cancel</button></div>`;
+  el('plk-rename-save').onclick=async()=>{
+    const label=el('plk-rename').value.trim().slice(0,80), b=el('plk-rename-save');
+    if(label===(l.label||'')){ m.classList.add('hidden'); return; }
+    b.disabled=true;
+    try{
+      await updateDoc(doc(db,POOL_LINK_COL,l.id),{label});
+      logAct('pool.link.rename', label||PLK_FOR[l.affiliation]?.short||'Staff link', `was "${plkTitle(l)}"`, l.id);
+      m.classList.add('hidden');
+      toast('Link renamed','success');
+      await loadPoolLinks(); renderPoolLinks();
+    }catch(e){ b.disabled=false; toast(e.code==='permission-denied'?'The database refused the change. Publish the staff-link rules (shown in the card) and try again.':'Error: '+e.message,'error',6000); }
+  };
+  m.classList.remove('hidden');
+  setTimeout(()=>el('plk-rename')?.focus(),50);
+}
 function plkEmail(l){
   const exp=tsDate(l.expiresAt), who=PLK_FOR[l.affiliation]?.long||'CIHE Australia staff';
   return {subject:'Join the CIHE Australia Master of Research supervisor pool',
-    body:`Dear colleagues,\n\nIf you would like to be considered as a supervisor for Master of Research students, please add your details to the CIHE Australia supervisor pool using this short form (about 5 minutes):\n${JOIN_URL(l.id)}\n\nThis link is for ${who}. You are added to the pool straight away — there is no separate registration form or approval step. It helps to have your research areas, your HDR supervision numbers, your ORCID / Google Scholar link and a link to your CV ready.\n\nBeing in the pool does not mean you will be asked to supervise. Supervisors are selected each semester; if you are selected, you will receive an email with your sign-in details.${exp?`\n\nThe form is open until ${fmtWhen(exp)}.`:''}\n\nKind regards,\n${myDisplayName()}`};
+    body:`Dear colleagues,\n\nIf you would like to be considered as a supervisor for Master of Research students, please add your details to the CIHE Australia supervisor pool using this short form (about 5 minutes). It is open to staff in every discipline (Business, Accounting, IT and Early Childhood Education):\n${JOIN_URL(l.id)}\n\nThis link is for ${who}. You are added to the pool straight away — there is no separate registration form or approval step. It helps to have your research areas, your HDR supervision numbers, your ORCID / Google Scholar link and a link to your CV ready.\n\nBeing in the pool does not mean you will be asked to supervise. Supervisors are selected each semester; if you are selected, you will receive an email with your sign-in details.${exp?`\n\nThe form is open until ${fmtWhen(exp)}.`:''}\n\nKind regards,\n${myDisplayName()}`};
 }
 function openPlkShare(l, fresh){
   const m=miniModal('plk-modal', `${icon('i-link','ic-sm')}Supervisor pool · staff link`);
@@ -9132,6 +9158,7 @@ async function openJoinPortal(){
   el('jn-for').innerHTML=(any
       ? `This form is for <strong>CIHE Australia staff</strong>. Please tell us below whether you are full-time or sessional / casual.`
       : `This form is for <strong>${esc(PLK_FOR[l.affiliation]?.long||'CIHE Australia staff')}</strong>. You will be recorded in the pool as <strong>${esc(affLabel(l.affiliation))}</strong>.`)
+    + ` Staff from <strong>any discipline</strong> are welcome: tick the discipline(s) you can supervise in section 2.`
     + (exp?` <span class="text-sm text-muted">The form is open until ${esc(fmtWhen(exp))}.</span>`:'');
   hide('jn-state'); show('jn-form-wrap');
   loadJoinCampuses();
