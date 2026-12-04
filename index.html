@@ -472,6 +472,20 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 /* ───────────── Supervisor workspace ───────────── */
 .sv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .sv-filters{display:flex;gap:6px;flex-wrap:wrap}
+/* Match my research */
+.rm-btn.on{border-color:var(--b-blue-bd);background:var(--primary-soft);color:var(--accent)}
+.rm-panel{padding:14px 16px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--primary-soft) 55%,transparent)}
+.rm-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.rm-head .text-sm{max-width:820px;margin-top:2px}
+.rm-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rm-row input{flex:1 1 320px;min-width:0;margin:0}
+.rm-row2{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.rm-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:5px}
+.rm-line .badge{font-size:11px}
+.rm-why{font-size:11.5px;color:var(--text2)}
+mark.rm-hl{background:color-mix(in srgb,var(--amber) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sv-table tr.rm-divider td{background:var(--bg3);color:var(--text2);font-size:12px;font-weight:600;padding:8px 14px}
+@media(max-width:760px){.rm-row .btn{flex:1 1 auto}}
 .sv-chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);font-size:12.5px;color:var(--text2);cursor:pointer;font-family:var(--font);font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
 .sv-chip:hover{color:var(--text);border-color:var(--accent)}
 .sv-chip.active{background:var(--primary-soft);border-color:var(--b-blue-bd);color:var(--accent);font-weight:600}
@@ -1077,9 +1091,33 @@ button.sup-chip:hover{border-color:currentColor}
         <div class="table-toolbar sv-tools2">
           <div id="sv-filters" class="sv-filters"></div>
           <div class="spacer"></div>
+          <button class="btn btn-sm rm-btn" id="sv-match-btn" aria-controls="sv-match-panel" aria-expanded="false" title="Rank proposals by how well they match your research areas"><svg class="ic"><use href="#i-bolt"/></svg>Match my research</button>
           <div class="search-wrap">
             <span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span>
             <input type="text" id="sv-search" class="search-input" placeholder="Search name, ID or proposal…"/>
+          </div>
+        </div>
+        <div id="sv-match-panel" class="rm-panel hidden" role="region" aria-label="Match proposals to your research">
+          <div class="rm-head">
+            <div>
+              <div class="fw-600">Find proposals that match your research</div>
+              <div class="text-sm text-muted">Type your research areas or keywords, separated by commas. Proposal titles and summaries are ranked by how closely they match, including related terms (for example, <em>AI</em> also finds <em>machine learning</em>). It is only a guide: you can still select any student.</div>
+            </div>
+            <button class="icon-btn" id="sv-match-close" title="Hide" aria-label="Hide research matching"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="rm-row">
+            <input type="text" id="sv-match-q" maxlength="1000" placeholder="e.g. cybersecurity, machine learning, consumer behaviour, early literacy" aria-label="Your research keywords"/>
+            <button class="btn btn-primary btn-sm" id="sv-match-go"><svg class="ic"><use href="#i-search"/></svg>Find matches</button>
+            <button class="btn btn-sm" id="sv-match-mine" title="Fill in the research areas from your supervisor profile"><svg class="ic"><use href="#i-user"/></svg>Use my profile</button>
+          </div>
+          <div class="rm-row2">
+            <div id="sv-match-modes" class="sv-filters">
+              <button class="sv-chip" data-rm-mode="first">Best matches first</button>
+              <button class="sv-chip" data-rm-mode="only">Only matching proposals</button>
+            </div>
+            <div id="sv-match-status" class="text-sm" aria-live="polite"></div>
+            <div class="spacer"></div>
+            <button class="read-more-btn hidden" id="sv-match-clear" style="padding:0">Clear keywords</button>
           </div>
         </div>
         <div class="tw">
@@ -3216,6 +3254,7 @@ async function mountSupervisor(){
     newSearch.value='';
     newSearch.addEventListener('input',deb(svRefresh,150));
   }
+  initSVMatch();
 
   if(canBrowseAllCampuses){
     showSVMain();
@@ -3326,7 +3365,7 @@ function renderSVStats(students){
 
 function renderSVTable(students, filtered){
   const tbody=el('students-tbody');
-  if(!students.length){ tbody.innerHTML=`<tr><td colspan="6" class="sv-empty">${icon(svCanBrowse()?'i-search':'i-eye')}<div>${!svCanBrowse()?'Students for this semester are not open to you yet — see the note above.':filtered?'No students match this view. Try another filter or clear the search.':'No students in this semester and campus yet.'}</div></td></tr>`; return; }
+  if(!students.length){ tbody.innerHTML=`<tr><td colspan="6" class="sv-empty">${icon(svCanBrowse()?'i-search':'i-eye')}<div>${!svCanBrowse()?'Students for this semester are not open to you yet — see the note above.':(SV_MATCH&&svMatch.mode==='only')?'No proposals match your keywords here. Try broader or related words, or choose “Best matches first” to see every student.':filtered?'No students match this view. Try another filter or clear the search.':'No students in this semester and campus yet.'}</div></td></tr>`; return; }
   const isAdmin=PROFILE?.role==='admin', myUid=PROFILE?.uid;
 
   // Count current allocations per supervisor within the SAME semester only
@@ -3343,8 +3382,10 @@ function renderSVTable(students, filtered){
   // A "both" user: can principal (own campus) AND co-supervise (any campus).
   const isBothUser = !isAdmin && PROFILE?.supervisorType==='both';
 
-  tbody.innerHTML=students.map(s=>{
+  const rmSplit = SV_MATCH && svMatch.mode==='first' ? students.findIndex(s=>!SV_MATCH.has(s.id)) : -1;
+  tbody.innerHTML=students.map((s,rowIdx)=>{
     const isAlloc=!!s.principalSupervisorId, isMine=s.principalSupervisorId===myUid;
+    const mt=SV_MATCH?.get(s.id)||null;
     // Not on this semester's supervisor list → may only manage students they already hold.
     const offList=!isAdmin && (!supInSemester(PROFILE,s.semester) || !supTeaches(PROFILE,s.discipline)) && !isMine && s.coSupervisorId!==myUid;
     const locked=isAlloc&&!isAdmin&&SETTINGS.allocationMode==='fcfs'&&!isMine;
@@ -3454,16 +3495,18 @@ function renderSVTable(students, filtered){
 
     const summary=(s.proposalSummary||'').trim(), SNIP=150;
     const link=safeUrl(s.proposalLink);
-    const propExtra = (summary?`<div class="prop-sum">${esc(summary.length>SNIP?summary.slice(0,SNIP).replace(/\s+\S*$/,'')+'…':summary)}</div>`:'')
+    const ex=mt?rmExcerpt(summary,mt.hlU,SNIP):null;
+    const propExtra = (summary?`<div class="prop-sum">${ex?ex.html:esc(summary.length>SNIP?summary.slice(0,SNIP).replace(/\s+\S*$/,'')+'…':summary)}</div>`:'')
       + ((summary.length>SNIP||link)?`<div class="prop-links">${summary.length>SNIP?`<button class="read-more-btn" style="padding:0" onclick="svViewSummary('${s.id}')">Read full summary</button>`:''}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Open proposal ↗</a>`:''}</div>`:'');
     const mail = s.email?`<a class="mini-link" href="mailto:${esc(s.email)}" title="Email ${esc(s.name)}">${icon('i-mail')}${esc(s.email)}</a>`:'';
     const pref = s.studentPreference?`<div class="pref-line" title="The student's preferred supervisor">⭐ Prefers ${esc(s.studentPreference)}</div>`:'';
     const deallocBtn=isAlloc&&(isAdmin||isMine)?`<div><button class="btn btn-sm btn-danger" data-action="dealloc" data-sid="${s.id}" title="Remove allocation">${icon('i-x')}Release</button></div>`:'';
     const mineRow = !isAdmin && (isMine || s.coSupervisorId===myUid);
-    return `<tr data-sid="${s.id}" class="${mineRow?'row-mine':''}">
+    const divider = rowIdx===rmSplit && rmSplit>0 ? `<tr class="rm-divider"><td colspan="6">Other students — no match for your keywords, but you can still select them</td></tr>` : '';
+    return `${divider}<tr data-sid="${s.id}" class="${mineRow?'row-mine':''}">
       <td class="col-n text-xs text-muted">${s.slNo||''}</td>
       <td><div class="stu-name">${esc(s.name)}</div><div class="stu-meta">${esc(s.studentId)}${s.campusName?` · ${esc(s.campusName)}`:''} ${discBadge(s.discipline,'disc-sm')}</div>${mail}${pref}</td>
-      <td><div class="prop-title">${esc(s.proposalTitle||'No title')}</div>${propExtra}</td>
+      <td>${rmBadgeHTML(mt)}<div class="prop-title">${mt&&s.proposalTitle?rmHL(s.proposalTitle,mt.hlT):esc(s.proposalTitle||'No title')}</div>${propExtra}</td>
       <td class="col-lbl" data-label="Status">${statusBadge}${deallocBtn}</td>
       <td class="col-lbl" data-label="Principal supervisor">${principalCell}</td>
       <td class="col-lbl" data-label="Co-supervisor">${coCell}</td>
@@ -7884,9 +7927,296 @@ function svRefresh(){
   }
   const f=(SV_FILTERS.find(x=>x[0]===svFilter)||SV_FILTERS[0])[2];
   const term=(el('sv-search')?.value||'').trim().toLowerCase();
-  const list=base.filter(f).filter(s=>!term || `${s.name} ${s.studentId} ${s.proposalTitle} ${s.proposalSummary||''}`.toLowerCase().includes(term));
-  renderSVTable(list, !!term || svFilter!=='all');
+  const list=rmApply(base.filter(f).filter(s=>!term || `${s.name} ${s.studentId} ${s.proposalTitle} ${s.proposalSummary||''}`.toLowerCase().includes(term)), base);
+  renderSVTable(list, !!term || svFilter!=='all' || !!SV_MATCH);
 }
+/* ══════════════════════════════════════════════════════════
+   MATCH MY RESEARCH (supervisor workspace)
+   A supervisor types keywords for their research areas; each proposal's
+   title and summary is scored against them and the table is re-ordered
+   (or filtered) by match. It only guides: every student can still be chosen.
+   All of it runs in the browser — nothing is sent anywhere.
+     • words are reduced to a common stem (learning/learners → learn,
+       organisation/organization → organiz), small spelling slips are forgiven;
+     • related terms come from a concept list (AI → machine learning, deep
+       learning…; early childhood → preschool, kindergarten…), worth half;
+     • rare words count more than common ones (inverse document frequency);
+     • a hit in the title counts three times a hit in the summary, and a whole
+       keyword phrase found in the title earns a bonus.
+══════════════════════════════════════════════════════════ */
+const RM_STOP=new Set(`a an and are as at be been being by can do does for from has have how in into is it its of on or our the their them they this that these those to was were what when where which who why will with within without via using use used based towards toward among between through over under upon across about after before during case cases study studies research analysis approach approaches role roles impact impacts effect effects factor factors influence influences evidence investigation investigating exploring explore exploration examining examination understanding new context perspective perspectives australia australian proposed propose proposal thesis towards s`.split(/\s+/));
+const RM_IRREG={children:'child',women:'woman',men:'man',people:'person',analyses:'analysis'};
+const RM_RULES=[['izational','ize'],['isational','ize'],['izations','ize'],['isations','ize'],['ization','ize'],['isation','ize'],['ational','ate'],['ations','ate'],['ation','ate'],['iveness','ive'],['fulness','ful'],['ability','abl'],['ibility','ibl'],['nesses',''],['ness',''],['ments',''],['ment',''],['ships',''],['ship',''],['ities',''],['ity',''],['ancies',''],['ancy',''],['ical','ic'],['ings',''],['ing',''],['ies','y'],['ised','ize'],['ized','ize'],['ises','ize'],['izes','ize'],['ise','ize'],['ial',''],['ally','al'],['ers',''],['er',''],['ors',''],['or',''],['ed',''],['es',''],['ic',''],['s',''],['y','']];
+function rmStem(w){
+  w=w.replace(/'s$/,'');
+  if(RM_IRREG[w]) return RM_IRREG[w];
+  if(w.length>5) w=w.replace(/our(s|ed|ing)?$/,'or$1');   // behaviour → behavior
+  if(w.length<=3) return w;
+  for(let pass=0;pass<2;pass++){
+    for(const [suf,rep] of RM_RULES){ if(w.endsWith(suf) && w.length-suf.length>=3){ w=w.slice(0,-suf.length)+rep; break; } }
+  }
+  if(w.length>4 && w.endsWith('e')) w=w.slice(0,-1);
+  if(w.length>4 && /([^aeiouslz])\1$/.test(w)) w=w.slice(0,-1);   // plann → plan
+  return w;
+}
+const rmNorm=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'');
+function rmTerms(text){
+  return (rmNorm(text).match(/[a-z0-9]+(?:'[a-z]+)?/g)||[]).filter(w=>w.length>=2 && !RM_STOP.has(w)).map(w=>({raw:w, stem:rmStem(w)})).filter(x=>!RM_STOP.has(x.stem));
+}
+/* Related research terms. A keyword that matches one entry also finds the others in its group. */
+const RM_CONCEPTS=[
+  {a:['it'], t:['information technology','information system','ict','computing','software','digital technology']},
+  {t:['ai','artificial intelligence','machine learning','deep learning','neural network','large language model','llm','generative ai','chatbot','natural language processing','nlp','computer vision','predictive model','intelligent system','reinforcement learning']},
+  {t:['cybersecurity','cyber security','information security','security','privacy','intrusion detection','malware','phishing','ransomware','cyber threat','vulnerability','authentication','encryption','cyber attack','data protection']},
+  {t:['blockchain','distributed ledger','smart contract','cryptocurrency','bitcoin','decentralised finance','web3','nft']},
+  {t:['iot','internet of things','sensor','smart home','smart city','edge computing','wearable','embedded system']},
+  {t:['cloud computing','cloud','serverless','saas','virtualisation','data centre']},
+  {t:['data analytics','big data','data mining','business intelligence','data science','analytics','dashboard','data visualisation','predictive analytics']},
+  {t:['software engineering','software development','agile','devops','software testing','requirements engineering','microservice']},
+  {t:['networking','computer network','5g','wireless','software defined network','routing','telecommunication']},
+  {t:['human computer interaction','hci','user experience','ux','usability','user interface','accessibility']},
+  {t:['e-commerce','ecommerce','online shopping','online retail','digital platform','online marketplace','m-commerce']},
+  {t:['digital transformation','digitalisation','technology adoption','technology acceptance','industry 4.0','automation','robotic process automation']},
+  {t:['marketing','consumer behaviour','consumer','brand','branding','advertising','customer','purchase intention','social media marketing','influencer','digital marketing']},
+  {t:['social media','facebook','instagram','tiktok','online community','user generated content']},
+  {t:['finance','financial','banking','investment','stock market','capital market','fintech','corporate finance','credit','portfolio','financial literacy']},
+  {t:['accounting','audit','auditing','financial reporting','ifrs','taxation','tax','management accounting','earnings management','disclosure','forensic accounting','accounting fraud']},
+  {t:['corporate governance','governance','board of directors','business ethics','compliance','regulation','csr','corporate social responsibility']},
+  {t:['esg','sustainability','sustainable','environmental','green','climate change','carbon','circular economy','renewable energy','csr','sustainable development']},
+  {t:['hrm','hr','human resource management','human resource','employee','workforce','talent management','recruitment','retention','job satisfaction','employee engagement','performance management','workplace','employee wellbeing','burnout','turnover intention']},
+  {t:['leadership','leader','organisational behaviour','organisational culture','change management','motivation','teamwork','organisational commitment']},
+  {t:['scm','supply chain','logistics','procurement','inventory','operations management','lean']},
+  {t:['sme','smes','entrepreneurship','entrepreneur','small business','start-up','startup','family business','innovation','venture capital']},
+  {t:['strategic management','strategy','competitive advantage','business model','firm performance','dynamic capability','organisational performance']},
+  {t:['tourism','hospitality','hotel','travel','destination','restaurant','event management']},
+  {t:['international business','globalisation','export','multinational','cross-cultural','foreign direct investment']},
+  {t:['economics','economic growth','inflation','monetary policy','labour market','productivity']},
+  {t:['healthcare','health','hospital','medical','patient','telehealth','aged care','mental health']},
+  {t:['education','higher education','teaching','learning','pedagogy','curriculum','university','online learning','e-learning','assessment','teacher','student engagement']},
+  {t:['ece','ecec','early childhood','early childhood education','early learning','preschool','kindergarten','childcare','young children','child development','play-based learning','educator','early years']},
+  {t:['inclusion','inclusive education','diversity','disability','special needs','equity','gender','migrant','multicultural','indigenous']},
+  {t:['family','parent','parenting','parental involvement','home learning environment']},
+  {t:['literacy','numeracy','language development','bilingual','reading']},
+  {t:['wellbeing','mental health','stress','resilience','social emotional learning']},
+  {t:['public sector','government','public policy','e-government']},
+  {t:['project management','risk management','project success']},
+  {t:['service quality','customer satisfaction','customer loyalty','trust','customer experience']},
+];
+let RM_IDX=null;
+function rmIndex(){
+  if(RM_IDX) return RM_IDX;
+  const byFirst=new Map(), groupsOf=new Map(), label=new Map(), alias=new Map();
+  RM_CONCEPTS.forEach((g,gi)=>{
+    (g.a||[]).forEach(a=>{ if(!alias.has(a)) alias.set(a,[]); alias.get(a).push(gi); });
+    g.t.forEach(t=>{
+      const st=rmTerms(t).map(x=>x.stem); if(!st.length) return;
+      const key=st.join(' ');
+      if(!groupsOf.has(key)){ groupsOf.set(key,new Set()); label.set(key,t); if(!byFirst.has(st[0])) byFirst.set(st[0],[]); byFirst.get(st[0]).push(st); }
+      groupsOf.get(key).add(gi);
+    });
+  });
+  byFirst.forEach(l=>l.sort((a,b)=>b.length-a.length));
+  return RM_IDX={byFirst,groupsOf,label,alias};
+}
+/* Concept entries found in a run of stems, longest first, so "machine learning"
+   counts as AI and not also as the education word "learning". */
+function rmMembers(stems){
+  const {byFirst}=rmIndex(), out=new Set();
+  for(let i=0;i<stems.length;){
+    const c=(byFirst.get(stems[i])||[]).find(st=>st.every((x,k)=>stems[i+k]===x));
+    if(c){ out.add(c.join(' ')); i+=c.length; } else i++;
+  }
+  return out;
+}
+const RM_DOC=new Map();
+function rmDoc(s){
+  const t=s.proposalTitle||'', u=s.proposalSummary||'', k=t+'\u0001'+u;
+  const c=RM_DOC.get(s.id); if(c && c.k===k) return c;
+  const ts=rmTerms(t).map(x=>x.stem), us=rmTerms(u).map(x=>x.stem);
+  const d={k, tSet:new Set(ts), uSet:new Set(us), tMem:rmMembers(ts), uMem:rmMembers(us), tStr:' '+ts.join(' ')+' ', uStr:' '+us.join(' ')+' ', itT:/(^|[^A-Za-z])IT([^A-Za-z]|$)/.test(t), itU:/(^|[^A-Za-z])IT([^A-Za-z]|$)/.test(u)};
+  RM_DOC.set(s.id,d); return d;
+}
+function rmLev1(a,b){ // true when a and b differ by at most one edit
+  if(Math.abs(a.length-b.length)>1) return false;
+  let i=0,j=0,e=0;
+  while(i<a.length && j<b.length){
+    if(a[i]===b[j]){ i++; j++; continue; }
+    if(++e>1) return false;
+    if(a.length>b.length) i++; else if(b.length>a.length) j++; else { i++; j++; }
+  }
+  return e+(a.length-i)+(b.length-j)<=1;
+}
+function rmQuery(q){
+  const idx=rmIndex();
+  const phrases=String(q||'').split(/[,;\n\/|]+/).map(x=>x.trim()).filter(Boolean).slice(0,40)
+    .map(p=>({text:p.slice(0,40), stems:rmTerms(p).map(x=>x.stem)})).filter(p=>p.stems.length || /^it$/i.test(p.text));
+  const direct=new Map();   // stem → which phrases it came from
+  phrases.forEach((p,i)=>p.stems.forEach(s=>{ if(!direct.has(s)) direct.set(s,new Set()); direct.get(s).add(i); }));
+  const groups=new Set();
+  phrases.forEach((p,i)=>{
+    rmMembers(p.stems).forEach(key=>idx.groupsOf.get(key).forEach(g=>groups.add(g)));
+    // "IT" is also an ordinary English word, so it only counts when typed as IT or on its own.
+    if(/(^|[^A-Za-z])IT([^A-Za-z]|$)/.test(p.text) || /^it$/i.test(p.text)) (idx.alias.get('it')||[]).forEach(g=>{ groups.add(g); });
+  });
+  const related=new Map();   // concept key → stems
+  groups.forEach(g=>RM_CONCEPTS[g].t.forEach(t=>{
+    const st=rmTerms(t).map(x=>x.stem), key=st.join(' ');
+    if(!st.length || related.has(key) || st.every(x=>direct.has(x))) return;
+    related.set(key,st);
+  }));
+  return {phrases, direct, related};
+}
+/* → Map(studentId → {score, level 1-3, hlT/hlU: stems to highlight in title/summary, phrases, related}) or null */
+const RM_IT_RE=/(^|[^A-Za-z])IT([^A-Za-z]|$)/;
+const RM_IT='#it';   // stands for the word "IT" (in capitals), which is otherwise skipped as the English "it"
+function rmRank(q, docs){
+  const Q=rmQuery(q); if(!Q.phrases.length) return null;
+  const itPh=Q.phrases.map((p,i)=>[p,i]).filter(([p])=>RM_IT_RE.test(p.text)||/^it$/i.test(p.text)).map(([,i])=>i);
+  const idx=rmIndex(), D=docs.map(s=>[s,rmDoc(s)]), N=Math.max(1,D.length);
+  const idf=n=>Math.log(1+N/(1+n));
+  const vocab=new Set(); D.forEach(([,d])=>{ d.tSet.forEach(x=>vocab.add(x)); d.uSet.forEach(x=>vocab.add(x)); });
+  const near=new Map(); // small spelling slips in longer words
+  Q.direct.forEach((_,st)=>{ if(st.length<6) return; const n=[...vocab].filter(v=>v!==st && v.length>=5 && rmLev1(st,v)); if(n.length) near.set(st,n); });
+  const idfS=new Map(), sIdf=st=>{ if(!idfS.has(st)) idfS.set(st,idf(D.filter(([,d])=>d.tSet.has(st)||d.uSet.has(st)).length)); return idfS.get(st); };
+  const idfM=new Map(), mIdf=k=>{ if(!idfM.has(k)) idfM.set(k,idf(D.filter(([,d])=>d.tMem.has(k)||d.uMem.has(k)).length)); return idfM.get(k); };
+  const itIdf=idf(D.filter(([,d])=>d.itT||d.itU).length);
+  const avgIdf=p=>p.stems.reduce((a,x)=>a+sIdf(x),0)/p.stems.length;
+  const out=new Map();
+  D.forEach(([s,d])=>{
+    let score=0,tRel=0,phT=false; const hlT=new Set(), hlU=new Set(), hitPh=new Set(), hitRel=[], hit=new Map();
+    Q.direct.forEach((phs,st)=>{
+      let w=1, used=st, inT=d.tSet.has(st), inU=d.uSet.has(st);
+      if(!inT && !inU){ const nb=(near.get(st)||[]).find(x=>d.tSet.has(x)||d.uSet.has(x)); if(!nb) return; w=.8; used=nb; inT=d.tSet.has(nb); inU=d.uSet.has(nb); }
+      score+=w*sIdf(used)*(inT?3:1);
+      hit.set(st,{inT,inU}); if(inT) hlT.add(used); if(inU) hlU.add(used); phs.forEach(i=>hitPh.add(i));
+    });
+    if(itPh.length && (d.itT||d.itU)){
+      score+=itIdf*(d.itT?3:1); if(d.itT) hlT.add(RM_IT); if(d.itU) hlU.add(RM_IT); itPh.forEach(i=>hitPh.add(i));
+    }
+    Q.related.forEach((st,key)=>{
+      const inT=d.tMem.has(key), inU=d.uMem.has(key); if(!inT && !inU) return;
+      score+=.5*mIdf(key)*(inT?3:1); if(inT) tRel++;
+      st.forEach(x=>{ if(inT) hlT.add(x); if(inU) hlU.add(x); }); hitRel.push(idx.label.get(key));
+    });
+    // How much of each keyword phrase is in the title, and in the title + summary.
+    let covT2=0, fullT=false, halfT=false, fullAny=false; const phFull=new Set();
+    Q.phrases.forEach((p,i)=>{
+      const isIT=itPh.includes(i) && (d.itT||d.itU);
+      const n=p.stems.length+(isIT?1:0); if(!n) return;
+      const inT=p.stems.filter(x=>hit.get(x)?.inT).length+(isIT&&d.itT?1:0);
+      const inA=p.stems.filter(x=>hit.has(x)).length+(isIT?1:0);
+      if(inT===n) fullT=true;
+      if(inT/n>=.5){ halfT=true; covT2++; }
+      if(inA===n){ fullAny=true; phFull.add(i); }
+      if(p.stems.length<2) return;
+      const seq=' '+p.stems.join(' ')+' ';
+      if(d.tStr.includes(seq)){ score+=3*avgIdf(p); phT=true; }
+      else if(p.stems.every(x=>d.tSet.has(x))){ score+=1.5*avgIdf(p); phT=true; }
+      else if(d.uStr.includes(seq)) score+=avgIdf(p);
+    });
+    if(score<=0) return;
+    const level=(fullT || phT || tRel>=2 || (halfT && tRel>=1) || covT2>=2) ? 3 : (halfT || tRel>=1 || fullAny) ? 2 : 1;
+    out.set(s.id,{score, level, hlT, hlU, phrases:[...hitPh].sort((a,b)=>a-b).map(i=>({t:Q.phrases[i].text, full:phFull.has(i)})), related:[...new Set(hitRel)]});
+  });
+  return out;
+}
+const RM_TOKEN_RE=/[A-Za-zÀ-ɏ0-9]+(?:'[A-Za-z]+)?/g;
+const rmIsHit=(w,stems)=>{ if(w==='IT') return stems.has('#it'); const n=rmNorm(w); return n.length>=2 && !RM_STOP.has(n) && stems.has(rmStem(n)); };
+function rmHL(text, stems){
+  text=String(text||'');
+  if(!stems || !stems.size) return esc(text);
+  let out='', last=0;
+  for(const m of text.matchAll(RM_TOKEN_RE)){
+    if(!rmIsHit(m[0],stems)) continue;
+    out+=esc(text.slice(last,m.index))+'<mark class="rm-hl">'+esc(m[0])+'</mark>'; last=m.index+m[0].length;
+  }
+  return out+esc(text.slice(last));
+}
+/* Summary excerpt: starts near the first matching word when that is past the usual cut. */
+function rmExcerpt(summary, stems, n){
+  let pos=-1;
+  if(stems && stems.size) for(const m of summary.matchAll(RM_TOKEN_RE)){ if(rmIsHit(m[0],stems)){ pos=m.index; break; } }
+  if(summary.length<=n) return {html:rmHL(summary,stems), cut:false};
+  let start=0;
+  if(pos>n-40){ start=summary.lastIndexOf(' ',Math.max(0,pos-50))+1; }
+  let part=summary.slice(start,start+n);
+  if(start+n<summary.length) part=part.replace(/\s+\S*$/,'');
+  return {html:(start>0?'…':'')+rmHL(part,stems)+(start+n<summary.length?'…':''), cut:true};
+}
+const RM_LEVEL={3:['Strong match','badge-green'],2:['Good match','badge-blue'],1:['Partial match','badge-gray']};
+function rmBadgeHTML(mt){
+  if(!mt) return '';
+  const [lbl,cls]=RM_LEVEL[mt.level];
+  const ph=[...mt.phrases].sort((a,b)=>b.full-a.full).slice(0,3);
+  const bits=ph.map(x=>x.full?esc(x.t):`<span title="Some of the words in this keyword match">part of “${esc(x.t)}”</span>`);
+  if(mt.related.length) bits.push(`<span title="Related to your keywords">related: ${esc(mt.related.slice(0,3).join(', '))}</span>`);
+  return `<div class="rm-line"><span class="badge ${cls}">${icon('i-bolt','ic-sm')}${lbl}</span>${bits.length?`<span class="rm-why">${bits.join(' · ')}</span>`:''}</div>`;
+}
+
+/* ── Panel state ── */
+let svMatch={q:'',mode:'first',open:false}, SV_MATCH=null, svMatchBound=false, RM_MY_AREAS=null;
+const rmKey=()=>'as-match-'+(PROFILE?.uid||'');
+function rmSave(){ try{ localStorage.setItem(rmKey(),JSON.stringify({q:svMatch.q,mode:svMatch.mode})); }catch{} }
+async function rmMyAreas(){
+  if(RM_MY_AREAS!==null) return RM_MY_AREAS;
+  const mail=lc(PROFILE?.email||ME?.email||''), uid=PROFILE?.uid;
+  const own=x=>x && String(x.researchAreas||'').trim();
+  let a=own(supById(uid)) || own(PROFILE) || own((typeof POOL!=='undefined'?POOL:[]).find(p=>(mail && lc(p.emailLower||p.email)===mail) || (uid && (p.uid===uid || p.userId===uid))));
+  if(!a && mail){
+    try{ const s=await getDocs(query(collection(db,POOL_COL),where('emailLower','==',mail),limit(1))); a=own(s.docs[0]?.data()); }
+    catch(e){ /* the pool may be closed to supervisors — they can still type keywords */ }
+  }
+  return RM_MY_AREAS=a||'';
+}
+function initSVMatch(){
+  if(!el('sv-match-btn')) return;
+  RM_MY_AREAS=null; svMatch={q:'',mode:'first',open:false};
+  try{ const v=JSON.parse(localStorage.getItem(rmKey())||'null'); if(v){ svMatch.q=String(v.q||'').slice(0,1000); svMatch.mode=v.mode==='only'?'only':'first'; svMatch.open=!!svMatch.q; } }catch{}
+  el('sv-match-q').value=svMatch.q;
+  if(!svMatchBound){
+    svMatchBound=true;
+    el('sv-match-btn').onclick=async()=>{
+      svMatch.open=!svMatch.open;
+      if(!svMatch.open){ rmSync(); return; }
+      rmSync(); el('sv-match-q').focus();
+      if(!el('sv-match-q').value.trim()){ const a=await rmMyAreas(); if(a && !el('sv-match-q').value.trim()){ el('sv-match-q').value=a.slice(0,1000); rmRun(); } }
+    };
+    el('sv-match-close').onclick=()=>{ svMatch.open=false; rmSync(); };
+    el('sv-match-go').onclick=()=>rmRun();
+    el('sv-match-q').addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); rmRun(); } });
+    el('sv-match-q').addEventListener('input',deb(()=>{ if(svMatch.q || el('sv-match-q').value.trim().length>=3) rmRun(); },450));
+    el('sv-match-clear').onclick=()=>{ el('sv-match-q').value=''; svMatch.q=''; rmSave(); svRefresh(); el('sv-match-q').focus(); };
+    el('sv-match-mine').onclick=async()=>{ const a=await rmMyAreas(); if(!a){ toast('No research areas are saved in your supervisor profile yet — type your keywords instead.','info',5000); return; } el('sv-match-q').value=a.slice(0,1000); rmRun(); };
+    el('sv-match-modes').querySelectorAll('[data-rm-mode]').forEach(b=>b.onclick=()=>{ svMatch.mode=b.dataset.rmMode; rmSave(); svRefresh(); });
+  }
+  rmSync();
+}
+function rmRun(){ svMatch.q=el('sv-match-q').value.trim().slice(0,1000); rmSave(); svRefresh(); }
+function rmSync(){
+  const p=el('sv-match-panel'), b=el('sv-match-btn'); if(!p||!b) return;
+  p.classList.toggle('hidden',!svMatch.open);
+  b.classList.toggle('on',!!(svMatch.open||svMatch.q));
+  b.setAttribute('aria-expanded',svMatch.open?'true':'false');
+  el('sv-match-modes').querySelectorAll('[data-rm-mode]').forEach(x=>x.classList.toggle('active',x.dataset.rmMode===svMatch.mode));
+  el('sv-match-clear').classList.toggle('hidden',!svMatch.q);
+}
+/* Ranks/filters the list the table is about to show. */
+function rmApply(list, base){
+  SV_MATCH=null;
+  const st=el('sv-match-status');
+  if(!svMatch.q){ if(st) st.innerHTML=`<span class="text-muted">Type a few keywords and press Enter.</span>`; rmSync(); return list; }
+  SV_MATCH=rmRank(svMatch.q, base);
+  if(!SV_MATCH){ if(st) st.innerHTML=`<span class="text-muted">Those words are too common to match on — try more specific research terms.</span>`; rmSync(); return list; }
+  const hits=list.filter(s=>SV_MATCH.has(s.id)), by=l=>hits.filter(s=>SV_MATCH.get(s.id).level===l).length;
+  if(st) st.innerHTML = hits.length
+    ? `<strong>${hits.length}</strong> of ${list.length} proposal${list.length===1?'':'s'} in this view match <span class="text-muted">· ${[[3,'strong'],[2,'good'],[1,'partial']].filter(([l])=>by(l)).map(([l,n])=>`${by(l)} ${n}`).join(' · ')}</span>`
+    : `<span class="text-muted">No proposals in this view match yet. Try broader or related words, or check the campus, discipline and filter above.</span>`;
+  rmSync();
+  const pos=new Map(list.map((s,i)=>[s.id,i])), sc=s=>SV_MATCH.get(s.id)?.score||0;
+  const sorted=[...list].sort((a,b)=>sc(b)-sc(a) || pos.get(a.id)-pos.get(b.id));
+  return svMatch.mode==='only' ? sorted.filter(s=>SV_MATCH.has(s.id)) : sorted;
+}
+
 window.svViewSummary=id=>{
   const s=STUDENTS.find(x=>x.id===id); if(!s) return;
   el('modal-proposal-title').textContent=s.proposalTitle||'(No title)';
