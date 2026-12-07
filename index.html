@@ -690,6 +690,20 @@ button.sup-chip:hover{border-color:currentColor}
 .hdr-chip.done{background:var(--b-green-bg);border-color:var(--b-green-bd);color:var(--b-green-fg)}.hdr-chip.done b{color:var(--b-green-fg)}
 .hdr-chip.now{background:var(--b-blue-bg);border-color:var(--b-blue-bd);color:var(--b-blue-fg)}.hdr-chip.now b{color:var(--b-blue-fg)}
 .hdr-chip.none{border-style:dashed;color:var(--text3);font-weight:500}
+/* Shortlists for the ADR */
+.sl-cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sl-cov .stat-card{padding:12px 14px}
+.sl-cov .stat-val{font-size:1.4rem}
+.sl-table td{vertical-align:top}
+.sl-table textarea.sl-com{min-height:64px;font-size:12.5px;padding:7px 9px}
+.sl-warn{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.sl-ord{display:flex;flex-direction:column;gap:2px}
+.sl-ord .btn{height:22px;min-width:26px;padding:0 6px;font-size:10px}
+.sl-dec{display:grid;gap:6px}
+.sl-dec select,.sl-dec input{height:32px;font-size:12.5px}
+.sl-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.sl-chips .badge{font-size:10.5px}
+.campus-pill .nav-count{margin-left:6px;display:inline-block;line-height:16px}
 /* ───────────── Scrolling long people tables ─────────────
    On desktop each list scrolls inside its own box no taller than the window,
    so the column headings and the sideways scrollbar are always in view.
@@ -818,6 +832,7 @@ button.sup-chip:hover{border-color:currentColor}
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
 </svg>
 
 <!-- Summary modal -->
@@ -1171,6 +1186,7 @@ button.sup-chip:hover{border-color:currentColor}
       <div class="sidebar-section">Supervisors &amp; staff</div>
       <div class="sidebar-item" data-tab="tab-registrations"><svg class="ic"><use href="#i-userplus"/></svg>Registrations<span class="nav-count hidden" id="reg-nav-count"></span></div>
       <div class="sidebar-item" data-tab="tab-pool" title="Everyone approved to supervise"><svg class="ic"><use href="#i-users"/></svg>Supervisor pool</div>
+      <div class="sidebar-item" data-tab="tab-shortlist" title="Supervisors from the pool that you recommend to the Associate Dean Research"><svg class="ic"><use href="#i-list"/></svg>Shortlists for ADR</div>
       <div class="sidebar-item" data-tab="tab-supervisors" title="Who can select students in the semester chosen at the top"><svg class="ic"><use href="#i-user"/></svg>Semester supervisors</div>
       <div class="sidebar-item" data-tab="tab-staff" title="Every sign-in account: administrators, supervisors and review officers"><svg class="ic"><use href="#i-shield"/></svg>Staff &amp; access</div>
       <div class="sidebar-section">Students &amp; allocation</div>
@@ -1390,6 +1406,16 @@ button.sup-chip:hover{border-color:currentColor}
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- SHORTLISTS FOR THE ADR -->
+      <div id="tab-shortlist" class="tab-panel">
+        <div class="page-head"><div>
+          <span class="eyebrow">Supervisors</span>
+          <h2>Shortlists for the ADR</h2>
+          <p>Supervisors from the <a href="#" data-goto-tab="tab-pool">supervisor pool</a> that the Course Coordinator recommends to the <strong>Associate Dean Research</strong>, for a semester and discipline. Add or remove people at any time, write a comment on each person, and set out the arrangements (how many supervisors are needed, campus, deadline and anything else). Send it to the ADR by email, as an Excel file or as a printable page. The ADR can also open it under <em>Registration review → Shortlists for you</em> and record a decision on each name. Approved people are then selected in the pool and added to the semester under <a href="#" data-goto-tab="tab-supervisors">Semester supervisors</a>.</p>
+        </div></div>
+        <div id="sl-host"><div class="text-muted text-sm">Loading…</div></div>
       </div>
 
       <!-- REGISTRATIONS -->
@@ -1880,6 +1906,7 @@ button.sup-chip:hover{border-color:currentColor}
     </div>
     <div id="review-host"></div>
     <div id="review-pool-host" class="hidden"></div>
+    <div id="review-sl-host" class="hidden"></div>
   </div>
   <footer class="app-foot">Assign Supervisor · supervisor registration &amp; student allocation &nbsp;·&nbsp; Attendance, CoC, thesis examination &amp; appeals: <a data-shub-link href="https://secureintelligencelab.github.io/supervision-hub/" target="_blank" rel="noopener">Supervision Hub ↗</a></footer>
 </div>
@@ -2330,6 +2357,15 @@ const ACT = {
   'pool.link.delete':  {v:'deleted a staff self-add link:',      c:'reg', i:'i-trash', t:'danger'},
   'pool.link.rename':  {v:'renamed a staff self-add link:',      c:'reg', i:'i-edit'},
   'pool.link.merge':   {v:'merged a staff self-add entry into',  c:'reg', i:'i-refresh'},
+  'sl.create':         {v:'created the ADR shortlist',           c:'reg', i:'i-list'},
+  'sl.add':            {v:'added supervisors to the ADR shortlist', c:'reg', i:'i-userplus'},
+  'sl.remove':         {v:'removed a supervisor from the ADR shortlist', c:'reg', i:'i-x'},
+  'sl.edit':           {v:'updated the ADR shortlist',           c:'reg', i:'i-edit'},
+  'sl.send':           {v:'sent to the Associate Dean Research the shortlist', c:'reg', i:'i-send'},
+  'sl.adr':            {v:'recorded the ADR decision on the shortlist', c:'reg', i:'i-shield'},
+  'sl.apply':          {v:'selected in the pool the approved names on the shortlist', c:'reg', i:'i-check'},
+  'sl.status':         {v:'changed the status of the ADR shortlist', c:'reg', i:'i-list'},
+  'sl.delete':         {v:'deleted the ADR shortlist',           c:'reg', i:'i-trash', t:'danger'},
   'settings.edit':     {v:'changed settings',                   c:'system', i:'i-sliders'},
   'admin.promote':     {v:'made an admin:',                     c:'system', i:'i-shield'},
   'log.clear':         {v:'cleared the activity log',           c:'system', i:'i-trash', t:'danger'},
@@ -3703,6 +3739,7 @@ async function mountAdmin(){
       if(item.dataset.tab==='tab-staff') openStaffTab();
       if(item.dataset.tab==='tab-overview') renderOverview();
       if(item.dataset.tab==='tab-pool') openPoolTab();
+      if(item.dataset.tab==='tab-shortlist') openShortlistTab();
       try{ sessionStorage.setItem('as-admin-tab', item.dataset.tab); }catch{}
       refreshNavCounts(); refreshScrollWraps(el(item.dataset.tab)); updateToTop();
       closeSidebarDrawer(); // collapse the drawer on mobile after choosing
@@ -3736,7 +3773,7 @@ async function mountAdmin(){
   initSemestersTab(); initCampusesTab(); initSupervisorsTab(); initStudentsTab(); initNotesTab(); initSettingsTab(); initRegistrationsTab(); initAdminDisciplinePicker(); initDiscBackfill(); renderOverview();
   refreshNavCounts();
   // Pool and account counts for the sidebar, in the background.
-  Promise.all([loadPool(), loadAllUsers()]).then(refreshNavCounts).catch(()=>{});
+  Promise.all([loadPool(), loadAllUsers(), loadShortlists()]).then(refreshNavCounts).catch(()=>{});
   // After a reload (or coming back from the supervisor view), reopen the page you were on.
   let last=''; try{ last=sessionStorage.getItem('as-admin-tab')||''; }catch{}
   if(last && last!=='tab-overview' && el(last)) gotoAdminTab(last);
@@ -3749,7 +3786,7 @@ async function mountAdmin(){
    cross-links between the same person on different pages, and pagers.
 ══════════════════════════════════════════════════════════ */
 const SECTION_NAVS=[
-  {flow:3, tabs:[['tab-registrations','Registrations','i-userplus','Approve new supervisors'],['tab-pool','Supervisor pool','i-users','Everyone approved to supervise'],['tab-supervisors','Semester supervisors','i-user','Who can select students this semester'],['tab-staff','Staff & access','i-shield','Every sign-in account']]},
+  {flow:4, tabs:[['tab-registrations','Registrations','i-userplus','Approve new supervisors'],['tab-pool','Supervisor pool','i-users','Everyone approved to supervise'],['tab-shortlist','Shortlists for ADR','i-list','Recommend supervisors to the Associate Dean Research'],['tab-supervisors','Semester supervisors','i-user','Who can select students this semester'],['tab-staff','Staff & access','i-shield','Every sign-in account']]},
   {flow:0, tabs:[['tab-students','Students','i-cap'],['tab-notes','Student notes','i-file'],['tab-allocations','Allocations','i-clip'],['tab-by-supervisor','By supervisor','i-layers']]},
 ];
 const NAV_COUNTS={};
@@ -3759,14 +3796,15 @@ function refreshNavCounts(){
   set('tab-pool', ()=>POOL_LOADED?POOL.filter(p=>p.active!==false).length:null);
   set('tab-supervisors', ()=>adminSemester?semSupScope(adminSemester).filter(s=>!s.disabled).length:null);
   set('tab-staff', ()=>ALL_USERS.length||null);
-  ['tab-students','tab-pool','tab-supervisors','tab-staff'].forEach(k=>{
+  set('tab-shortlist', ()=>SL_STATE==='ok'?SLS.filter(s=>(s.status||'draft')!=='closed' && (!adminSemester || s.semester===adminSemester)).length:null);
+  ['tab-students','tab-pool','tab-shortlist','tab-supervisors','tab-staff'].forEach(k=>{
     const item=document.querySelector(`.sidebar-item[data-tab="${k}"]`); if(!item) return;
     let n=item.querySelector('.side-num');
     if(!n){ n=document.createElement('span'); n.className='side-num'; item.appendChild(n); }
     const v=NAV_COUNTS[k];
     n.textContent = v===null||v===undefined ? '' : String(v);
     n.classList.toggle('hidden', v===null||v===undefined);
-    n.title = {'tab-students':'Students in the selected semester','tab-pool':'Active people in the supervisor pool','tab-supervisors':'On the selected semester\'s list','tab-staff':'Sign-in accounts'}[k];
+    n.title = {'tab-students':'Students in the selected semester','tab-pool':'Active people in the supervisor pool','tab-shortlist':'Open shortlists for the selected semester','tab-supervisors':'On the selected semester\'s list','tab-staff':'Sign-in accounts'}[k];
   });
   setTxt('stu-cnt', NAV_COUNTS['tab-students']??'');
   renderSectionNavs();
@@ -3965,6 +4003,7 @@ function refreshAdminSemesterPicker(){
     openSupervisorsTab(); renderSemestersList(); syncSemEyebrows(); refreshDiscBackfill();
     if(el('tab-notes').classList.contains('active')) renderNotesTab();
     if(el('tab-overview').classList.contains('active')) renderOverview();
+    SL_SEM=adminSemester; SL_OPEN=null; if(el('tab-shortlist').classList.contains('active')) renderShortlists(); else refreshNavCounts();
     toast('Switched to '+semesterLabel(adminSemester),'info',2000);
   };
 }
@@ -7234,14 +7273,19 @@ async function mountReview(){
   const stages=myStages();
   const rvTabs=el('rv-tabs');
   if(rvTabs){
-    rvTabs.innerHTML=`<button class="campus-pill active" data-rv="reg">Registrations</button><button class="campus-pill" data-rv="pool">Supervisor pool</button>`;
+    const adr=isADRUser();
+    rvTabs.innerHTML=`<button class="campus-pill active" data-rv="reg">Registrations</button><button class="campus-pill" data-rv="pool">Supervisor pool</button>${adr?`<button class="campus-pill" data-rv="sl" title="Supervisors recommended to you by the course coordinators">Shortlists for you<span class="nav-count hidden" id="rv-sl-count"></span></button>`:''}`;
+    const RV_HOSTS={reg:'review-host',pool:'review-pool-host',sl:'review-sl-host'};
     rvTabs.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{
       rvTabs.querySelectorAll('[data-rv]').forEach(x=>x.classList.toggle('active',x===b));
-      el('review-host').classList.toggle('hidden',b.dataset.rv!=='reg'); el('review-pool-host').classList.toggle('hidden',b.dataset.rv!=='pool');
-      if(b.dataset.rv==='pool') openPool('review-pool-host',poolCtxForMe()); else openRegQueue('review-host');
+      Object.entries(RV_HOSTS).forEach(([k,id])=>el(id)?.classList.toggle('hidden',k!==b.dataset.rv));
+      if(b.dataset.rv==='pool') openPool('review-pool-host',poolCtxForMe());
+      else if(b.dataset.rv==='sl') openShortlists('review-sl-host',{edit:false,respond:true});
+      else openRegQueue('review-host');
     });
+    if(adr) loadShortlists().then(slUpdateRvCount);
   }
-  el('review-host').classList.remove('hidden'); el('review-pool-host')?.classList.add('hidden');
+  el('review-host').classList.remove('hidden'); el('review-pool-host')?.classList.add('hidden'); el('review-sl-host')?.classList.add('hidden');
   setTxt('rv-roles', stages.length ? 'You review for: '+stages.map(s=>STAGES[s]).join(' · ')+(PROFILE.officeSchool?` — ${PROFILE.officeSchool} only (Research Office and Head of School stages)`:'') : 'No review stage is assigned to this account yet. Ask an administrator.');
   await openRegQueue('review-host');
 }
@@ -7834,6 +7878,9 @@ async function renderOverview(){
   const notPooled=REGS.filter(r=>r.status==='approved' && !r.poolRemovedAt && !POOL.some(p=>p.id===r.id||p.registrationId===r.id)).length;
   const openRegs=REGS.filter(r=>['submitted','returned','endorsement','approval','deferred'].includes(r.status)).length;
   const poolAct=POOL.filter(p=>p.active!==false), poolSelected=adminSemester?poolAct.filter(p=>poolSemState(p,adminSemester)==='selected').length:0;
+  if(SL_STATE!=='ok') await loadShortlists();
+  const slSem=SL_STATE==='ok'?SLS.filter(s=>!adminSemester || s.semester===adminSemester):[];
+  const slWaiting=slSem.filter(s=>s.status==='sent').length, slReplied=slSem.filter(s=>s.status==='reviewed').length;
   const orphans=STUDENTS.filter(s=>!s.semester || !SEMESTERS.find(x=>x.id===s.semester)).length;
   const inactive=scoped.filter(s=>s.active===false).length;
   const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -7846,6 +7893,8 @@ async function renderOverview(){
   item(mine,'blue',`Registration${mine===1?'':'s'} waiting for you`,'Supervisor registration forms at a stage you handle.','tab-registrations','Review');
   const withOthers=REGS.filter(r=>regIsOpen(r) && !regAwaitsMe(r)).length, assignedOthers=REGS.filter(regAssignedOpen).length;
   item(withOthers,'amber',`Registration${withOthers===1?'':'s'} in progress with reviewers`,`With a Course Coordinator / Research Officer, Head of School, ADR / RSC or the applicant${assignedOthers?` (${assignedOthers} assigned to a named person)`:''}. As administrator you can open any of them to forward, return, withdraw or amend.`,'tab-registrations','Manage');
+  item(slWaiting,'blue',`Shortlist${slWaiting===1?'':'s'} waiting for the ADR`,'Sent to the Associate Dean Research; no decision recorded yet. Record it there if the ADR replied by email.','tab-shortlist','Shortlists');
+  item(slReplied,'green',`Shortlist${slReplied===1?'':'s'} the ADR has responded to`,'Select the approved people in the pool, add them to the semester, then close the shortlist.','tab-shortlist','Shortlists');
   item(poolSelected,'blue',`Supervisor${poolSelected===1?'':'s'} selected but not yet invited`,`Selected for ${adminSemester?semesterLabel(adminSemester):'this semester'} in the supervisor pool.`,'tab-pool','Send invitations');
   const hiddenSup=adminSemester?listed.filter(s=>!accessState(s,adminSemester).open).length:0;
   item(hiddenSup,'amber',`Invited supervisor${hiddenSup===1?'':'s'} who cannot see students yet`,`On hold or scheduled for ${adminSemester?semesterLabel(adminSemester):'this semester'}. Release them in the supervisor pool when you are ready.`,'tab-pool','Student access');
@@ -8672,6 +8721,7 @@ function renderPool(){
         <span class="fw-600 text-sm" data-pool-checked></span>
         ${C.canSelect?`${selAsHTML({}, 'data-pool-bulk-selas', 'Select ticked as…')}<button class="btn btn-sm" data-pool-bulk="unselect">Unselect</button>`:''}
         ${C.canInvite?`<button class="btn btn-sm btn-primary" data-pool-bulk="invite">${icon('i-userplus')}Add to ${esc(semLbl)}</button>`:''}
+        ${C.canComment?`<button class="btn btn-sm" data-pool-bulk="shortlist" title="Recommend the ticked people to the Associate Dean Research on a shortlist">${icon('i-list')}Add to ADR shortlist</button>`:''}
         ${C.canEmail?`<button class="btn btn-sm" data-pool-bulk="email" title="Prepare one email to the ticked people (Bcc), e.g. to ask for missing information">${icon('i-mail')}Email ticked</button>`:''}
         ${C.canAccess?`<button class="btn btn-sm" data-pool-bulk="access" title="When the ticked people on the list see the students">${icon('i-eye')}Student access</button>`:''}
         ${C.canEdit?`<button class="btn btn-sm btn-danger" data-pool-bulk="remove">${icon('i-trash')}Remove from pool</button>`:''}
@@ -8724,11 +8774,12 @@ function renderPoolRows(){
     if(C.canAccess && st==='invited' && acc) actions.push(`<button class="btn btn-sm" data-pool-act="access" data-id="${p.id}" title="When ${esc(poolName(p))} sees the students">${icon('i-eye')}</button>`);
     if(C.canEmail && p.email) actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="email" data-id="${p.id}" title="Prepare an email to ${esc(poolName(p))}, e.g. to ask for more information">${icon('i-mail')}Email</button>`);
     if(C.canComment) actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="note" data-id="${p.id}" title="Write a note for the Associate Dean Research">${icon('i-edit')}Note</button>`);
+    if(C.canComment && p.active!==false) actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="shortlist" data-id="${p.id}" title="Recommend ${esc(poolName(p))} to the Associate Dean Research on a shortlist">${icon('i-list')}Shortlist</button>`);
     actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="view" data-id="${p.id}" title="Details">${icon('i-eye')}Details</button>`);
     return `<tr class="${st==='selected'?'row-sel':st==='invited'?'row-inv':''}" style="${p.active===false?'opacity:.55':''}">
       <td><input type="checkbox" data-pool-check="${p.id}" ${POOL_CHECK.has(p.id)?'checked':''} style="width:auto"/></td>
       <td style="min-width:240px"><div class="fw-600">${esc(poolName(p))} ${affBadge(poolAff(p))}</div>${hdrChipsHTML(p)}<div class="text-xs text-muted">${esc(p.email||'no email')}${p.institution?' · '+esc(p.institution):''}</div>${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=safeUrl(p.profileLink); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr?`<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}Profile</a>`:''}</div>`:''; })()}
-        <div class="text-xs text-muted">${esc(srcLbl[p.source]||p.source||'')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
+        <div class="text-xs text-muted">${esc(srcLbl[p.source]||p.source||'')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${slPoolChipsHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
       <td>${disc}<div class="text-xs text-muted" style="margin-top:3px">Applied as ${esc(LEVEL_SHORT[p.level]||p.level||'—')}</div>${poolRecHTML(p)}</td>
       <td class="text-sm">${esc((p.campusNames||[]).join(', ')||'—')}</td>
       <td>${stCell}</td>
@@ -8791,6 +8842,7 @@ function poolBulk(kind, role){
   else if(kind==='unselect') setPoolSelected(list,false);
   else if(kind==='invite') invitePool(list);
   else if(kind==='email') openPoolEmail(list);
+  else if(kind==='shortlist') slFromPool(list);
   else if(kind==='remove') confirmPoolRemove(list);
   else if(kind==='access'){
     const accs=list.filter(p=>poolSemState(p,poolSem)==='invited').map(poolAccount).filter(Boolean);
@@ -8968,6 +9020,7 @@ function notePoolEmailed(targets, subject){
 function poolAct(kind,p){
   if(!p) return;
   if(kind==='note') return openPoolNote(p);
+  if(kind==='shortlist') return slFromPool([p]);
   if(kind==='email') return openPoolEmail([p]);
   if(kind==='select') setPoolSelected([p],true);
   else if(kind==='unselect') setPoolSelected([p],false);
@@ -9236,8 +9289,729 @@ async function previewPoolImport(file){
 }
 
 /* ── Entry points ── */
-async function openPoolTab(){ initPoolTools(); initPoolLinks(); loadPoolLinks().then(renderPoolLinks); await openPool('admin-pool-host',{canSelect:true,canInvite:true,canEdit:true,canAccess:true,canComment:true,canEmail:true}); renderPoolLinks(); }
+async function openPoolTab(){ initPoolTools(); initPoolLinks(); loadPoolLinks().then(renderPoolLinks); const slp=loadShortlists(); await openPool('admin-pool-host',{canSelect:true,canInvite:true,canEdit:true,canAccess:true,canComment:true,canEmail:true}); renderPoolLinks(); slp.then(()=>{ if(POOL_HOST==='admin-pool-host') renderPoolRows(); }); }
 function poolCtxForMe(){ const admin=isAdminUser(), adr=admin||isADRUser(); return {canSelect:adr,canInvite:adr,canEdit:admin,canAccess:admin,canComment:admin,canEmail:adr}; }
+
+/* ══════════════════════════════════════════════════════════
+   SHORTLISTS FOR THE ASSOCIATE DEAN RESEARCH
+   The Course Coordinator (an administrator here) recommends a short list of
+   people from the supervisor pool to the ADR, usually for one semester and
+   one discipline. adrShortlists/{id}:
+     title, semester, discipline ('' = any), status  draft | sent | reviewed | closed
+     entries     [{pid, name, email, role principal|co|both, comment, addedAt (ms), addedBy}] — in order
+     arr         {needP, needC, campusIds, due (YYYY-MM-DD), other}  — the arrangements
+     cover       the message to the ADR;  sendTo  the ADR's email address(es)
+     adrResponse {note, by, uid, at, onBehalf, applied, decisions:{pid:{d approve|reserve|decline, role, note}}}
+     sentAt / sentBy / sentTo / sentCount, editedAfterSend, createdAt / By / ByName / ByEmail, updatedAt
+   Administrators build and change the lists at any time. The ADR (anyone with
+   the ADR review stage) sees the lists that were sent, records a decision on
+   each name and can select the approved people in the pool — the usual next
+   step before an administrator adds them to the semester.
+══════════════════════════════════════════════════════════ */
+const SL_COL='adrShortlists';
+let SLS=[], SL_STATE='idle', SL_OPEN=null, SL_SEM=null, SL_F=null, SL_HOST='sl-host', SL_CTX={};
+const SL_STATUS={
+  draft:   {l:'Draft',         b:'badge-gray',   d:'Being prepared. It has not been sent to the ADR yet.'},
+  sent:    {l:'With the ADR',  b:'badge-purple', d:'Sent to the Associate Dean Research for a decision.'},
+  reviewed:{l:'ADR responded', b:'badge-blue',   d:'The ADR has recorded a decision. Select the approved people in the pool, add them to the semester, then close the shortlist.'},
+  closed:  {l:'Closed',        b:'badge-green',  d:'Finished and kept for the record.'},
+};
+const SL_STEP={draft:0,sent:1,reviewed:2,closed:3};
+const SL_DEC={approve:{l:'Approved',b:'badge-green'},reserve:{l:'Reserve',b:'badge-amber'},decline:{l:'Not this time',b:'badge-red'}};
+const slStatus=s=>SL_STATUS[s?.status]||SL_STATUS.draft;
+const slEntries=s=>Array.isArray(s?.entries)?s.entries:[];
+const slDec=(s,pid)=>s?.adrResponse?.decisions?.[pid]||null;
+const slPool=pid=>POOL.find(p=>p.id===pid)||null;
+const slSemLbl=s=>s?.semester?semesterLabel(s.semester):'No semester';
+const slByName=()=>String(myDisplayName()).slice(0,60);
+const slVisible=s=>isAdminUser() || (s.status||'draft')!=='draft'; // the ADR does not see drafts
+const slMatchF=(s,f)=>{ const st=s.status||'draft'; return f==='all' || (f==='open'&&st!=='closed') || st===f; };
+const slRoleOf=(s,e)=>(slDec(s,e.pid)?.d==='approve' && slDec(s,e.pid).role) || e.role || 'both';
+const slDue=iso=>{ if(!iso) return ''; const d=new Date(iso+'T12:00:00'); return isNaN(d)?iso:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); };
+const slAdrEmails=()=>OFFICERS.filter(o=>!o.disabled && o.email && (o.officeRoles||[]).includes('adr')).map(o=>o.email);
+const slSendTo=s=>String(s?.sendTo||'').trim() || slAdrEmails().join(', ');
+const slTitleFor=(sem,disc)=>`${disc?discLabel(disc)+' supervisors':'Supervisors'} for ${sem?semesterLabel(sem):'the semester'}`;
+const SL_RULES=`// ── Shortlists for the Associate Dean Research ──
+// Paste inside:  match /databases/{database}/documents { … }
+// This block ADDS to your existing rules; it does not replace them.
+match /adrShortlists/{id} {
+  // Administrators create, change and delete shortlists.
+  allow read, write: if request.auth != null &&
+    get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+  // The Associate Dean Research reads them and records a decision on the names.
+  allow read: if request.auth != null &&
+    'adr' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('officeRoles', []);
+  allow update: if request.auth != null &&
+    'adr' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('officeRoles', []) &&
+    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adrResponse', 'status', 'updatedAt']);
+}`;
+function slRulesHintHTML(){
+  return `<div class="card mb-16"><div class="fw-600" style="margin-bottom:6px">The database doesn't allow ADR shortlists yet</div>
+    <div class="text-sm text-muted">${isAdminUser()?`In Firebase Console → Firestore Database → Rules, paste the rules below inside <code>match /databases/{database}/documents { … }</code> (keep everything already there), press <strong>Publish</strong>, then refresh this page. <button type="button" class="read-more-btn" data-sl-copy-rules>Copy the rules</button>`:'Ask an administrator to publish the Firestore rules for ADR shortlists, then refresh this page.'}</div>
+    ${isAdminUser()?`<pre class="chip-code" style="display:block;white-space:pre;overflow:auto;max-height:280px;padding:12px;margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--text)">${esc(SL_RULES)}</pre>`:''}</div>`;
+}
+document.addEventListener('click',e=>{ if(e.target.closest('[data-sl-copy-rules]')) copyText(SL_RULES,'Rules copied — paste them into Firebase Console → Firestore → Rules'); });
+function slErr(e){
+  console.warn('ADR shortlist:',e.code||e.message,e);
+  if(e.code==='permission-denied'){ toast(isAdminUser()?'The database refused this change. Publish the ADR shortlist rules (shown on the Shortlists page) and try again.':'The database refused this change. Ask an administrator to publish the rules for ADR shortlists.','error',7000); return; }
+  toast('Error: '+(e.message||e),'error');
+}
+
+async function loadShortlists(){
+  SL_STATE='loading';
+  try{ const s=await getDocs(collection(db,SL_COL)); SLS=s.docs.map(d=>({id:d.id,...d.data()})); SL_STATE='ok'; }
+  catch(e){ SLS=[]; SL_STATE=e.code==='permission-denied'?'denied':'error'; console.warn('ADR shortlists not loaded:',e.code||e.message); }
+  return SL_STATE;
+}
+async function openShortlists(hostId, ctx){
+  SL_HOST=hostId; SL_CTX=ctx||{};
+  if(SL_SEM===null) SL_SEM=(isAdminUser()?adminSemester:null) || SEMESTERS.find(s=>s.isActive)?.id || '';
+  if(SL_F===null) SL_F=isAdminUser()?'open':'sent';
+  const host=el(hostId); if(!host) return;
+  host.innerHTML=`<div class="card" style="text-align:center;padding:36px"><div class="spinner"></div></div>`;
+  const admin=isAdminUser();
+  await Promise.all([loadShortlists(), loadPool().catch(()=>{}), admin?loadAllUsers().catch(()=>{}):null, admin?loadOfficers().catch(()=>{}):null]);
+  renderShortlists();
+  slUpdateRvCount();
+}
+async function openShortlistTab(){ await openShortlists('sl-host',{edit:isAdminUser(), respond:isAdminUser()}); refreshNavCounts(); }
+window.gotoShortlist=id=>{ const s=SLS.find(x=>x.id===id); SL_OPEN=id; if(s){ SL_SEM=s.semester||''; SL_F=slMatchF(s,'open')?'open':'all'; } gotoAdminTab('tab-shortlist'); };
+function slUpdateRvCount(){
+  const b=el('rv-sl-count'); if(!b) return;
+  const n=SL_STATE==='ok'?SLS.filter(s=>s.status==='sent').length:0;
+  b.textContent=n; b.classList.toggle('hidden',!n);
+}
+
+/* ── The list of shortlists, then the open one ── */
+function renderShortlists(){
+  const host=el(SL_HOST); if(!host) return;
+  if(SL_STATE==='denied'){ host.innerHTML=slRulesHintHTML(); return; }
+  if(SL_STATE!=='ok'){ host.innerHTML=`<div class="alert alert-danger">The shortlists could not be loaded. Check your connection and open this page again.</div>`; return; }
+  const ed=!!SL_CTX.edit;
+  const inSem=SLS.filter(slVisible).filter(s=>!SL_SEM || s.semester===SL_SEM);
+  const defs = ed ? [['open','Open'],['draft','Drafts'],['sent','With the ADR'],['reviewed','ADR responded'],['closed','Closed'],['all','All']]
+                  : [['sent','Waiting for you'],['reviewed','Responded'],['closed','Closed'],['all','All']];
+  if(!defs.some(d=>d[0]===SL_F)) SL_F=defs[0][0];
+  const list=inSem.filter(s=>slMatchF(s,SL_F)).sort((a,b)=>(tsDate(b.updatedAt)?.getTime()||Date.now())-(tsDate(a.updatedAt)?.getTime()||Date.now()));
+  if(SL_OPEN && !SLS.some(s=>s.id===SL_OPEN && slVisible(s))) SL_OPEN=null;
+  if(!SL_OPEN && list.length) SL_OPEN=list[0].id;
+  const semLbl=SL_SEM?semesterLabel(SL_SEM):'all semesters';
+  const rows=list.map(s=>{
+    const st=slStatus(s), en=slEntries(s), dec=en.filter(e=>slDec(s,e.pid)).length, ok=en.filter(e=>slDec(s,e.pid)?.d==='approve').length, on=s.id===SL_OPEN;
+    return `<tr class="${on?'row-sel':''}" data-sl-row="${esc(s.id)}" style="cursor:pointer">
+      <td><div class="fw-600">${esc(s.title||'Untitled shortlist')}</div><div class="text-xs text-muted">Prepared by ${esc(s.createdByName||'—')}</div></td>
+      <td class="text-sm">${esc(slSemLbl(s))}<div style="margin-top:3px">${s.discipline?discBadge(s.discipline):'<span class="text-xs text-muted">All disciplines</span>'}</div></td>
+      <td class="text-sm">${en.length} supervisor${en.length===1?'':'s'}${dec?`<div class="text-xs text-muted">${ok} approved · ${dec} decided</div>`:''}</td>
+      <td><span class="badge ${st.b}">${esc(st.l)}</span>${s.sentAt?`<div class="text-xs text-muted" style="margin-top:3px">sent ${esc(relTime(tsDate(s.sentAt)))}</div>`:''}${s.editedAfterSend&&ed?`<div class="text-xs c-amber" style="margin-top:2px">changed since sent</div>`:''}</td>
+      <td class="text-xs text-muted" style="white-space:nowrap">${esc(relTime(tsDate(s.updatedAt)))}</td>
+      <td style="text-align:right"><button class="btn btn-sm ${on?'btn-soft':''}" data-sl-open="${esc(s.id)}">${on?'Viewing':'Open'}</button></td></tr>`;
+  }).join('');
+  const empty = ed
+    ? `<div class="semsup-empty">${icon('i-list')}<div class="fw-600" style="color:var(--text)">${inSem.length?'No shortlists match this filter':`No shortlists for ${esc(semLbl)} yet`}</div>
+        <div class="text-sm" style="max-width:600px">1. Create a shortlist and add supervisors from the pool. &nbsp;2. Write a comment on each person and the arrangements. &nbsp;3. Send it to the ADR. &nbsp;4. Record the ADR's decision and select the approved people.</div>
+        <button class="btn btn-primary btn-sm" data-sl-new>${icon('i-list')}New shortlist</button></div>`
+    : `<div class="semsup-empty">${icon('i-list')}<div class="fw-600" style="color:var(--text)">${SL_F==='sent'?'No shortlists are waiting for you':'No shortlists here'}${SL_SEM?' for '+esc(semLbl):''}</div><div class="text-sm">When a course coordinator sends you a shortlist of recommended supervisors, it appears here.</div></div>`;
+  host.innerHTML=`
+    <div class="card table-card mb-16" id="sl-list-card">
+      <div class="table-toolbar">
+        <div class="campus-pills">${defs.map(([k,l])=>`<button class="campus-pill ${SL_F===k?'active':''}" data-sl-f="${k}">${esc(l)} (${inSem.filter(s=>slMatchF(s,k)).length})</button>`).join('')}</div>
+        <div class="spacer"></div>
+        <select data-sl-sem title="Semester" style="width:auto;min-width:200px;height:34px"><option value="">All semesters</option>${SEMESTERS.map(s=>`<option value="${s.id}" ${s.id===SL_SEM?'selected':''}>${esc(semesterLabel(s.id))}${s.isActive?' (Active)':''}</option>`).join('')}</select>
+        ${ed?`<button class="btn btn-sm btn-primary" data-sl-new>${icon('i-list')}New shortlist</button>`:''}
+      </div>
+      ${list.length?`<div class="tw"><table><thead><tr><th>Shortlist</th><th>Semester · discipline</th><th>Supervisors</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:empty}
+    </div>
+    <div id="sl-detail"></div>`;
+  host.querySelectorAll('[data-sl-f]').forEach(b=>b.onclick=()=>{ SL_F=b.dataset.slF; SL_OPEN=null; renderShortlists(); });
+  host.querySelector('[data-sl-sem]').onchange=e=>{ SL_SEM=e.target.value; SL_OPEN=null; renderShortlists(); };
+  host.querySelectorAll('[data-sl-new]').forEach(b=>b.onclick=()=>slNewModal());
+  host.querySelectorAll('[data-sl-row]').forEach(r=>r.onclick=e=>{ if(e.target.closest('button,a,select,input,textarea')&&!e.target.closest('[data-sl-open]')) return; SL_OPEN=r.dataset.slRow; renderShortlists(); host.querySelector('#sl-detail')?.scrollIntoView({behavior:'smooth',block:'start'}); });
+  renderSlDetail();
+  if(SL_HOST==='sl-host') refreshNavCounts();
+}
+
+/* What to flag next to a person on a shortlist. */
+function slWarnings(s,e,p){
+  const w=[], sem=s.semester;
+  if(!p) return [['No longer in the supervisor pool','badge-red']];
+  if(p.active===false) w.push(['Inactive in the pool','badge-red']);
+  const st=sem?poolSemState(p,sem):'';
+  if(st==='invited') w.push([`On the ${semesterLabel(sem)} list`,'badge-blue']);
+  else if(st==='selected') w.push([`Selected in the pool${poolSelRole(p,sem)?' as '+(ROLE_WORD[poolSelRole(p,sem)]||''):''}`,'badge-purple']);
+  if(s.discipline && (p.disciplines||[]).length && !discCovered(p.disciplines).includes(s.discipline)) w.push([`Not listed for ${discLabel(s.discipline)}`,'badge-amber']);
+  if((s.arr?.campusIds||[]).length && (p.campusIds||[]).length && !(p.campusIds||[]).some(c=>s.arr.campusIds.includes(c))) w.push(['Different campus','badge-amber']);
+  const miss=poolMissing(p).filter(m=>['cv','hdr','areas','disc'].includes(m.k)); if(miss.length) w.push([`Missing: ${miss.map(m=>m.short).join(', ')}`,'badge-amber']);
+  if(poolAccount(p)?.disabled) w.push(['Account disabled','badge-red']);
+  return w;
+}
+function renderSlDetail(){
+  const box=el(SL_HOST)?.querySelector('#sl-detail'); if(!box) return;
+  const s=SLS.find(x=>x.id===SL_OPEN); if(!s){ box.innerHTML=''; return; }
+  const ed=!!SL_CTX.edit, rs=!!SL_CTX.respond, st=slStatus(s), en=slEntries(s), A=s.arr||{}, R=s.adrResponse||{}, sem=s.semester;
+  const isAdr=isADRUser() && !isAdminUser();
+  const step=SL_STEP[s.status||'draft']??0;
+  const steps=['Prepared','Sent to the ADR','ADR decision','Closed'].map((l,i)=>`<div class="step ${i<step||(i===3&&step===3)?'done':i===step?'now':''}">${esc(l)}<small>${i<step||(i===3&&step===3)?'Done':i===step?'Now':'To come'}</small></div>`).join('');
+  // How the proposed names cover what is needed
+  const roleN=k=>en.filter(e=>{ const r=slRoleOf(s,e); return r===k||r==='both'; }).length;
+  const pN=roleN('principal'), cN=roleN('co');
+  const decN=k=>en.filter(e=>slDec(s,e.pid)?.d===k).length;
+  const appr=en.map(e=>({e,p:slPool(e.pid),dec:slDec(s,e.pid)})).filter(x=>x.dec?.d==='approve' && x.p && x.p.active!==false);
+  const toSelect=sem?appr.filter(x=>{ const ps=poolSemState(x.p,sem); return ps!=='invited' && !(ps==='selected' && poolSelRole(x.p,sem)===slRoleOf(s,x.e)); }):[];
+  const toInvite=sem?appr.filter(x=>poolSemState(x.p,sem)==='selected'):[];
+  const warnN=en.filter(e=>slWarnings(s,e,slPool(e.pid)).some(w=>w[1]!=='badge-blue'&&w[1]!=='badge-purple')).length;
+  const camp=(A.campusIds||[]).map(id=>CAMPUSES.find(c=>c.id===id)?.name).filter(Boolean);
+  const need=(n,k)=>Number.isInteger(n)&&n>0 ? `<span class="of">/ ${n} needed</span>` : '';
+  const pct=(a,b)=>Number.isInteger(b)&&b>0?Math.min(100,Math.round(a/b*100)):null;
+  const statCard=(val,needV,lbl,sub,cls='')=>{ const p=pct(val,needV); return `<div class="stat-card ${cls}" style="box-shadow:none"><div class="stat-val">${val}${need(needV)}</div><div class="stat-lbl">${lbl}</div>${p!==null?`<div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div>`:''}${sub?`<div class="stat-sub">${sub}</div>`:''}</div>`; };
+
+  const semOpts=SEMESTERS.map(x=>`<option value="${x.id}" ${x.id===sem?'selected':''}>${esc(semesterLabel(x.id))}</option>`).join('');
+  const arrCard = ed ? `
+    <div class="card">
+      <div class="card-header" style="margin-bottom:12px"><h3>${icon('i-sliders')}Arrangements &amp; message to the ADR</h3></div>
+      <div class="g2">
+        <div class="form-group" style="grid-column:1/-1"><label>Title</label><input type="text" data-slf="title" maxlength="120" value="${esc(s.title||'')}"/></div>
+        <div class="form-group"><label>Semester</label><select data-slf="semester"><option value="">— Choose —</option>${semOpts}</select></div>
+        <div class="form-group"><label>Discipline</label><select data-slf="discipline"><option value="">All disciplines</option>${DISCIPLINES.map(d=>`<option value="${d.id}" ${s.discipline===d.id?'selected':''}>${esc(d.label)}</option>`).join('')}</select></div>
+        <div class="form-group"><label>Principal supervisors needed</label><input type="number" min="0" max="99" data-slf="needP" value="${Number.isInteger(A.needP)?A.needP:''}" placeholder="Not set"/></div>
+        <div class="form-group"><label>Associate (co-)supervisors needed</label><input type="number" min="0" max="99" data-slf="needC" value="${Number.isInteger(A.needC)?A.needC:''}" placeholder="Not set"/></div>
+        <div class="form-group"><label>Decision needed by</label><input type="date" data-slf="due" value="${esc(A.due||'')}"/></div>
+        <div class="form-group"><label>ADR's email <span class="opt">(several: separate with commas)</span></label><input type="text" data-slf="sendTo" value="${esc(s.sendTo||'')}" placeholder="${esc(slAdrEmails().join(', ')||'e.g. adr@cihe.edu.au')}"/></div>
+      </div>
+      ${CAMPUSES.length?`<div class="form-group"><label>Campus(es) these supervisors are for <span class="opt">(optional)</span></label><div class="sem-box"><div class="sem-list" style="border:none;margin:0;padding:0">${CAMPUSES.map(c=>`<label class="check-row"><input type="checkbox" data-slf-campus="${c.id}" ${(A.campusIds||[]).includes(c.id)?'checked':''}/> <span>${esc(campusLabel(c))}</span></label>`).join('')}</div></div></div>`:''}
+      <div class="form-group"><label>Other arrangements <span class="opt">(induction, availability, workload, meetings, conditions…)</span></label><textarea data-slf="other" rows="3" maxlength="2000" placeholder="e.g. New supervisors to attend the induction on 3 February. Dr Lee is available from Week 3 only. Two names are reserves in case of withdrawals.">${esc(A.other||'')}</textarea></div>
+      <div class="form-group"><label>Message to the ADR <span class="opt">(at the top of the email and the printed list)</span></label><textarea data-slf="cover" rows="4" maxlength="3000" placeholder="e.g. Please find below the supervisors I recommend for the IT students starting this semester. All have confirmed their availability.">${esc(s.cover||'')}</textarea></div>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" data-sla="saveArr">${icon('i-check')}Save</button><span class="text-xs text-muted">Comments on each person are saved as you type them in the table below.</span></div>
+    </div>`
+    : `<div class="card">
+      <div class="card-header" style="margin-bottom:10px"><h3>${icon('i-sliders')}Arrangements</h3></div>
+      ${s.cover?`<div class="alert alert-info" style="white-space:pre-wrap"><strong>Message from ${esc(s.createdByName||'the course coordinator')}</strong><br>${esc(s.cover)}</div>`:''}
+      <div class="kv">${kvHTML('Semester',slSemLbl(s))}${kvHTML('Discipline',s.discipline?discLong(s.discipline):'All disciplines')}${kvHTML('Principal supervisors needed',Number.isInteger(A.needP)?String(A.needP):'Not set')}${kvHTML('Associate supervisors needed',Number.isInteger(A.needC)?String(A.needC):'Not set')}${kvHTML('Campus(es)',camp.join(', ')||'Any')}${kvHTML('Decision needed by',slDue(A.due)||'Not set')}${A.other?kvHTML('Other arrangements',A.other,'wide'):''}</div>
+    </div>`;
+  const sumCard=`<div class="card">
+      <div class="card-header" style="margin-bottom:12px"><h3>${icon('i-layers')}At a glance</h3>${A.due?`<span class="badge ${new Date(A.due+'T23:59:59')<new Date()&&!['reviewed','closed'].includes(s.status)?'badge-red':'badge-gray'}">${icon('i-cal','ic-sm')}Decision by ${esc(slDue(A.due))}</span>`:''}</div>
+      <div class="sl-cov">
+        ${statCard(pN,A.needP,'Can be principal','Recommended as principal or both','hl')}
+        ${statCard(cN,A.needC,'Can be associate','Recommended as associate or both','hl2')}
+        ${statCard(decN('approve'),null,'Approved by the ADR',`${decN('reserve')} reserve · ${decN('decline')} not this time`)}
+        ${statCard(en.length-en.filter(e=>slDec(s,e.pid)).length,null,'Waiting for a decision',`${en.length} on the shortlist`)}
+      </div>
+      ${warnN?`<div class="alert alert-warning mt-16" style="margin-bottom:0">${warnN} ${warnN===1?'person has':'people have'} something to check — see the notes under their name.</div>`:''}
+      ${camp.length?`<p class="text-xs text-muted mt-8">For: ${esc(camp.join(', '))}</p>`:''}
+    </div>`;
+
+  const body=en.length ? en.map((e,i)=>{
+    const p=slPool(e.pid), name=p?poolName(p):(e.name||'—'), d=slDec(s,e.pid), warn=slWarnings(s,e,p);
+    const cv=p&&safeUrl(poolCv(p)), fo=p&&!cv&&safeUrl(p.docFolder), pr=p&&safeUrl(p.profileLink);
+    const links=cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr?`<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}Profile</a>`:''}</div>`:'';
+    const pid=esc(e.pid);
+    const roleCell = ed
+      ? `<select class="sel-as" data-sl-role="${pid}" title="The role you recommend">${['principal','co','both'].map(k=>`<option value="${k}" ${e.role===k?'selected':''}>${esc(ROLE_WORD[k])}</option>`).join('')}</select>${p&&poolRecType(p)&&poolRecType(p)!==e.role?`<div class="text-xs text-muted" style="margin-top:4px">Pool suggests ${esc(ROLE_WORD[poolRecType(p)]||'')}</div>`:''}`
+      : `<span class="badge badge-blue">${esc(ROLE_WORD[e.role]||'Any role')}</span>`;
+    const comCell = ed
+      ? `<textarea class="sl-com" data-sl-com="${pid}" rows="3" maxlength="1500" placeholder="Why you recommend them, conditions, availability…">${esc(e.comment||'')}</textarea>`
+      : (e.comment?`<div class="note-text">${esc(e.comment)}</div>`:'<span class="text-xs text-muted">No comment</span>');
+    const decCell = rs
+      ? `<div class="sl-dec"><select data-sl-dec="${pid}" title="${isAdr?'Your decision':'The ADR\'s decision'}"><option value="">— Not decided —</option>${Object.entries(SL_DEC).map(([k,v])=>`<option value="${k}" ${d?.d===k?'selected':''}>${esc(v.l)}</option>`).join('')}</select>
+          ${d?.d==='approve'?`<select data-sl-decrole="${pid}" title="Approved as">${['principal','co','both'].map(k=>`<option value="${k}" ${(d.role||e.role)===k?'selected':''}>as ${esc(ROLE_WORD[k])}</option>`).join('')}</select>`:''}
+          <input type="text" data-sl-decnote="${pid}" maxlength="500" value="${esc(d?.note||'')}" placeholder="${isAdr?'Note (optional)':'ADR\'s note (optional)'}"/></div>`
+      : (d?`<span class="badge ${SL_DEC[d.d]?.b||'badge-gray'}">${esc(SL_DEC[d.d]?.l||d.d)}${d.d==='approve'&&d.role?' as '+esc(ROLE_WORD[d.role]||''):''}</span>${d.note?`<div class="text-xs" style="margin-top:4px;white-space:pre-wrap">${esc(d.note)}</div>`:''}`:'<span class="text-xs text-muted">Not decided yet</span>');
+    const acts=[];
+    if(ed){
+      acts.push(`<div class="sl-ord"><button class="btn btn-sm btn-ghost" data-sl-mv="-1" data-pid="${pid}" ${i===0?'disabled':''} title="Move up" aria-label="Move up">▲</button><button class="btn btn-sm btn-ghost" data-sl-mv="1" data-pid="${pid}" ${i===en.length-1?'disabled':''} title="Move down" aria-label="Move down">▼</button></div>`);
+    }
+    if(p) acts.push(`<button class="btn btn-sm btn-ghost" data-sl-view="${pid}" title="Their details in the pool">${icon('i-eye')}</button>`);
+    if(ed) acts.push(`<button class="btn btn-sm btn-danger" data-sl-del="${pid}" title="Remove from this shortlist">${icon('i-x')}</button>`);
+    return `<tr>
+      <td class="text-sm text-muted" style="width:34px">${i+1}</td>
+      <td style="min-width:230px"><div class="fw-600">${esc(name)} ${p?affBadge(poolAff(p)):''}</div>${p?hdrChipsHTML(p):''}<div class="text-xs text-muted">${esc((p?.email||e.email)||'no email')}${p?.position?' · '+esc(p.position):''}${p?.institution?' · '+esc(p.institution):''}</div>${links}
+        ${warn.length?`<div class="sl-warn">${warn.map(([t,c])=>`<span class="badge ${c}" style="font-size:10.5px">${esc(t)}</span>`).join('')}</div>`:''}</td>
+      <td class="text-sm" style="min-width:150px">${p?((p.disciplines||[]).map(x=>discBadge(x)).join(' ')||'<span class="badge badge-amber">Discipline not set</span>'):''}<div class="text-xs text-muted" style="margin-top:3px">${p?'Applied as '+esc(LEVEL_SHORT[p.level]||p.level||'—'):''}</div>${p?poolRecHTML(p):''}<div class="text-xs" style="margin-top:3px">${esc((p?.campusNames||[]).join(', '))}</div></td>
+      <td style="min-width:150px">${roleCell}</td>
+      <td style="min-width:240px">${comCell}</td>
+      <td style="min-width:${rs?200:130}px">${decCell}</td>
+      <td><div class="flex gap-8" style="justify-content:flex-end;align-items:center">${acts.join('')}</div></td></tr>`;
+  }).join('') : `<tr><td colspan="7"><div class="semsup-empty">${icon('i-users')}<div class="fw-600" style="color:var(--text)">Nobody on this shortlist yet</div>${ed?`<div class="text-sm">Add supervisors from the pool. You can also tick people on the Supervisor pool page and press <strong>Add to ADR shortlist</strong>.</div><button class="btn btn-primary btn-sm" data-sla="add">${icon('i-userplus')}Add from the pool</button>`:''}</div></td></tr>`;
+
+  const showApply=rs && sem && toSelect.length, showInvite=isAdminUser() && sem && toInvite.length;
+  box.innerHTML=`
+    <div class="card mb-16">
+      <div class="card-header" style="align-items:flex-start;margin-bottom:8px">
+        <div style="min-width:0"><span class="eyebrow">${icon('i-list','ic-sm')}Shortlist for the Associate Dean Research</span>
+          <h3 style="font-size:1.2rem;margin-top:4px">${esc(s.title||'Untitled shortlist')}</h3>
+          <div class="text-sm text-muted" style="margin-top:2px">${esc(slSemLbl(s))} · ${esc(s.discipline?discLong(s.discipline):'All disciplines')} · prepared by ${esc(s.createdByName||'—')}${s.createdAt?' on '+esc(fmtDate(s.createdAt)):''}</div></div>
+        <div class="flex gap-8" style="flex-wrap:wrap;justify-content:flex-end">
+          ${ed&&s.status!=='closed'?`<button class="btn btn-sm btn-primary" data-sla="send">${icon('i-send')}${s.sentAt?'Send again to the ADR':'Send to the ADR'}</button>`:''}
+          <button class="btn btn-sm" data-sla="xlsx" title="Download as an Excel file, e.g. to attach to an email">${icon('i-download')}Excel</button>
+          <button class="btn btn-sm" data-sla="print" title="A printable page — print it or save it as PDF">${icon('i-file')}Print / PDF</button>
+          ${ed?`<button class="btn btn-sm" data-sla="dup" title="Start a new shortlist from this one, e.g. for another semester">${icon('i-copy')}Duplicate</button>`:''}
+          ${isAdminUser()?`<button class="btn btn-sm btn-ghost" data-sla="history" title="Change history">${icon('i-history')}</button>`:''}
+          ${ed?`<button class="btn btn-sm" data-sla="${s.status==='closed'?'reopen':'close'}">${s.status==='closed'?'Reopen':'Close'}</button><button class="btn btn-sm btn-danger" data-sla="delete" title="Delete this shortlist">${icon('i-trash')}</button>`:''}
+        </div>
+      </div>
+      <div class="steps">${steps}</div>
+      <div class="flex items-center gap-8 mt-8" style="flex-wrap:wrap"><span class="badge ${st.b}">${esc(st.l)}</span><span class="text-sm text-muted">${esc(st.d)}</span>
+        ${s.sentAt?`<span class="text-xs text-muted">· Sent ${esc(fmtDate(s.sentAt))}${s.sentBy?' by '+esc(s.sentBy):''}${s.sentTo?' to '+esc(s.sentTo):''}${s.sentCount>1?` (${s.sentCount} times)`:''}</span>`:''}</div>
+      ${s.editedAfterSend&&ed?`<div class="alert alert-warning mt-8" style="margin-bottom:0">This shortlist has changed since it was sent to the ADR. Use <strong>Send again to the ADR</strong> so they have the latest version.</div>`:''}
+    </div>
+    <div class="grid-2">${arrCard}${sumCard}</div>
+    <div class="card table-card mt-16" id="sl-entries">
+      <div class="table-toolbar">
+        <h3 style="margin:0">${icon('i-users')} Recommended supervisors <span class="text-xs text-muted" style="font-weight:500">· ${en.length}</span></h3>
+        <div class="spacer"></div>
+        ${ed?`<button class="btn btn-sm btn-primary" data-sla="add">${icon('i-userplus')}Add from the pool</button>`:''}
+        ${showApply?`<button class="btn btn-sm" data-sla="apply" title="Mark the approved people as selected in the supervisor pool for ${esc(semesterLabel(sem))}">${icon('i-check')}Select ${toSelect.length} approved in the pool</button>`:''}
+        ${showInvite?`<button class="btn btn-sm btn-primary" data-sla="invite" title="Put the approved, selected people on the ${esc(semesterLabel(sem))} supervisor list">${icon('i-userplus')}Add ${toInvite.length} to ${esc(semesterLabel(sem))}</button>`:''}
+      </div>
+      ${rs&&en.length?`<div class="text-xs text-muted" style="padding:10px 14px 0">${isAdr?'Record your decision on each person in the last column. It is saved straight away and the course coordinator sees it.':'Record the ADR\'s decision in the last column when they reply by email or in a meeting.'}</div>`:''}
+      <div class="tw sl-table"><table><thead><tr><th>#</th><th>Supervisor</th><th>Discipline · campus</th><th>Recommended as</th><th>Comment for the ADR</th><th>ADR decision</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
+    </div>
+    <div class="card mt-16">
+      <div class="card-header" style="margin-bottom:10px"><h3>${icon('i-shield')}Response from the Associate Dean Research</h3>${R.at?`<span class="text-xs text-muted">${esc(R.by||'')}${R.onBehalf?' (recorded on behalf of the ADR)':''} · ${esc(fmtDate(R.at))}</span>`:''}</div>
+      ${rs?`<p class="card-sub" style="margin-top:-6px">${isAdr?'A reply for the course coordinator, e.g. conditions, who to ask next, or what else you need.':'When the ADR replies outside this app, record their reply here so it stays with the shortlist.'}</p>
+        <textarea data-sl-reply rows="3" maxlength="2000" placeholder="${isAdr?'e.g. Approved as listed. Please ask Dr Lee to complete the induction first.':'e.g. Emailed reply 12 Feb: approved as listed, keep the two reserves.'}">${esc(R.note||'')}</textarea>
+        <div class="form-actions mt-8"><button class="btn btn-sm btn-primary" data-sla="reply">${icon('i-check')}Save reply</button>${isAdr&&s.createdByEmail?`<button class="btn btn-sm" data-sla="mailBack">${icon('i-mail')}Email the decision to ${esc(s.createdByName||'the course coordinator')}</button>`:''}</div>`
+        : (R.note?`<div class="note-text">${esc(R.note)}</div>`:`<div class="text-sm text-muted">No reply yet.</div>`)}
+      ${R.applied?`<p class="text-xs text-muted mt-8">${icon('i-check','ic-sm')} ${R.applied.n} approved ${R.applied.n===1?'person was':'people were'} selected in the supervisor pool by ${esc(R.applied.by||'')} on ${esc(fmtDate(R.applied.at))}.</p>`:''}
+    </div>`;
+  slBindDetail(box, s);
+}
+function slBindDetail(box, s){
+  const q=sel=>box.querySelector(sel);
+  box.querySelectorAll('[data-sla]').forEach(b=>b.onclick=()=>slAction(b.dataset.sla, s, b));
+  box.querySelectorAll('[data-sl-role]').forEach(x=>x.onchange=()=>slEntryPatch(s, x.dataset.slRole, {role:x.value}, true));
+  box.querySelectorAll('[data-sl-com]').forEach(x=>x.onchange=()=>slEntryPatch(s, x.dataset.slCom, {comment:x.value.trim().slice(0,1500)}, false));
+  box.querySelectorAll('[data-sl-mv]').forEach(b=>b.onclick=()=>slMove(s, b.dataset.pid, parseInt(b.dataset.slMv,10)));
+  box.querySelectorAll('[data-sl-del]').forEach(b=>b.onclick=()=>slRemove(s, b.dataset.slDel));
+  box.querySelectorAll('[data-sl-view]').forEach(b=>b.onclick=()=>{ const p=slPool(b.dataset.slView); if(p) openPoolModal(p,false); });
+  const decVal=pid=>({d:box.querySelector(`[data-sl-dec="${CSS.escape(pid)}"]`)?.value||'', role:box.querySelector(`[data-sl-decrole="${CSS.escape(pid)}"]`)?.value||'', note:box.querySelector(`[data-sl-decnote="${CSS.escape(pid)}"]`)?.value.trim()||''});
+  box.querySelectorAll('[data-sl-dec]').forEach(x=>x.onchange=()=>slSetDecision(s, x.dataset.slDec, decVal(x.dataset.slDec), true));
+  box.querySelectorAll('[data-sl-decrole]').forEach(x=>x.onchange=()=>slSetDecision(s, x.dataset.slDecrole, decVal(x.dataset.slDecrole), true));
+  box.querySelectorAll('[data-sl-decnote]').forEach(x=>x.onchange=()=>{ const v=decVal(x.dataset.slDecnote); if(!v.d && v.note){ toast('Choose a decision first, then add the note','info'); return; } slSetDecision(s, x.dataset.slDecnote, v, false); });
+  // Keep the arrangements' title in step when the semester or discipline is changed and the title was the automatic one.
+  const ti=q('[data-slf="title"]'), se=q('[data-slf="semester"]'), di=q('[data-slf="discipline"]');
+  const auto=()=>ti && ti.value.trim()===slTitleFor(s.semester,s.discipline);
+  [se,di].forEach(x=>x&&x.addEventListener('change',()=>{ if(auto()) ti.value=slTitleFor(se.value,di.value); }));
+}
+
+/* ── Saving: always re-read first, so two people editing do not undo each other ── */
+async function slMutate(s, fn, act, det){
+  const ref=doc(db,SL_COL,s.id);
+  const snap=await getDoc(ref); if(!snap.exists()) throw new Error('This shortlist has been deleted.');
+  const cur={id:s.id,...snap.data()};
+  const patch=fn(cur); if(!patch) return null;
+  if(isAdminUser() && ['sent','reviewed'].includes(cur.status) && !('status' in patch) && !('adrResponse' in patch)) patch.editedAfterSend=true;
+  await updateDoc(ref,{...patch, updatedAt:serverTimestamp()});
+  Object.assign(cur,patch,{updatedAt:Timestamp.now()});
+  const i=SLS.findIndex(x=>x.id===s.id); if(i>=0) SLS[i]=cur; else SLS.push(cur);
+  if(act) logAct(act, cur.title||'Shortlist', det, s.id);
+  return cur;
+}
+async function slEntryPatch(s, pid, patch, rerender){
+  const e=slEntries(s).find(x=>x.pid===pid); if(!e) return;
+  try{
+    const nm=slPool(pid)?poolName(slPool(pid)):e.name;
+    await slMutate(s, cur=>({entries:slEntries(cur).map(x=>x.pid===pid?{...x,...patch}:x)}), 'sl.edit', patch.role?`${nm}: recommended as ${ROLE_WORD[patch.role]}`:`${nm}: comment for the ADR`);
+    if(rerender) renderShortlists(); else { Object.assign(e,patch); toast('Comment saved','success',1800); }
+  }catch(err){ slErr(err); }
+}
+async function slMove(s, pid, dir){
+  try{ await slMutate(s, cur=>{ const en=[...slEntries(cur)], i=en.findIndex(x=>x.pid===pid), j=i+dir; if(i<0||j<0||j>=en.length) return null; [en[i],en[j]]=[en[j],en[i]]; return {entries:en}; }); renderShortlists(); }
+  catch(e){ slErr(e); }
+}
+async function slRemove(s, pid){
+  const e=slEntries(s).find(x=>x.pid===pid); if(!e) return;
+  const nm=slPool(pid)?poolName(slPool(pid)):e.name;
+  if(!confirm(`Remove ${nm} from "${s.title}"?${e.comment?'\n\nYour comment about them is removed too.':''}\n\nThey stay in the supervisor pool.`)) return;
+  try{ await slMutate(s, cur=>({entries:slEntries(cur).filter(x=>x.pid!==pid)}), 'sl.remove', nm); renderShortlists(); toast(`${nm} removed from the shortlist`,'info'); }
+  catch(err){ slErr(err); }
+}
+async function slAddPeople(s, people){
+  const have=new Set(slEntries(s).map(e=>e.pid)), add=people.filter(p=>p && !have.has(p.id));
+  if(!add.length){ toast('Everyone chosen is already on this shortlist','info'); return 0; }
+  const by=slByName(), now=Date.now();
+  const mk=p=>({pid:p.id, name:poolName(p), email:p.email||'', role:p.adminNote?.rec||poolRecType(p)||p.supervisorType||'both', comment:String(p.adminNote?.text||'').slice(0,1500), addedAt:now, addedBy:by});
+  await slMutate(s, cur=>{ const h=new Set(slEntries(cur).map(e=>e.pid)); const n=add.filter(p=>!h.has(p.id)).map(mk); return n.length?{entries:[...slEntries(cur),...n]}:null; },
+    'sl.add', add.length===1?poolName(add[0]):`${add.length} supervisors: ${add.map(poolName).join(', ')}`);
+  return add.length;
+}
+async function slSetDecision(s, pid, val, rerender){
+  const e=slEntries(s).find(x=>x.pid===pid); if(!e) return;
+  const nm=slPool(pid)?poolName(slPool(pid)):e.name;
+  try{
+    await slMutate(s, cur=>{
+      const ar={...(cur.adrResponse||{})}, dec={...(ar.decisions||{})};
+      if(val.d) dec[pid]={d:val.d, role:val.d==='approve'?(val.role||e.role||'both'):'', note:String(val.note||'').slice(0,500)}; else delete dec[pid];
+      Object.assign(ar,{decisions:dec, by:slByName(), uid:ME.uid, at:Timestamp.now(), onBehalf:!isADRUser()});
+      const patch={adrResponse:ar};
+      if(['draft','sent'].includes(cur.status||'draft') && Object.keys(dec).length) patch.status='reviewed';
+      return patch;
+    }, 'sl.adr', `${nm}: ${val.d?SL_DEC[val.d].l+(val.d==='approve'?' as '+ROLE_WORD[val.role||e.role]:''):'decision cleared'}`);
+    if(rerender) renderShortlists(); else toast('Note saved','success',1800);
+  }catch(err){ slErr(err); renderShortlists(); }
+}
+
+/* ── Header and table buttons ── */
+async function slAction(kind, s, btn){
+  if(kind==='add') return slPicker(s);
+  if(kind==='send') return slSendModal(s);
+  if(kind==='xlsx') return slXlsx(s);
+  if(kind==='print') return slPrint(s);
+  if(kind==='dup') return slNewModal({from:s});
+  if(kind==='history') return showHistory(s.id, s.title||'Shortlist');
+  if(kind==='apply') return slApply(s);
+  if(kind==='invite') return slInvite(s);
+  if(kind==='mailBack') return slMailBack(s);
+  const box=el(SL_HOST);
+  try{
+    if(kind==='saveArr'){
+      const f=k=>box.querySelector(`[data-slf="${k}"]`)?.value.trim()??'';
+      const num=k=>{ const v=f(k); if(v==='') return null; const n=parseInt(v,10); return Number.isInteger(n)&&n>=0&&n<=99?n:NaN; };
+      const needP=num('needP'), needC=num('needC');
+      if(Number.isNaN(needP)||Number.isNaN(needC)){ toast('The numbers needed must be whole numbers from 0 to 99','error'); return; }
+      const title=f('title').slice(0,120);
+      if(!title){ toast('Give the shortlist a title','error'); box.querySelector('[data-slf="title"]')?.focus(); return; }
+      const sendTo=f('sendTo').slice(0,300);
+      const bad=sendTo.split(/[,;\s]+/).filter(Boolean).filter(a=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a));
+      if(bad.length){ toast(`Not an email address: ${bad.join(', ')}`,'error'); return; }
+      const arr={needP, needC, due:f('due'), other:f('other').slice(0,2000), campusIds:[...box.querySelectorAll('[data-slf-campus]:checked')].map(c=>c.dataset.slfCampus)};
+      btn.disabled=true;
+      await slMutate(s, ()=>({title, semester:f('semester'), discipline:f('discipline'), sendTo, cover:f('cover').slice(0,3000), arr}), 'sl.edit', 'Arrangements and message');
+      if(SL_SEM && f('semester')) SL_SEM=f('semester'); // keep it in view if the semester changed
+      renderShortlists(); toast('Saved','success');
+    }
+    else if(kind==='reply'){
+      const note=box.querySelector('[data-sl-reply]')?.value.trim().slice(0,2000)||'';
+      btn.disabled=true;
+      await slMutate(s, cur=>{ const ar={...(cur.adrResponse||{}), note, by:slByName(), uid:ME.uid, at:Timestamp.now(), onBehalf:!isADRUser()}; const p={adrResponse:ar}; if(['draft','sent'].includes(cur.status||'draft') && note) p.status='reviewed'; return p; }, 'sl.adr', note?'Reply: '+note:'Reply removed');
+      renderShortlists(); toast('Reply saved','success');
+    }
+    else if(kind==='close' || kind==='reopen'){
+      if(kind==='close'){
+        const open=slEntries(s).filter(e=>!slDec(s,e.pid)).length;
+        if(!confirm(`Close "${s.title}"?${open?`\n\n${open} ${open===1?'person has':'people have'} no ADR decision recorded.`:''}\n\nIt is kept for the record and you can reopen it at any time.`)) return;
+      }
+      const to = kind==='close' ? 'closed' : (s.adrResponse?.decisions && Object.keys(s.adrResponse.decisions).length ? 'reviewed' : s.sentAt ? 'sent' : 'draft');
+      await slMutate(s, ()=>({status:to}), 'sl.status', SL_STATUS[to].l);
+      if(kind==='close' && SL_F!=='all' && SL_F!=='closed'){ SL_OPEN=s.id; SL_F='all'; }
+      renderShortlists(); toast(kind==='close'?'Shortlist closed':'Shortlist reopened','success');
+    }
+    else if(kind==='delete'){
+      if(!confirm(`Delete the shortlist "${s.title}"?\n\nIts ${slEntries(s).length} name(s), your comments and any ADR decisions are removed permanently. The people stay in the supervisor pool, and anyone already selected or added to a semester stays so.\n\nTip: use Close instead to keep it for the record.`)) return;
+      await deleteDoc(doc(db,SL_COL,s.id));
+      SLS=SLS.filter(x=>x.id!==s.id); SL_OPEN=null;
+      logAct('sl.delete', s.title||'Shortlist', `${slEntries(s).length} supervisor(s) · ${slSemLbl(s)}`, s.id);
+      renderShortlists(); toast('Shortlist deleted','info');
+    }
+  }catch(e){ slErr(e); }
+  finally{ if(btn) btn.disabled=false; }
+}
+
+/* ── New shortlist (or a copy of one) ── */
+function slNewModal(opts={}){
+  if(!isAdminUser()) return;
+  const from=opts.from||null, people=(opts.people||[]).filter(Boolean);
+  const m=miniModal('sl-new-modal', `${icon('i-list','ic-sm')}Shortlists for the ADR`);
+  m.querySelector('[data-mm-title]').textContent = from ? 'Duplicate shortlist' : 'New shortlist';
+  const sem0 = opts.sem || (from?from.semester:'') || SL_SEM || adminSemester || SEMESTERS.find(s=>s.isActive)?.id || '';
+  const disc0 = from ? (from.discipline||'') : opts.disc!==undefined ? opts.disc : (adminDiscipline!=='all'?adminDiscipline:'');
+  const body=m.querySelector('[data-mm-body]');
+  body.innerHTML=`<p class="modal-desc">${from?`A new draft with the same ${slEntries(from).length} supervisor(s), for example for another semester. The ADR's decisions are not copied.`:people.length?`It starts with the ${people.length} supervisor(s) you ticked in the pool.`:'A list of supervisors from the pool that you recommend to the Associate Dean Research. You can add and remove people, and change everything, at any time.'}</p>
+    <div class="g2">
+      <div class="form-group"><label>Semester</label><select data-sln="sem"><option value="">— Choose —</option>${SEMESTERS.map(s=>`<option value="${s.id}" ${s.id===sem0?'selected':''}>${esc(semesterLabel(s.id))}${s.isActive?' (Active)':''}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Discipline</label><select data-sln="disc"><option value="">All disciplines</option>${DISCIPLINES.map(d=>`<option value="${d.id}" ${d.id===disc0?'selected':''}>${esc(d.label)}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-group"><label>Title</label><input type="text" data-sln="title" maxlength="120" value="${esc(from?('Copy of '+(from.title||'shortlist')).slice(0,120):slTitleFor(sem0,disc0))}"/></div>
+    ${from?`<label class="check-row"><input type="checkbox" data-sln="keep" checked/> <span>Copy the comments on each person, the arrangements and the message to the ADR</span></label>`:''}
+    <div class="form-actions mt-16"><button class="btn btn-primary" data-sln-go>${icon('i-check')}Create shortlist</button><button class="btn btn-ghost" data-mm-close>Cancel</button></div>`;
+  const g=k=>body.querySelector(`[data-sln="${k}"]`);
+  let typed=!!from;
+  g('title').oninput=()=>{ typed=true; };
+  [g('sem'),g('disc')].forEach(x=>x.onchange=()=>{ if(!typed) g('title').value=slTitleFor(g('sem').value,g('disc').value); });
+  body.querySelector('[data-sln-go]').onclick=async e=>{
+    const sem=g('sem').value, disc=g('disc').value, title=g('title').value.trim().slice(0,120);
+    if(!sem){ toast('Choose the semester','error'); g('sem').focus(); return; }
+    if(!title){ toast('Give the shortlist a title','error'); g('title').focus(); return; }
+    const keep=from && g('keep')?.checked, by=slByName(), now=Date.now();
+    const entries = from ? slEntries(from).map(x=>({...x, comment:keep?(x.comment||''):'', addedAt:now, addedBy:by}))
+      : people.map(p=>({pid:p.id, name:poolName(p), email:p.email||'', role:p.adminNote?.rec||poolRecType(p)||p.supervisorType||'both', comment:String(p.adminNote?.text||'').slice(0,1500), addedAt:now, addedBy:by}));
+    const data={title, semester:sem, discipline:disc, status:'draft', entries,
+      arr: keep ? {...(from.arr||{})} : {needP:null, needC:null, campusIds:[], due:'', other:''},
+      cover: keep ? (from.cover||'') : '', sendTo: from ? (from.sendTo||'') : '',
+      createdBy:ME.uid, createdByName:by, createdByEmail:String(PROFILE?.email||ME?.email||'').slice(0,120)};
+    e.target.disabled=true;
+    try{
+      const r=await addDoc(collection(db,SL_COL),{...data, createdAt:serverTimestamp(), updatedAt:serverTimestamp()});
+      SLS.push({id:r.id,...data,createdAt:Timestamp.now(),updatedAt:Timestamp.now()}); SL_STATE='ok';
+      logAct('sl.create', title, `${semesterLabel(sem)}${disc?' · '+discLabel(disc):''}${entries.length?` · ${entries.length} supervisor(s)`:''}${from?' · copied from "'+(from.title||'')+'"':''}`, r.id);
+      m.classList.add('hidden');
+      SL_OPEN=r.id; SL_SEM=sem; SL_F='open';
+      if(el('tab-shortlist')?.classList.contains('active')) renderShortlists(); else gotoAdminTab('tab-shortlist');
+      toast(`Shortlist created${entries.length?` with ${entries.length} supervisor(s)`:''}`,'success');
+      if(!entries.length) setTimeout(()=>{ const s=SLS.find(x=>x.id===r.id); if(s) slPicker(s); },350);
+    }catch(err){ e.target.disabled=false; if(err.code==='permission-denied'){ SL_STATE='denied'; m.classList.add('hidden'); gotoAdminTab('tab-shortlist'); } slErr(err); }
+  };
+  m.classList.remove('hidden');
+  setTimeout(()=>g('title')?.focus(),60);
+}
+
+/* ── Choose people from the pool ── */
+async function slPicker(s){
+  if(!isAdminUser()) return;
+  try{ if(!POOL_LOADED) await loadPool(); }catch{}
+  const sem=s.semester, have=new Set(slEntries(s).map(e=>e.pid));
+  const otherLists=p=>SLS.filter(x=>x.id!==s.id && (x.status||'draft')!=='closed' && slEntries(x).some(e=>e.pid===p.id));
+  const cands=POOL.filter(p=>p.active!==false && !have.has(p.id)).sort((a,b)=>String(a.lastName||poolName(a)).localeCompare(String(b.lastName||poolName(b))));
+  let disc=s.discipline||'', camp='', lvl='', aff='', q='', hideInv=true, sort='name';
+  const picked=new Set();
+  const m=miniModal('sl-pick-modal', `${icon('i-userplus','ic-sm')}${esc(s.title||'Shortlist')}`);
+  m.querySelector('.modal-box').style.maxWidth='860px';
+  m.querySelector('[data-mm-title]').textContent='Add supervisors from the pool';
+  const body=m.querySelector('[data-mm-body]');
+  const draw=()=>{
+    let shown=cands.filter(p=>(!disc || !(p.disciplines||[]).length || discCovered(p.disciplines).includes(disc))
+      && (!camp || (p.campusIds||[]).includes(camp)) && levelMatch(p.level,lvl) && affMatch(poolAff(p),aff)
+      && (!hideInv || !sem || poolSemState(p,sem)!=='invited')
+      && (!q || lc(`${poolName(p)} ${p.email} ${p.institution} ${p.researchAreas} ${(p.campusNames||[]).join(' ')}`).includes(q)));
+    if(sort==='done') shown=[...shown].sort((a,b)=>hdrRank(b.hdrCompleted)-hdrRank(a.hdrCompleted)||hdrRank(b.hdrCurrent)-hdrRank(a.hdrCurrent));
+    const n=picked.size;
+    body.innerHTML=`<p class="modal-desc">Tick the people to recommend for ${esc(slSemLbl(s))}. Their role starts as the one suggested in the pool, and any admin note for the ADR becomes their comment — you can change both on the shortlist.</p>
+      <div class="flex gap-8 items-center mb-8" style="flex-wrap:wrap">
+        <select data-pk="disc" style="width:auto;min-width:150px;height:34px"><option value="">All disciplines</option>${DISCIPLINES.map(d=>`<option value="${d.id}" ${disc===d.id?'selected':''}>${esc(d.short)}</option>`).join('')}</select>
+        <select data-pk="lvl" style="width:auto;min-width:190px;height:34px">${LEVEL_FILTERS.map(([v,l])=>`<option value="${v}" ${lvl===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
+        <select data-pk="camp" style="width:auto;min-width:150px;height:34px"><option value="">All campuses</option>${CAMPUSES.map(c=>`<option value="${c.id}" ${camp===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+        ${affFilterHTML('data-pk="aff"',aff,150)}
+        <select data-pk="sort" style="width:auto;min-width:170px;height:34px"><option value="name" ${sort==='name'?'selected':''}>Sort: by surname</option><option value="done" ${sort==='done'?'selected':''}>Sort: most HDR completions</option></select>
+        <div class="search-wrap"><span class="search-icon">${icon('i-search')}</span><input type="text" class="search-input" data-pk="q" placeholder="Name, email, research area…" value="${esc(q)}" style="width:200px" autocomplete="off"/></div>
+      </div>
+      ${sem?`<label class="check-row" style="padding-top:0"><input type="checkbox" data-pk="hide" ${hideInv?'checked':''}/> <span>Hide people already on the ${esc(semesterLabel(sem))} supervisor list</span></label>`:''}
+      <div class="pick-list">${shown.length?shown.map(p=>{
+        const st=sem?poolSemState(p,sem):'', ol=otherLists(p);
+        const tags=[st==='invited'?`<span class="badge badge-blue">On the list</span>`:st==='selected'?`<span class="badge badge-purple">Selected</span>`:'', ...ol.slice(0,2).map(x=>`<span class="badge badge-gray" title="Also on this shortlist">${esc((x.title||'Shortlist').slice(0,28))}</span>`), affBadge(poolAff(p)), (p.disciplines||[]).length?p.disciplines.map(d=>discBadge(d)).join(' '):'<span class="badge badge-amber">No discipline</span>'].filter(Boolean).join('');
+        return `<label class="pick-row ${picked.has(p.id)?'on':''}"><input type="checkbox" data-pick="${esc(p.id)}" ${picked.has(p.id)?'checked':''}/>
+          <span class="pick-main"><span class="fw-600">${esc(poolName(p))}</span> <span class="text-xs text-muted">${esc(p.email||'')}</span>
+            <div class="text-xs text-muted">${esc([LEVEL_SHORT[p.level]||p.level, (p.campusNames||[]).join(', '), p.institution].filter(Boolean).join(' · '))}</div>
+            <div class="text-xs text-muted">HDR completed ${esc(p.hdrCompleted||'—')} · current ${esc(p.hdrCurrent||'—')}${p.researchAreas?' · '+esc(String(p.researchAreas).slice(0,90))+(String(p.researchAreas).length>90?'…':''):''}</div>
+            ${p.adminNote?.text?`<div class="text-xs pick-note">${icon('i-edit','ic-sm')}${esc(p.adminNote.text)}</div>`:''}</span>
+          <span class="pick-tags">${tags}</span></label>`;
+      }).join(''):`<div class="text-sm text-muted" style="padding:18px;text-align:center">${cands.length?'Nobody matches these filters.':'Everyone active in the pool is already on this shortlist.'}</div>`}</div>
+      <div class="form-actions mt-16"><button class="btn btn-primary" data-pk-go ${n?'':'disabled'}>${icon('i-userplus')}Add ${n||''} to the shortlist</button>${shown.length?`<button class="btn" data-pk-all>Tick all shown (${shown.length})</button>`:''}<button class="btn btn-ghost" data-mm-close>Cancel</button><span class="text-xs text-muted">${shown.length} of ${cands.length} shown</span></div>`;
+    const g=k=>body.querySelector(`[data-pk="${k}"]`);
+    g('disc').onchange=e=>{ disc=e.target.value; draw(); };
+    g('lvl').onchange=e=>{ lvl=e.target.value; draw(); };
+    g('camp').onchange=e=>{ camp=e.target.value; draw(); };
+    g('aff').onchange=e=>{ aff=e.target.value; draw(); };
+    g('sort').onchange=e=>{ sort=e.target.value; draw(); };
+    if(g('hide')) g('hide').onchange=e=>{ hideInv=e.target.checked; draw(); };
+    const qi=g('q'); qi.oninput=deb(()=>{ q=lc(qi.value); draw(); const n2=body.querySelector('[data-pk="q"]'); n2.focus(); n2.setSelectionRange(n2.value.length,n2.value.length); },180);
+    body.querySelectorAll('[data-pick]').forEach(c=>c.onchange=()=>{ c.checked?picked.add(c.dataset.pick):picked.delete(c.dataset.pick); draw(); });
+    body.querySelector('[data-pk-all]')?.addEventListener('click',()=>{ shown.forEach(p=>picked.add(p.id)); draw(); });
+    body.querySelector('[data-pk-go]').onclick=async e=>{
+      const list=cands.filter(p=>picked.has(p.id)); if(!list.length) return;
+      e.target.disabled=true;
+      try{ const n2=await slAddPeople(s,list); m.classList.add('hidden'); renderShortlists(); if(n2) toast(`${n2} added to "${s.title}"`,'success'); }
+      catch(err){ e.target.disabled=false; slErr(err); }
+    };
+  };
+  draw(); m.classList.remove('hidden');
+}
+
+/* ── From the pool page: add the ticked people to a shortlist ── */
+async function slFromPool(list){
+  if(!isAdminUser()) return;
+  if(SL_STATE!=='ok') await loadShortlists();
+  if(SL_STATE==='denied'){ toast('Publish the ADR shortlist rules first — they are shown on the Shortlists for ADR page.','error',6000); gotoAdminTab('tab-shortlist'); return; }
+  const sem=poolSem;
+  const open=SLS.filter(s=>(s.status||'draft')!=='closed').sort((a,b)=>(a.semester===sem?0:1)-(b.semester===sem?0:1) || (tsDate(b.updatedAt)?.getTime()||0)-(tsDate(a.updatedAt)?.getTime()||0));
+  const m=miniModal('sl-frompool-modal', `${icon('i-list','ic-sm')}Shortlists for the ADR`);
+  m.querySelector('[data-mm-title]').textContent=`Add ${list.length===1?poolName(list[0]):list.length+' supervisors'} to a shortlist`;
+  const body=m.querySelector('[data-mm-body]');
+  body.innerHTML=`<p class="modal-desc">${list.length>1?`<span class="text-sm">${list.slice(0,8).map(p=>esc(poolName(p))).join(', ')}${list.length>8?` and ${list.length-8} more`:''}</span><br>`:''}Choose the shortlist, or start a new one.</p>
+    <div class="plk-opts">
+      ${open.map((s,i)=>{ const already=list.filter(p=>slEntries(s).some(e=>e.pid===p.id)).length; return `<label class="doc-opt"><input type="radio" name="sl-to" value="${esc(s.id)}" ${i===0?'checked':''}/> <span><strong>${esc(s.title||'Shortlist')}</strong> <span class="badge ${slStatus(s).b}">${esc(slStatus(s).l)}</span><br><span class="text-sm text-muted">${esc(slSemLbl(s))} · ${esc(s.discipline?discLabel(s.discipline):'All disciplines')} · ${slEntries(s).length} on it${already?` · ${already} of these already`:''}</span></span></label>`; }).join('')}
+      <label class="doc-opt"><input type="radio" name="sl-to" value="__new" ${open.length?'':'checked'}/> <span><strong>A new shortlist</strong><br><span class="text-sm text-muted">For ${esc(sem?semesterLabel(sem):'a semester')} — you can change the details next.</span></span></label>
+    </div>
+    <div class="form-actions mt-16"><button class="btn btn-primary" data-sfp-go>${icon('i-check')}Add</button><button class="btn btn-ghost" data-mm-close>Cancel</button></div>`;
+  body.querySelector('[data-sfp-go]').onclick=async e=>{
+    const to=body.querySelector('input[name="sl-to"]:checked')?.value;
+    if(!to) return;
+    if(to==='__new'){ m.classList.add('hidden'); slNewModal({people:list, sem, disc:poolDisc||''}); return; }
+    const s=SLS.find(x=>x.id===to); if(!s) return;
+    e.target.disabled=true;
+    try{
+      const n=await slAddPeople(s,list); m.classList.add('hidden'); POOL_CHECK.clear(); renderPoolRows();
+      if(n) toast(`${n} added to "${s.title}"`,'success');
+      if(n && confirm(`${n} added to "${s.title}".\n\nOpen the shortlist now to write your comments for the ADR?`)) window.gotoShortlist(s.id);
+    }catch(err){ e.target.disabled=false; slErr(err); }
+  };
+  m.classList.remove('hidden');
+}
+/* Under a name in the pool: which open shortlists they are on. */
+function slPoolChipsHTML(p){
+  if(SL_STATE!=='ok' || !p) return '';
+  const on=SLS.filter(s=>slVisible(s) && (s.status||'draft')!=='closed' && slEntries(s).some(e=>e.pid===p.id));
+  if(!on.length) return '';
+  const adm=isAdminUser();
+  return `<div class="sl-chips">${on.map(s=>{ const d=slDec(s,p.id), lbl=`${icon('i-list','ic-sm')}${esc((s.title||'Shortlist').slice(0,56))}${d?' · '+esc(SL_DEC[d.d]?.l||''):' · '+esc(slStatus(s).l)}`;
+    return adm?`<button type="button" class="badge badge-gray sup-chip" onclick="gotoShortlist('${esc(s.id)}')" title="On this ADR shortlist — open it">${lbl}</button>`:`<span class="badge badge-gray" title="On this ADR shortlist">${lbl}</span>`; }).join('')}</div>`;
+}
+
+/* ── Select the approved people in the pool; then add them to the semester (admin) ── */
+async function slApply(s){
+  const sem=s.semester; if(!sem){ toast('Choose the semester for this shortlist first (Arrangements)','error'); return; }
+  const todo=slEntries(s).map(e=>({e,p:slPool(e.pid),dec:slDec(s,e.pid)})).filter(x=>x.dec?.d==='approve' && x.p && x.p.active!==false)
+    .filter(x=>{ const st=poolSemState(x.p,sem); return st!=='invited' && !(st==='selected' && poolSelRole(x.p,sem)===slRoleOf(s,x.e)); });
+  if(!todo.length){ toast('Every approved person is already selected or on the semester list','info'); return; }
+  if(!confirm(`Select ${todo.length} approved supervisor(s) in the supervisor pool for ${semesterLabel(sem)}?\n\n${todo.map(x=>`• ${poolName(x.p)} — as ${ROLE_WORD[slRoleOf(s,x.e)]||'supervisor'}`).join('\n')}\n\n${isAdminUser()?'You can then add them to the semester list, which gives them access to select students.':'An administrator then adds them to the semester list, which gives them access to select students.'}`)) return;
+  try{
+    for(let i=0;i<todo.length;i+=400){
+      const b=writeBatch(db);
+      todo.slice(i,i+400).forEach(({p,e})=>{ const r=slRoleOf(s,e); b.update(doc(db,POOL_COL,p.id),{selected:arrayUnion(sem),[`selRole.${sem}`]:r,updatedAt:serverTimestamp()}); p.selected=[...new Set([...(p.selected||[]),sem])]; p.selRole={...(p.selRole||{}),[sem]:r}; });
+      await b.commit();
+    }
+    logAct('pool.select', todo.length===1?poolName(todo[0].p):`${todo.length} supervisors`, `${semesterLabel(sem)} · approved on the ADR shortlist "${String(s.title||'').slice(0,60)}"`, todo.length===1?todo[0].p.id:'');
+    try{ await slMutate(s, cur=>({adrResponse:{...(cur.adrResponse||{}), applied:{at:Timestamp.now(), by:slByName(), n:todo.length}}}), 'sl.apply', `${todo.length} selected for ${semesterLabel(sem)}`); }catch(e){ console.warn('shortlist: could not record the selection',e); }
+    renderShortlists();
+    toast(`${todo.length} selected in the pool for ${semesterLabel(sem)}`,'success',4500);
+  }catch(e){ toast(e.code==='permission-denied'?'You do not have permission to change the selection in the pool.':'Error: '+e.message,'error',6000); }
+}
+async function slInvite(s){
+  if(!isAdminUser()) return;
+  const sem=s.semester;
+  const list=slEntries(s).filter(e=>slDec(s,e.pid)?.d==='approve').map(e=>slPool(e.pid)).filter(p=>p && poolSemState(p,sem)==='selected');
+  if(!list.length){ toast('Select the approved people in the pool first','info'); return; }
+  await invitePool(list, sem);
+  renderShortlists();
+}
+
+/* ── Send to the ADR: email (own email app), Excel or a printable page ── */
+function slEmail(s){
+  const A=s.arr||{}, en=slEntries(s);
+  const adrs=OFFICERS.filter(o=>!o.disabled && (o.officeRoles||[]).includes('adr'));
+  const greet = adrs.length===1 ? `Dear ${studentFirstName({name:adrs[0].name||''})},` : 'Dear Associate Dean Research,';
+  const camp=(A.campusIds||[]).map(id=>CAMPUSES.find(c=>c.id===id)?.name).filter(Boolean);
+  const arr=[Number.isInteger(A.needP)?`• Principal supervisors needed: ${A.needP}`:'', Number.isInteger(A.needC)?`• Associate (co-)supervisors needed: ${A.needC}`:'', camp.length?`• Campus(es): ${camp.join(', ')}`:'', A.due?`• Decision needed by: ${slDue(A.due)}`:'', A.other?`• Other arrangements: ${A.other}`:''].filter(Boolean);
+  const people=en.map((e,i)=>{
+    const p=slPool(e.pid), nm=p?poolName(p):e.name;
+    const l1=`${i+1}. ${nm} — recommended as ${ROLE_WORD[e.role]||'any role'}`;
+    const l2=p?[ (p.disciplines||[]).map(discLabel).join(' & '), (p.campusNames||[]).join(', '), affLabel(poolAff(p)), [p.position,p.institution].filter(Boolean).join(', ') ].filter(Boolean).join(' · '):'';
+    const l3=p?`HDR students supervised to completion: ${p.hdrCompleted||'—'} · currently: ${p.hdrCurrent||'—'}`:'';
+    const l4=[p?.email||e.email, p&&poolCv(p)?'CV: '+poolCv(p):''].filter(Boolean).join(' · ');
+    return [l1, l2&&'   '+l2, l3&&'   '+l3, l4&&'   '+l4, e.comment?'   Comment: '+e.comment.replace(/\n+/g,' '):''].filter(Boolean).join('\n');
+  }).join('\n\n');
+  const subject=`Recommended supervisors for your decision – ${slSemLbl(s)}${s.discipline?' – '+discLabel(s.discipline):''}`;
+  const body=`${greet}\n\n${s.cover?s.cover+'\n\n':`Please find below the supervisors from the supervisor pool that I recommend for ${slSemLbl(s)}${s.discipline?' ('+discLong(s.discipline)+')':''}, for your decision.\n\n`}${arr.length?'Arrangements\n'+arr.join('\n')+'\n\n':''}Recommended supervisors (${en.length})\n\n${people}\n\nYou can also open this shortlist in Assign Supervisor (Registration review → Shortlists for you), record your decision on each person and select them directly:\n${APP_URL}\n\nKind regards,\n${myDisplayName()}`;
+  return {subject, body};
+}
+function slSendModal(s){
+  if(!slEntries(s).length){ toast('Add at least one supervisor before sending the shortlist','info'); return; }
+  const m=miniModal('sl-send-modal', `${icon('i-send','ic-sm')}Send to the Associate Dean Research`);
+  m.querySelector('.modal-box').style.maxWidth='720px';
+  m.querySelector('[data-mm-title]').textContent=s.title||'Shortlist';
+  const t=slEmail(s), to=slSendTo(s);
+  const body=m.querySelector('[data-mm-body]');
+  body.innerHTML=`<p class="modal-desc">Opens your own email app with the shortlist written out, so it is sent from your address. For a tidy copy, also attach the Excel file or a PDF (Print / PDF → Save as PDF).</p>
+    ${!to?`<div class="alert alert-warning">No ADR email address is known. Type it below, or name the ADR under Registrations → Reviewing officers.</div>`:''}
+    <div class="form-group"><label>To</label><input type="text" data-sls="to" value="${esc(to)}" placeholder="adr@cihe.edu.au"/></div>
+    <div class="form-group"><label>Cc <span class="opt">(optional)</span></label><input type="text" data-sls="cc" value="" placeholder="e.g. research.office@cihe.edu.au"/></div>
+    <div class="form-group"><label>Subject</label><input type="text" data-sls="subject" value="${esc(t.subject)}"/></div>
+    <div class="form-group"><label>Message <span class="opt">(edit as you like)</span></label><textarea data-sls="body" rows="14">${esc(t.body)}</textarea></div>
+    <div class="form-actions"><button class="btn btn-primary" data-sls-go="mail">${icon('i-send')}Open in email app</button><button class="btn" data-sls-go="copy">${icon('i-copy')}Copy message</button><button class="btn" data-sls-go="xlsx">${icon('i-download')}Excel</button><button class="btn" data-sls-go="print">${icon('i-file')}Print / PDF</button></div>
+    <div class="form-actions mt-8"><button class="btn btn-sm btn-ghost" data-sls-go="mark" title="For when you sent it another way, e.g. in Teams or on paper">${icon('i-check')}Mark as sent without emailing</button><button class="btn btn-sm btn-ghost" data-mm-close>Cancel</button></div>`;
+  const g=k=>body.querySelector(`[data-sls="${k}"]`);
+  const addrs=v=>String(v||'').split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean);
+  const mark=async(toTxt)=>{
+    try{
+      await slMutate(s, cur=>({status:cur.status==='closed'?'closed':'sent', sentAt:Timestamp.now(), sentBy:slByName(), sentTo:String(toTxt||'').slice(0,300), sentCount:(cur.sentCount||0)+1, editedAfterSend:false, sendTo:String(g('to').value||'').trim().slice(0,300)||cur.sendTo||''}), 'sl.send', toTxt?`To ${toTxt}`:'Marked as sent');
+      renderShortlists();
+    }catch(e){ slErr(e); }
+  };
+  body.querySelectorAll('[data-sls-go]').forEach(b=>b.onclick=async()=>{
+    const k=b.dataset.slsGo;
+    if(k==='copy') return copyText(g('subject').value+'\n\n'+g('body').value,'Message copied');
+    if(k==='xlsx') return slXlsx(s);
+    if(k==='print') return slPrint(s);
+    if(k==='mark'){ if(!confirm('Mark this shortlist as sent to the ADR?')) return; await mark(''); m.classList.add('hidden'); toast('Marked as sent','success'); return; }
+    const toL=addrs(g('to').value), ccL=addrs(g('cc').value);
+    const bad=[...toL,...ccL].filter(a=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a));
+    if(!toL.length){ toast('Enter the ADR\'s email address','error'); g('to').focus(); return; }
+    if(bad.length){ toast(`Not an email address: ${bad.join(', ')}`,'error'); return; }
+    const enc=encodeURIComponent;
+    const href=`mailto:${toL.map(enc).join(',')}?${ccL.length?'cc='+enc(ccL.join(','))+'&':''}subject=${enc(g('subject').value)}&body=${enc(g('body').value)}`;
+    if(href.length>1900) toast('This email is long — some email apps cut very long pre-filled messages. If text is missing, use "Copy message", or attach the Excel / PDF.','warning',8000);
+    await mark(toL.join(', '));
+    window.location.href=href;
+    m.classList.add('hidden');
+    toast('Opening your email app… The shortlist is marked as sent.','success',4500);
+  });
+  m.classList.remove('hidden');
+}
+function slRows(s){
+  const sem=s.semester;
+  const rows=[['#','Name','Email','Affiliation','Discipline(s)','Applied as','Recommended as','Campus(es)','Position','Institution','Research areas','HDR completed','HDR current','CV','ORCID / Google Scholar','Comment for the ADR','ADR decision','ADR note',`In the pool${sem?' · '+semesterLabel(sem):''}`]];
+  slEntries(s).forEach((e,i)=>{
+    const p=slPool(e.pid), d=slDec(s,e.pid), st=p&&sem?poolSemState(p,sem):'';
+    rows.push([String(i+1), p?poolName(p):e.name, p?.email||e.email||'', p?affLabel(poolAff(p)):'', p?(p.disciplines||[]).map(discLabel).join(' & '):'', p?(LEVEL_SHORT[p.level]||p.level||''):'', ROLE_WORD[e.role]||'',
+      p?(p.campusNames||[]).join('; '):'', p?.position||'', p?.institution||'', p?.researchAreas||'', p?.hdrCompleted||'', p?.hdrCurrent||'', p?poolCv(p):'', p?.profileLink||'', e.comment||'',
+      d?(SL_DEC[d.d]?.l||d.d)+(d.d==='approve'&&d.role?' as '+ROLE_WORD[d.role]:''):'', d?.note||'', !p?'No longer in the pool':st==='invited'?'On the list':st==='selected'?'Selected':'']);
+  });
+  return rows;
+}
+function slXlsx(s){
+  const A=s.arr||{}, R=s.adrResponse||{};
+  const camp=(A.campusIds||[]).map(id=>CAMPUSES.find(c=>c.id===id)?.name).filter(Boolean);
+  const info=[['Item','Details'],['Shortlist',s.title||''],['Semester',slSemLbl(s)],['Discipline',s.discipline?discLong(s.discipline):'All disciplines'],['Prepared by',s.createdByName||''],['Status',slStatus(s).l],
+    ['Principal supervisors needed',Number.isInteger(A.needP)?String(A.needP):''],['Associate supervisors needed',Number.isInteger(A.needC)?String(A.needC):''],['Campus(es)',camp.join(', ')],['Decision needed by',slDue(A.due)],
+    ['Other arrangements',A.other||''],['Message to the ADR',s.cover||''],['ADR reply',R.note||''],['Downloaded',new Date().toLocaleString('en-AU')]];
+  try{ downloadBlob(xlsxBlob([{name:'Shortlist',rows:slRows(s)},{name:'Arrangements',rows:info}]), `ADR-shortlist_${safeName(s.title||'shortlist')}_${new Date().toISOString().slice(0,10)}.xlsx`); toast('Excel file downloaded','success'); }
+  catch(e){ toast('Could not create the Excel file: '+e.message,'error'); }
+}
+function slPrint(s){
+  const A=s.arr||{}, R=s.adrResponse||{}, en=slEntries(s);
+  const camp=(A.campusIds||[]).map(id=>CAMPUSES.find(c=>c.id===id)?.name).filter(Boolean);
+  const box=d=>Object.entries(SL_DEC).map(([k,v])=>`<span class="ck">${d?.d===k?'☑':'☐'} ${esc(v.l)}</span>`).join('');
+  const kv=[['Semester',slSemLbl(s)],['Discipline',s.discipline?discLong(s.discipline):'All disciplines'],['Principal supervisors needed',Number.isInteger(A.needP)?A.needP:'—'],['Associate supervisors needed',Number.isInteger(A.needC)?A.needC:'—'],['Campus(es)',camp.join(', ')||'Any'],['Decision needed by',slDue(A.due)||'—']];
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(s.title||'Shortlist')}</title><style>
+    @page{size:A4 landscape;margin:12mm}
+    body{font-family:Calibri,'Segoe UI',Arial,sans-serif;color:#111827;font-size:10.5pt;margin:0;padding:18px}
+    h1{font-size:17pt;margin:0 0 2px;color:#1f3864}.sub{color:#555;margin-bottom:12px}
+    .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;margin:8px 0 10px}.kv div{font-size:10pt}.kv b{display:block;font-size:8.5pt;color:#666;font-weight:600}
+    .msg{border-left:3px solid #1f3864;background:#f3f5fa;padding:8px 12px;margin:8px 0 12px;white-space:pre-wrap}
+    table{width:100%;border-collapse:collapse;margin-top:6px}th{background:#1f3864;color:#fff;text-align:left;font-size:9pt;padding:6px}
+    td{border-bottom:1px solid #d0d5e0;padding:6px;vertical-align:top;font-size:9.5pt}tr{page-break-inside:avoid}
+    .s{color:#555;font-size:8.5pt}.ck{display:block;white-space:nowrap;font-size:9pt}.pre{white-space:pre-wrap}
+    .sign{display:grid;grid-template-columns:2fr 1fr;gap:30px;margin-top:26px}.sign div{border-top:1px solid #333;padding-top:4px;font-size:9pt;color:#444}
+    .bar{margin-bottom:12px}.bar button{font:inherit;padding:6px 14px;cursor:pointer}@media print{.bar{display:none}body{padding:0}}
+  </style></head><body>
+  <div class="bar"><button onclick="window.print()">Print / Save as PDF</button></div>
+  <h1>${esc(s.title||'Shortlist of recommended supervisors')}</h1>
+  <div class="sub">Supervisors recommended to the Associate Dean Research · prepared by ${esc(s.createdByName||'')} · ${esc(new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}))} · status: ${esc(slStatus(s).l)}</div>
+  <div class="kv">${kv.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(String(v))}</div>`).join('')}</div>
+  ${A.other?`<div class="msg"><b>Other arrangements</b><br>${esc(A.other)}</div>`:''}
+  ${s.cover?`<div class="msg"><b>Message to the ADR</b><br>${esc(s.cover)}</div>`:''}
+  <table><thead><tr><th>#</th><th style="width:22%">Supervisor</th><th>Discipline · campus</th><th>Experience</th><th>Recommended as</th><th style="width:26%">Comment</th><th>ADR decision</th></tr></thead><tbody>
+  ${en.map((e,i)=>{ const p=slPool(e.pid), d=slDec(s,e.pid); return `<tr><td>${i+1}</td>
+    <td><b>${esc(p?poolName(p):e.name)}</b><div class="s">${esc(p?.email||e.email||'')}</div><div class="s">${esc([p?.position,p?.institution].filter(Boolean).join(', '))}</div><div class="s">${esc(p?affLabel(poolAff(p)):'')}</div></td>
+    <td>${esc(p?(p.disciplines||[]).map(discLabel).join(' & '):'')}<div class="s">${esc(p?(p.campusNames||[]).join(', '):'')}</div><div class="s">Applied as ${esc(p?(LEVEL_SHORT[p.level]||p.level||'—'):'—')}</div></td>
+    <td><div class="s">HDR completed: ${esc(p?.hdrCompleted||'—')}</div><div class="s">HDR current: ${esc(p?.hdrCurrent||'—')}</div>${p&&poolCv(p)?`<div class="s">CV: ${esc(poolCv(p))}</div>`:''}</td>
+    <td>${esc(ROLE_WORD[e.role]||'Any')}</td><td class="pre">${esc(e.comment||'')}</td>
+    <td>${box(d)}${d?.d==='approve'&&d.role?`<div class="s">as ${esc(ROLE_WORD[d.role]||'')}</div>`:''}${d?.note?`<div class="s pre">${esc(d.note)}</div>`:''}</td></tr>`; }).join('')}
+  </tbody></table>
+  ${R.note?`<div class="msg" style="margin-top:14px"><b>Reply from the Associate Dean Research</b><br>${esc(R.note)}</div>`:''}
+  <div class="sign"><div>Associate Dean Research — name and signature</div><div>Date</div></div>
+  </body></html>`;
+  const w=window.open('','_blank');
+  if(!w){ toast('Your browser blocked the new window. Allow pop-ups for this site, then try again.','error',6000); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+  setTimeout(()=>{ try{ w.focus(); w.print(); }catch{} },450);
+}
+/* The ADR tells the course coordinator what was decided. */
+function slMailBack(s){
+  const en=slEntries(s), R=s.adrResponse||{};
+  const lines=en.map((e,i)=>{ const p=slPool(e.pid), d=slDec(s,e.pid); return `${i+1}. ${p?poolName(p):e.name} — ${d?(SL_DEC[d.d]?.l||d.d)+(d.d==='approve'?' as '+(ROLE_WORD[d.role||e.role]||''):''):'not decided yet'}${d?.note?' ('+d.note+')':''}`; }).join('\n');
+  openRouteEmail([{name:s.createdByName||'Course coordinator', email:s.createdByEmail}], s.createdByName||'Course coordinator', `ADR decision – ${s.title||'supervisor shortlist'}`,
+    `Dear ${studentFirstName({name:s.createdByName||''})},\n\nThank you for the shortlist of recommended supervisors for ${slSemLbl(s)}. My decisions:\n\n${lines}${R.note?'\n\n'+R.note:''}\n\nThe decisions are also recorded on the shortlist in Assign Supervisor:\n${APP_URL}\n\nKind regards,\n${myDisplayName()}`);
+}
+
 
 /* ══════════════════════════════════════════════════════════
    STAFF SELF-ADD LINKS (supervisor pool)
@@ -9651,6 +10425,7 @@ async function runDbCheck(){
   await step('Read registrations (staff)',()=>getDocs(query(collection(db,REG_COL),limit(1))));
   await step('Read the supervisor pool (staff)',()=>getDocs(query(collection(db,POOL_COL),limit(1))));
   await step('Read student notes (admin)',()=>getDocs(query(collection(db,NOTE_COL),limit(1))));
+  await step('Read shortlists for the ADR (admin)',()=>getDocs(query(collection(db,SL_COL),limit(1))));
   let testId=null;
   const formOk=await step('Public registration form: submit a test form',async()=>{
     const SAMPLE={discipline:'Business',level:REG_OPTS.level[0],title:'Dr.',firstName:'Rules',lastName:'Check',phone:'0000',email:'rules-check@example.com',address:'Test address',position:'Test',institution:'Test',researchAreas:'Test',hdrCompleted:REG_OPTS.hdrCompleted[0],hdrCurrent:REG_OPTS.hdrCurrent[0],mode:REG_OPTS.mode[0],docFolder:'https://example.com/folder',signature:'Rules Check'};
@@ -9683,9 +10458,9 @@ async function runDbCheck(){
     await step('Remove the test link'+(addOk?' and test pool entry':'')+' again',async()=>{ const b=writeBatch(db); b.delete(doc(db,POOL_LINK_COL,lkId)); if(addOk) b.delete(doc(db,POOL_COL,joinDocId(lkEmail))); await b.commit(); });
   }
   const failed=rows.filter(r=>r.ok===false);
-  const linkFailed=failed.some(r=>/staff self-add/i.test(r.name));
+  const linkFailed=failed.some(r=>/staff self-add/i.test(r.name)), slFailed=failed.some(r=>/shortlists for the ADR/i.test(r.name));
   out.insertAdjacentHTML('afterbegin', failed.length
-    ? `<div class="alert alert-danger"><strong>${failed.length} check(s) failed.</strong> A <code>permission-denied</code> result almost always means Firebase is not using the latest rules. Open <strong>Firebase Console → Firestore Database → Rules</strong>, replace everything with the contents of the latest <code>firestore.rules</code>, press <strong>Publish</strong>, and make sure no red error appears. Then run this check again.</div>${linkFailed?plkRulesHintHTML():''}`
+    ? `<div class="alert alert-danger"><strong>${failed.length} check(s) failed.</strong> A <code>permission-denied</code> result almost always means Firebase is not using the latest rules. Open <strong>Firebase Console → Firestore Database → Rules</strong>, replace everything with the contents of the latest <code>firestore.rules</code>, press <strong>Publish</strong>, and make sure no red error appears. Then run this check again.</div>${linkFailed?plkRulesHintHTML():''}${slFailed?slRulesHintHTML():''}`
     : `<div class="alert alert-success"><strong>All checks passed.</strong> The registration form and the staff self-add links work with the rules currently in Firebase.</div>`);
   btn.disabled=false;
 }
