@@ -33,7 +33,7 @@
   --primary-soft:rgba(99,102,241,.16);
   --accent2:#c084fc;
   --green:#34d399;--amber:#fbbf24;--red:#f87171;
-  --text:#e8edf7;--text2:#9ba7c0;--text3:#66728d;
+  --text:#e8edf7;--text2:#a7b2c9;--text3:#7c88a3;
   --shadow-sm:0 1px 2px rgba(0,0,0,.35);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.55);
   --shadow-lg:0 24px 64px -16px rgba(0,0,0,.7);
@@ -54,8 +54,8 @@
   --bg:#f5f6fa;--bg2:#ffffff;--bg3:#f3f5f9;--bg-stripe:#fafbfd;--bg-hover:#f1f2fe;
   --sidebar-bg:#ffffff;--border:#e6e9f0;--border2:#d7dce7;
   --accent:#4f46e5;--primary:#4f46e5;--primary-h:#4338ca;--primary-soft:#eef0ff;--accent2:#9333ea;
-  --green:#059669;--amber:#d97706;--red:#dc2626;
-  --text:#101828;--text2:#556079;--text3:#8b94a9;
+  --green:#047857;--amber:#b45309;--red:#dc2626;
+  --text:#101828;--text2:#4b5670;--text3:#626b82;
   --shadow-sm:0 1px 2px rgba(16,24,40,.05);
   --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px -10px rgba(16,24,40,.12);
   --shadow-lg:0 24px 64px -16px rgba(16,24,40,.25);
@@ -70,13 +70,13 @@
 }
 
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01'}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01'}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;line-height:1.25}
 h1{font-size:1.6rem;font-weight:800}
 h2{font-size:1.3rem;font-weight:700}
-h3{font-size:1rem;font-weight:700}
+h3{font-size:1.06rem;font-weight:700}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 ::selection{background:var(--primary-soft)}
 
@@ -93,22 +93,22 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 .brand-mark,.logo-dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 55%,#d946ef 100%);box-shadow:0 6px 16px -6px rgba(99,102,241,.7),inset 0 1px 0 rgba(255,255,255,.25)}
 .brand-mark .ic{width:20px;height:20px}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand-name{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-.brand-sub{font-size:11.5px;color:var(--text2);white-space:nowrap}
+.brand-name{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{font-size:12.5px;color:var(--text2);white-space:nowrap}
 .nav-hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:6px;margin-left:-6px;border-radius:8px}
 .nav-hamburger:hover{background:var(--bg-hover)}
 .navbar-right{display:flex;align-items:center;gap:8px;min-width:0}
-.nav-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--text2);font-weight:500;white-space:nowrap}
+.nav-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--text2);font-weight:500;white-space:nowrap}
 .nav-sep{width:1px;height:24px;background:var(--border);margin:0 2px}
-.ctx-picker{height:34px;background-color:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:0 30px 0 32px;font-size:12.5px;font-weight:600;color:var(--text);font-family:var(--font);cursor:pointer;outline:none;min-width:170px;max-width:280px;-webkit-appearance:none;appearance:none;
+.ctx-picker{height:34px;background-color:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:0 30px 0 32px;font-size:13.5px;font-weight:600;color:var(--text);font-family:var(--font);cursor:pointer;outline:none;min-width:170px;max-width:280px;-webkit-appearance:none;appearance:none;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b93ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%238894ad' stroke-width='1.6' d='M3 4.5l3 3 3-3'/></svg>");
   background-repeat:no-repeat,no-repeat;background-position:10px center,right 10px center}
 .ctx-picker:hover{border-color:var(--accent)}
 .ctx-picker:focus{box-shadow:var(--ring);border-color:var(--primary)}
 .ctx-picker option{background:var(--bg2);color:var(--text)}
 .user-chip{display:flex;align-items:center;gap:9px;padding:3px 12px 3px 3px;border:1px solid var(--border);border-radius:999px;background:var(--bg3);min-width:0}
-.user-chip .uc-name{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-.avatar{width:28px;height:28px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;color:#fff;flex-shrink:0;letter-spacing:.02em}
+.user-chip .uc-name{font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.avatar{width:28px;height:28px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0;letter-spacing:.02em}
 .icon-btn{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:9px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);cursor:pointer;transition:all .15s;flex-shrink:0}
 .icon-btn:hover{color:var(--text);border-color:var(--accent);background:var(--bg-hover)}
 .icon-btn .ic{width:17px;height:17px}
@@ -117,7 +117,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 :root[data-theme="light"] .theme-toggle .i-moon{display:none}
 
 /* ───────────── Buttons ───────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s;white-space:nowrap;font-family:var(--font);box-shadow:var(--shadow-sm);text-decoration:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s;white-space:nowrap;font-family:var(--font);box-shadow:var(--shadow-sm);text-decoration:none!important}
 .btn:hover{background:var(--bg-hover);border-color:var(--border2)}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible,.icon-btn:focus-visible{outline:none;box-shadow:var(--ring)}
@@ -130,7 +130,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 .btn-ghost:hover{background:var(--bg-hover);color:var(--text)}
 .btn-soft{background:var(--primary-soft);border-color:transparent;color:var(--accent);box-shadow:none}
 .btn-soft:hover{background:var(--primary-soft);border-color:var(--accent)}
-.btn-sm{height:30px;padding:0 11px;font-size:12px;border-radius:8px;gap:5px}
+.btn-sm{height:30px;padding:0 11px;font-size:13px;border-radius:8px;gap:5px}
 .btn-sm .ic{width:14px;height:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
@@ -138,13 +138,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 .card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rlg);padding:22px;box-shadow:var(--shadow)}
 .card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .card-header h3{display:flex;align-items:center;gap:8px}
-.card-sub{font-size:12.5px;color:var(--text2);margin-top:-12px;margin-bottom:16px}
+.card-sub{font-size:13.5px;color:var(--text2);margin-top:-12px;margin-bottom:16px}
 
 /* ───────────── Forms ───────────── */
 .form-group{margin-bottom:14px}
-label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:600}
+label{display:block;font-size:13px;color:var(--text2);margin-bottom:6px;font-weight:600}
 .opt{font-weight:400;color:var(--text3)}
-input[type=text],input[type=email],input[type=password],input[type=url],input[type=number],input[type=date],input[type=tel],select,textarea{width:100%;height:38px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);padding:0 12px;font-size:13.5px;font-family:var(--font);transition:border-color .15s,box-shadow .15s,background .15s;outline:none}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=number],input[type=date],input[type=tel],select,textarea{width:100%;height:38px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);padding:0 12px;font-size:14.5px;font-family:var(--font);transition:border-color .15s,box-shadow .15s,background .15s;outline:none}
 textarea{height:auto;padding:9px 12px;resize:vertical;min-height:72px;line-height:1.5}
 input::placeholder,textarea::placeholder{color:var(--text3)}
 input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--border2) 60%,var(--accent))}
@@ -153,10 +153,10 @@ input:disabled{opacity:.6;cursor:not-allowed}
 select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%238894ad' stroke-width='1.6' d='M3 4.5l3 3 3-3'/></svg>");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
 select option{background:var(--bg2);color:var(--text)}
 .form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.hint{font-size:12px;color:var(--text3);margin-top:6px}
+.hint{font-size:13px;color:var(--text3);margin-top:6px}
 
 /* ───────────── Badges ───────────── */
-.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid transparent;line-height:1.6}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent;line-height:1.6}
 .badge-green{background:var(--b-green-bg);color:var(--b-green-fg);border-color:var(--b-green-bd)}
 .badge-amber{background:var(--b-amber-bg);color:var(--b-amber-fg);border-color:var(--b-amber-bd)}
 .badge-red{background:var(--b-red-bg);color:var(--b-red-fg);border-color:var(--b-red-bd)}
@@ -170,8 +170,8 @@ select option{background:var(--bg2);color:var(--text)}
 .card .tw{border-radius:10px}
 .table-card{padding:0;overflow:hidden}
 .table-card .tw{border:none;border-radius:0}
-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
-th{text-align:left;padding:11px 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);background:var(--bg3);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th{text-align:left;padding:11px 14px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);background:var(--bg3);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
 td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text)}
 tbody tr:nth-child(even) td{background:var(--bg-stripe)}
 tbody tr:last-child td{border-bottom:none}
@@ -179,7 +179,7 @@ tbody tr{transition:background .12s}
 tbody tr:hover td{background:var(--bg-hover)!important}
 
 /* ───────────── Alerts ───────────── */
-.alert{display:block;position:relative;padding:11px 14px 11px 38px;border-radius:var(--r);font-size:13px;margin-bottom:12px;border:1px solid;line-height:1.55}
+.alert{display:block;position:relative;padding:11px 14px 11px 38px;border-radius:var(--r);font-size:14px;margin-bottom:12px;border:1px solid;line-height:1.55}
 .alert::before{content:"";position:absolute;left:13px;top:13px;width:16px;height:16px;background:currentColor;-webkit-mask:var(--alert-ic) center/contain no-repeat;mask:var(--alert-ic) center/contain no-repeat}
 .alert{--alert-ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M12 8h.01M11 12h1v4h1'/></svg>")}
 .alert-warning{background:var(--b-amber-bg);border-color:var(--b-amber-bd);color:var(--b-amber-fg);--alert-ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M12 3 2 20h20L12 3z'/><path d='M12 10v4M12 17h.01'/></svg>")}
@@ -198,41 +198,41 @@ tbody tr:hover td{background:var(--bg-hover)!important}
 .auth-brand::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
 .auth-brand>*{position:relative;z-index:1}
 .auth-brand .brand-mark{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px)}
-.auth-brand .brand-name{color:#fff;font-size:16px}
+.auth-brand .brand-name{color:#fff;font-size:17px}
 .auth-brand .brand-sub{color:rgba(238,240,255,.7)}
 .auth-copy h1{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.12;color:#fff;max-width:520px;letter-spacing:-.025em}
-.auth-copy p{margin-top:14px;color:rgba(238,240,255,.78);font-size:15px;max-width:470px}
+.auth-copy p{margin-top:14px;color:rgba(238,240,255,.78);font-size:16px;max-width:470px}
 .auth-points{list-style:none;margin-top:26px;display:grid;gap:12px}
-.auth-points li{display:flex;gap:10px;align-items:center;font-size:14px;color:rgba(238,240,255,.9)}
+.auth-points li{display:flex;gap:10px;align-items:center;font-size:15px;color:rgba(238,240,255,.9)}
 .auth-points .pt{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex-shrink:0}
 .auth-points .ic{width:15px;height:15px}
 .hub-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px);max-width:470px}
-.hub-card .hc-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(238,240,255,.65);font-weight:600;margin-bottom:6px}
+.hub-card .hc-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:rgba(238,240,255,.65);font-weight:600;margin-bottom:6px}
 .hub-card .hc-row{display:flex;align-items:center;gap:8px}
-.hub-card code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:13px}
+.hub-card code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:14px}
 .hub-card .icon-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;width:32px;height:32px}
 .hub-card .icon-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
 .auth-form{display:flex;align-items:center;justify-content:center;padding:40px 24px;position:relative}
 .auth-form .theme-toggle{position:absolute;top:20px;right:20px}
 .login-box{width:100%;max-width:390px}
 .login-box h2{font-size:1.6rem;margin-bottom:6px}
-.login-box .lead{color:var(--text2);font-size:14px;margin-bottom:26px}
-.login-box input{height:44px;font-size:14px}
-.login-submit{width:100%;height:44px;font-size:14px;margin-top:6px}
-.divider{display:flex;align-items:center;gap:12px;color:var(--text3);font-size:12px;margin:26px 0 16px}
+.login-box .lead{color:var(--text2);font-size:15px;margin-bottom:26px}
+.login-box input{height:44px;font-size:15px}
+.login-submit{width:100%;height:44px;font-size:15px;margin-top:6px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--text3);font-size:13px;margin:26px 0 16px}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
 .portal-link{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text);transition:all .15s;text-decoration:none!important}
 .portal-link:hover{border-color:var(--accent);background:var(--bg-hover)}
 .portal-link .pl-ic{width:36px;height:36px;border-radius:10px;background:var(--primary-soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
-.portal-link .pl-t{font-weight:600;font-size:13.5px}
-.portal-link .pl-s{font-size:12px;color:var(--text2)}
+.portal-link .pl-t{font-weight:600;font-size:14.5px}
+.portal-link .pl-s{font-size:13px;color:var(--text2)}
 .portal-link .ic-arrow{margin-left:auto;color:var(--text3)}
-.login-foot{margin-top:22px;text-align:center;font-size:12px;color:var(--text3)}
+.login-foot{margin-top:22px;text-align:center;font-size:13px;color:var(--text3)}
 
 /* ───────────── Stats ───────────── */
 .stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rlg);padding:15px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
-.stat-lbl{order:-1;font-size:12px;color:var(--text2);font-weight:500}
+.stat-lbl{order:-1;font-size:13px;color:var(--text2);font-weight:500}
 .stat-val{font-family:var(--display);font-size:1.65rem;font-weight:800;line-height:1.1;color:var(--text);letter-spacing:-.02em}
 .stat-card.hl{background:linear-gradient(160deg,var(--primary-soft),transparent 70%),var(--bg2);border-color:var(--b-blue-bd)}
 .stat-card.hl2{background:linear-gradient(160deg,var(--b-purple-bg),transparent 70%),var(--bg2);border-color:var(--b-purple-bd)}
@@ -243,18 +243,18 @@ tbody tr:hover td{background:var(--bg-hover)!important}
 /* ───────────── Semester supervisors / limits ───────────── */
 .lim-card{padding:14px 18px}
 .lim-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-label.lim-in{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--text2);font-weight:600}
+label.lim-in{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;color:var(--text2);font-weight:600}
 label.lim-in input{width:72px;height:34px}
-.load-cell{min-width:86px;font-size:13px}
+.load-cell{min-width:86px;font-size:14px}
 .load-bar{height:4px;background:var(--bg3);border-radius:99px;overflow:hidden;margin-top:5px}
 .load-bar i{display:block;height:100%;background:var(--primary);border-radius:99px}
 .load-bar i.full{background:var(--amber,#f59e0b)}
-.lim-own{font-size:10px;padding:0 6px;line-height:1.5}
+.lim-own{font-size:11px;padding:0 6px;line-height:1.5}
 .semsup-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:38px 18px;text-align:center;color:var(--text2)}
 .semsup-empty .ic{width:28px;height:28px;color:var(--text3)}
 .semsup-bulk,.pool-bulk{background:var(--primary-soft,rgba(99,102,241,.08))}
 .pick-list{border:1px solid var(--border);border-radius:10px;max-height:48vh;overflow-y:auto;background:var(--bg3)}
-label.pick-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;margin:0;font-weight:400;font-size:13px;color:var(--text)}
+label.pick-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;margin:0;font-weight:400;font-size:14px;color:var(--text)}
 label.pick-row:last-child{border-bottom:none}
 label.pick-row:hover{background:var(--bg2)}
 label.pick-row.on{background:color-mix(in srgb,var(--primary) 9%,transparent)}
@@ -269,49 +269,119 @@ label.pick-row.on{background:color-mix(in srgb,var(--primary) 9%,transparent)}
 .pool-step.on{border-color:var(--primary);box-shadow:var(--ring)}
 .ps-n{font-size:26px;font-weight:700;line-height:1.1}
 .pool-step.s2 .ps-n{color:var(--accent2)}
-.pool-step.s3 .ps-n{color:var(--primary)}
-.ps-t{font-weight:600;font-size:13.5px}
-.ps-s{font-size:12px;color:var(--text2);line-height:1.4}
+.pool-step.s3 .ps-n{color:var(--accent)}
+.ps-t{font-weight:600;font-size:14.5px}
+.ps-s{font-size:13px;color:var(--text2);line-height:1.4}
 .ps-arrow{display:flex;align-items:center;color:var(--text3)}
 @media(max-width:760px){.ps-arrow{display:none}}
 .pool-links{display:flex;gap:12px;margin-top:3px}
 .pool-links a{display:inline-flex;align-items:center;gap:3px}
-.pool-note{display:flex;gap:7px;align-items:flex-start;margin-top:7px;padding:7px 10px;border-radius:9px;background:var(--b-amber-bg);color:var(--b-amber-fg);border:1px solid var(--b-amber-bd);font-size:12px;line-height:1.45;max-width:420px}
+.pool-note{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:8px 11px;border-radius:9px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-left:3px solid var(--amber);font-size:13px;line-height:1.5;max-width:380px}
+.pool-note>.ic{color:var(--b-amber-fg)}
+.pool-note strong:first-child{color:var(--b-amber-fg)}
 .pool-note .ic{flex:none;margin-top:2px}
 /* Supervisor pool: staff self-add links */
 .plk-list{display:grid;gap:8px;margin-top:12px}
 .plk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:var(--bg3)}
 .plk-row.off{opacity:.62}
 .plk-row .link-field{margin-top:6px;max-width:none}
-.plk-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text2);margin-top:5px}
+.plk-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--text2);margin-top:5px}
 .plk-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:760px){.plk-row{grid-template-columns:1fr}.plk-acts{justify-content:flex-start}}
 .plk-opts{display:grid;gap:8px;margin:2px 0 14px}
-.plk-filter{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 6px 3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--accent);border:1px solid var(--b-blue-bd)}
-.plk-filter button{border:none;background:none;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 3px;font-family:var(--font)}
-select.sel-as{width:auto;min-width:150px;height:32px;font-size:12.5px}
-tr.row-sel td{background:color-mix(in srgb,var(--accent2) 5%,transparent)}
+.plk-filter{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 6px 3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--accent);border:1px solid var(--b-blue-bd)}
+.plk-filter button{border:none;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 3px;font-family:var(--font)}
+select.sel-as{width:auto;min-width:150px;height:32px;font-size:13.5px}
+tr.row-sel td{background:color-mix(in srgb,var(--accent2) 7%,transparent)}
 tr.row-inv td{background:color-mix(in srgb,var(--primary) 4%,transparent)}
+
+/* ───────────── Supervisor pool list ───────────── */
+.pool-table td{vertical-align:top;padding:14px 11px}
+.pool-table th{padding-left:11px;padding-right:11px}
+.pool-table select.sel-as{min-width:136px}
+.pool-table td:first-child input{margin-top:3px}
+.pool-who{min-width:215px}
+.pool-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.pool-name{border:none;background:none;padding:0;margin:0;font:700 15px var(--font);color:var(--text);cursor:pointer;text-align:left}
+.pool-name:hover{color:var(--accent);text-decoration:underline}
+.pool-name:focus-visible{outline:none;box-shadow:var(--ring);border-radius:4px}
+.pool-sub{font-size:13px;color:var(--text2);margin-top:2px}
+.pool-mail{font-size:12.5px;color:var(--text3);margin-top:1px;overflow-wrap:anywhere}
+.pool-meta{font-size:12px;color:var(--text3);margin-top:4px}
+.pool-disc{min-width:160px;width:190px}
+.pool-discs{display:flex;flex-wrap:wrap;gap:4px}
+.pool-camp{display:flex;gap:5px;align-items:flex-start;margin-top:6px;font-size:13px;color:var(--text2);line-height:1.4}
+.pool-camp .ic{width:14px;height:14px;flex:none;margin-top:2px;color:var(--text3)}
+.pool-acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pool-acts-main{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:140px}
+.pool-acts-main .sel-as{min-width:0;width:100%}
+.pool-acts-more{display:flex;gap:2px;justify-content:flex-end}
+.btn-ic{width:32px;padding:0}
+.btn-ic.has-note{color:var(--b-amber-fg)}
+.hdr-lbl{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--text3);margin-right:2px}
+.hdr-lbl .ic{width:13px;height:13px}
+
+/* ───────────── Collapsible descriptions ─────────────
+   Long page descriptions and instructions show two lines and a
+   "Show more" toggle; what you open stays open in this browser. */
+.clamp-on{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.more-btn{display:inline-flex;align-items:center;gap:4px;border:none;background:none;padding:2px 0;margin:0;font:600 12.5px var(--font);color:var(--accent);cursor:pointer;border-radius:6px}
+.more-btn:hover{text-decoration:underline}
+.more-btn:focus-visible{outline:none;box-shadow:var(--ring)}
+.more-btn .ic{width:14px;height:14px;transition:transform .15s}
+.more-btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.page-head .more-btn{margin-top:2px}
+
+/* ───────────── Quick links (admin) ───────────── */
+.ql-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ql-tools .search-wrap{flex:1;min-width:220px;max-width:420px}
+.ql-group{margin-bottom:16px}
+.ql-group h3{display:flex;align-items:center;gap:8px}
+.ql-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.ql-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg3);transition:border-color .15s}
+.ql-tile:hover{border-color:var(--border2)}
+.ql-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.ql-ic .ic{width:19px;height:19px}
+.ql-ic.k-folder{background:var(--b-amber-bg);color:var(--b-amber-fg)}
+.ql-ic.k-word{background:var(--b-blue-bg);color:var(--b-blue-fg)}
+.ql-ic.k-excel{background:var(--b-green-bg);color:var(--b-green-fg)}
+.ql-ic.k-ppt,.ql-ic.k-pdf{background:var(--b-red-bg);color:var(--b-red-fg)}
+.ql-ic.k-link{background:var(--b-gray-bg);color:var(--b-gray-fg)}
+.ql-name{font-weight:600;color:var(--text);display:block;overflow-wrap:anywhere;line-height:1.35}
+a.ql-name:hover{color:var(--accent);text-decoration:none}
+.ql-meta{font-size:13px;color:var(--text2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-note{font-size:13px;color:var(--text2);margin-top:4px;line-height:1.4;white-space:pre-wrap}
+.ql-acts{display:flex;gap:2px;align-items:center}
+.ql-acts .btn{padding:0 7px;height:30px}
+.ql-star.on{color:var(--amber)}
+.ql-star.on .ic{fill:currentColor}
+.ql-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ql-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border:1px solid var(--border);border-radius:999px;background:var(--bg3);color:var(--text);font-size:14px;font-weight:500;max-width:280px}
+.ql-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.ql-chip .ql-ic{width:22px;height:22px;border-radius:6px}
+.ql-chip .ql-ic .ic{width:13px;height:13px}
+@media(max-width:560px){.ql-grid{grid-template-columns:1fr}}
 
 /* ───────────── Student notes (admin) ───────────── */
 .note-write{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
 @media(max-width:860px){.note-write{grid-template-columns:1fr}}
 .np-list{border:1px solid var(--border);border-radius:10px;max-height:340px;overflow-y:auto;background:var(--bg3)}
-label.np-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;margin:0;font-weight:400;font-size:13px;color:var(--text)}
+label.np-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;margin:0;font-weight:400;font-size:14px;color:var(--text)}
 label.np-row:last-child{border-bottom:none}
 label.np-row:hover{background:var(--bg2)}
 .np-row input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--primary)}
 .np-main{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .np-chosen{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
-.np-chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 2px;opacity:.7;font-family:var(--font)}
+.np-chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;opacity:.7;font-family:var(--font)}
 .np-chip button:hover{opacity:1}
 .note-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--bg3)}
 .note-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.note-text,.note-cell{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.5}
+.note-text,.note-cell{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
 .note-cell{max-width:420px;min-width:220px}
 .note-peek{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:none;border:none;padding:0;cursor:pointer;text-align:left;width:200px;color:var(--text);font-family:var(--font)}
 .note-peek:hover .note-snip{color:var(--primary)}
-.note-snip{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note-snip{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nm-form{border-top:1px solid var(--border);padding-top:14px;margin-top:6px}
 
 /* ───────────── Toolbar / search ───────────── */
@@ -321,24 +391,24 @@ label.np-row:hover{background:var(--bg2)}
 .search-wrap{position:relative}
 .search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;display:flex}
 .search-icon .ic{width:16px;height:16px}
-input.search-input{height:36px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:0 12px 0 34px;color:var(--text);font-size:13px;outline:none;width:260px;font-family:var(--font);transition:all .15s}
+input.search-input{height:36px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:0 12px 0 34px;color:var(--text);font-size:14px;outline:none;width:260px;font-family:var(--font);transition:all .15s}
 input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);background:var(--bg2)}
-.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);font-weight:500;padding:0 4px}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--text2);font-weight:500;padding:0 4px}
 .live-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 
-.sup-select{height:34px;background-color:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:0 28px 0 10px;color:var(--text);font-size:12.5px;min-width:180px;font-family:var(--font);cursor:pointer}
+.sup-select{height:34px;background-color:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:0 28px 0 10px;color:var(--text);font-size:13.5px;min-width:180px;font-family:var(--font);cursor:pointer}
 .sup-select:disabled{opacity:.5;cursor:not-allowed}
 
 .export-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rlg);padding:18px;box-shadow:var(--shadow)}
 .export-group{display:flex;flex-direction:column;gap:7px}
 .export-group .flex select{min-width:0;flex:1}
 
-.pref-warn{display:inline-flex;align-items:center;gap:4px;background:var(--b-amber-bg);border:1px solid var(--b-amber-bd);border-radius:7px;padding:2px 8px;font-size:11.5px;color:var(--b-amber-fg);font-weight:500}
+.pref-warn{display:inline-flex;align-items:center;gap:4px;background:var(--b-amber-bg);border:1px solid var(--b-amber-bd);border-radius:7px;padding:2px 8px;font-size:12.5px;color:var(--b-amber-fg);font-weight:500}
 
 /* ───────────── Toasts ───────────── */
 #toast-container{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 32px)}
-.toast{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;font-size:13px;font-weight:500;color:var(--text);box-shadow:var(--shadow-lg);min-width:260px;max-width:420px;animation:slideIn .25s cubic-bezier(.2,.8,.2,1)}
+.toast{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:500;color:var(--text);box-shadow:var(--shadow-lg);min-width:260px;max-width:420px;animation:slideIn .25s cubic-bezier(.2,.8,.2,1)}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--accent)}
 .toast.success::before{background:var(--green)}.toast.error::before{background:var(--red)}.toast.warning::before{background:var(--amber)}
 @keyframes slideIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
@@ -350,10 +420,10 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 
 /* ───────────── Admin layout ───────────── */
 .layout-sidebar{display:flex;min-height:calc(100vh - var(--nav-h))}
-.sidebar{width:262px;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:16px 12px;flex-shrink:0;position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;display:flex;flex-direction:column}
-.sidebar-section{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);padding:14px 12px 6px;font-weight:700}
+.sidebar{width:280px;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:16px 12px;flex-shrink:0;position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-section{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);padding:14px 12px 6px;font-weight:700}
 .sidebar-section:first-child{padding-top:4px}
-.sidebar-item{display:flex;align-items:center;gap:11px;padding:9px 12px;margin:1px 0;color:var(--text2);font-size:13.5px;font-weight:500;cursor:pointer;border-radius:9px;transition:background .15s,color .15s;position:relative;user-select:none}
+.sidebar-item{display:flex;align-items:center;gap:11px;padding:9px 12px;margin:1px 0;color:var(--text2);font-size:14.5px;font-weight:500;cursor:pointer;border-radius:9px;transition:background .15s,color .15s;position:relative;user-select:none}
 .sidebar-item .ic{width:18px;height:18px;opacity:.85}
 .sidebar-item:hover{color:var(--text);background:var(--bg-hover)}
 .sidebar-item.active{color:var(--accent);background:var(--primary-soft);font-weight:600}
@@ -361,8 +431,8 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 .sidebar-item.active::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--primary)}
 .sidebar-foot{margin-top:auto;padding-top:16px}
 .side-share{border:1px solid var(--border);background:var(--bg3);border-radius:12px;padding:12px}
-.side-share .ss-t{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:3px}
-.side-share .ss-s{font-size:11.5px;color:var(--text2);margin-bottom:10px;line-height:1.4}
+.side-share .ss-t{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.side-share .ss-s{font-size:12.5px;color:var(--text2);margin-bottom:10px;line-height:1.4}
 .side-share .btn{width:100%}
 .main-content{flex:1;min-width:0;padding:28px 32px 48px;background:var(--bg)}
 .main-inner{max-width:1400px;margin:0 auto}
@@ -371,15 +441,15 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 .tab-panel{display:none;animation:fadeUp .25s ease}.tab-panel.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.page-head h2{font-size:1.45rem;font-weight:800}
-.page-head p{color:var(--text2);font-size:13.5px;margin-top:4px;max-width:720px}
+.page-head h2{font-size:1.55rem;font-weight:800}
+.page-head p{color:var(--text2);line-height:1.6;font-size:14.5px;margin-top:4px;max-width:720px}
 .page-head .eyebrow{margin-bottom:4px}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;align-items:start}
 
 /* Campus pills → segmented chips */
 .campus-pills{display:flex;gap:6px;flex-wrap:wrap}
-.campus-pill{height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);font-size:12.5px;color:var(--text2);cursor:pointer;transition:all .15s;font-family:var(--font);font-weight:500}
+.campus-pill{height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);font-size:13.5px;color:var(--text2);cursor:pointer;transition:all .15s;font-family:var(--font);font-weight:500}
 .campus-pill:hover{color:var(--text);border-color:var(--accent)}
 .campus-pill.active{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
 
@@ -392,13 +462,13 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 .campus-pick-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rlg);padding:22px 16px;cursor:pointer;transition:all .18s;text-align:center;box-shadow:var(--shadow)}
 .campus-pick-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .campus-pick-card .cp-icon{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 10px}
-.campus-pick-card .cp-name{font-weight:700;font-size:14px}
-.campus-pick-card .cp-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.campus-pick-card .cp-name{font-weight:700;font-size:15px}
+.campus-pick-card .cp-sub{font-size:13px;color:var(--text2);margin-top:3px}
 
-.summary-snippet{font-size:12.5px;color:var(--text2);line-height:1.5}
-.read-more-btn{background:none;border:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:0 0 0 4px;font-family:var(--font)}
+.summary-snippet{font-size:13.5px;color:var(--text2);line-height:1.5}
+.read-more-btn{background:none;border:none;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;padding:0 0 0 4px;font-family:var(--font)}
 .read-more-btn:hover{text-decoration:underline}
-.summary-btn{background:var(--primary-soft);border:1px solid var(--b-blue-bd);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--accent);cursor:pointer;white-space:nowrap;font-family:var(--font);font-weight:600}
+.summary-btn{background:var(--primary-soft);border:1px solid var(--b-blue-bd);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--accent);cursor:pointer;white-space:nowrap;font-family:var(--font);font-weight:600}
 
 /* ───────────── Modals ───────────── */
 .modal-overlay{position:fixed;inset:0;background:rgba(3,6,15,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .15s ease}
@@ -406,29 +476,29 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 .modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rxl);padding:26px 26px 22px;max-width:560px;width:100%;box-shadow:var(--shadow-lg);position:relative;max-height:calc(100vh - 32px);overflow-y:auto;animation:pop .2s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .modal-title{font-family:var(--display);font-size:1.1rem;font-weight:700;margin-bottom:6px;line-height:1.35;padding-right:36px;display:flex;align-items:center;gap:8px}
-.modal-desc{font-size:12.5px;color:var(--text2);margin-bottom:16px}
-.modal-summary{font-size:13.5px;line-height:1.7;color:var(--text);white-space:pre-wrap;max-height:60vh;overflow-y:auto;margin-top:10px}
+.modal-desc{font-size:13.5px;color:var(--text2);margin-bottom:16px}
+.modal-summary{font-size:14.5px;line-height:1.7;color:var(--text);white-space:pre-wrap;max-height:60vh;overflow-y:auto;margin-top:10px}
 .modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:none;border:none;color:var(--text2);cursor:pointer}
 .modal-close:hover{color:var(--text);background:var(--bg-hover)}
 
 /* ───────────── Supervisor workspace ───────────── */
 .sv-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 22px}
 .sv-hero h1{font-size:1.65rem}
-.sv-hero p{color:var(--text2);margin-top:4px;font-size:14px}
+.sv-hero p{color:var(--text2);margin-top:4px;font-size:15px}
 .sv-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
-.legend{margin-top:12px;font-size:12px;color:var(--text3);text-align:center}
+.legend{margin-top:12px;font-size:13px;color:var(--text3);text-align:center}
 
 /* Shared access-link block (admin) */
 .share-card{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,var(--primary-soft),transparent 55%),var(--bg2);border-color:var(--b-blue-bd)}
 .share-main{display:flex;gap:14px;align-items:flex-start;min-width:0;flex:1}
 .share-ic{width:42px;height:42px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;flex-shrink:0}
 .link-field{display:flex;align-items:center;gap:6px;margin-top:10px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:4px 4px 4px 12px;max-width:560px}
-.link-field code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--text)}
+.link-field code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;color:var(--text)}
 .link-field .btn{height:30px}
 
 /* ───────────── Activity log ───────────── */
 .log-list{display:flex;flex-direction:column}
-.log-day{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:14px 18px 6px;background:var(--bg2);position:sticky;top:0;z-index:1}
+.log-day{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:14px 18px 6px;background:var(--bg2);position:sticky;top:0;z-index:1}
 .log-row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:flex-start;padding:12px 18px;border-top:1px solid var(--border);transition:background .12s}
 .log-row:hover{background:var(--bg-hover)}
 .log-day+.log-row{border-top:none}
@@ -440,33 +510,33 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 .log-ic.t-setup{background:var(--b-amber-bg);color:var(--b-amber-fg)}
 .log-ic.t-system{background:var(--b-gray-bg);color:var(--b-gray-fg)}
 .log-ic.t-danger{background:var(--b-red-bg);color:var(--b-red-fg)}
-.log-main{min-width:0;font-size:13.5px;line-height:1.5}
+.log-main{min-width:0;font-size:14.5px;line-height:1.5}
 .log-main strong{font-weight:600}
-.log-det{font-size:12.5px;color:var(--text2);margin-top:2px;word-break:break-word}
-.log-meta{font-size:12px;color:var(--text3);white-space:nowrap;text-align:right}
-.log-role{font-size:10.5px;font-weight:600;padding:0 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.log-det{font-size:13.5px;color:var(--text2);margin-top:2px;word-break:break-word}
+.log-meta{font-size:13px;color:var(--text3);white-space:nowrap;text-align:right}
+.log-role{font-size:11.5px;font-weight:600;padding:0 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
 .log-empty{padding:48px 20px;text-align:center;color:var(--text2)}
 .log-empty .ic{width:28px;height:28px;color:var(--text3);margin-bottom:8px}
 .log-more{display:flex;justify-content:center;padding:14px}
-.retention-note{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--text2);flex-wrap:wrap}
+.retention-note{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--text2);flex-wrap:wrap}
 
 /* ───────────── Overview & polish ───────────── */
 .user-chip{flex-shrink:0}
-.stat-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.stat-sub{font-size:13px;color:var(--text2);margin-top:2px}
 .stat-val .of{font-size:.95rem;font-weight:600;color:var(--text3);letter-spacing:0;margin-left:2px}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
 .att-list{display:flex;flex-direction:column}
 .att-row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 2px;border-top:1px solid var(--border)}
 .att-row:first-child{border-top:none;padding-top:2px}
-.att-n{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px}
+.att-n{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px}
 .att-n.t-amber{background:var(--b-amber-bg);color:var(--b-amber-fg)}.att-n.t-blue{background:var(--b-blue-bg);color:var(--b-blue-fg)}
 .att-n.t-red{background:var(--b-red-bg);color:var(--b-red-fg)}.att-n.t-green{background:var(--b-green-bg);color:var(--b-green-fg)}
-.att-t{font-weight:600;font-size:13.5px}.att-s{font-size:12px;color:var(--text2)}
-.all-clear{display:flex;gap:12px;align-items:center;color:var(--text2);font-size:13.5px;padding:6px 0}
+.att-t{font-weight:600;font-size:14.5px}.att-s{font-size:13px;color:var(--text2)}
+.all-clear{display:flex;gap:12px;align-items:center;color:var(--text2);font-size:14.5px;padding:6px 0}
 .all-clear .att-n{flex-shrink:0}
 .mini-bar{height:6px;background:var(--bg3);border-radius:99px;overflow:hidden;min-width:90px}
 .mini-bar>span{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:99px}
-.card-link{font-size:12.5px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--font)}
+.card-link{font-size:13.5px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--font)}
 .card-link:hover{text-decoration:underline}
 
 /* ───────────── Supervisor workspace ───────────── */
@@ -481,28 +551,28 @@ input.search-input:focus{border-color:var(--primary);box-shadow:var(--ring);back
 .rm-row input{flex:1 1 320px;min-width:0;margin:0}
 .rm-row2{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .rm-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:5px}
-.rm-line .badge{font-size:11px}
-.rm-why{font-size:11.5px;color:var(--text2)}
+.rm-line .badge{font-size:12px}
+.rm-why{font-size:12.5px;color:var(--text2)}
 mark.rm-hl{background:color-mix(in srgb,var(--amber) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
-.sv-table tr.rm-divider td{background:var(--bg3);color:var(--text2);font-size:12px;font-weight:600;padding:8px 14px}
+.sv-table tr.rm-divider td{background:var(--bg3);color:var(--text2);font-size:13px;font-weight:600;padding:8px 14px}
 @media(max-width:760px){.rm-row .btn{flex:1 1 auto}}
-.sv-chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);font-size:12.5px;color:var(--text2);cursor:pointer;font-family:var(--font);font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.sv-chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);font-size:13.5px;color:var(--text2);cursor:pointer;font-family:var(--font);font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
 .sv-chip:hover{color:var(--text);border-color:var(--accent)}
 .sv-chip.active{background:var(--primary-soft);border-color:var(--b-blue-bd);color:var(--accent);font-weight:600}
-.sv-chip .cnt{font-size:11px;font-weight:700;background:var(--bg3);border-radius:99px;padding:0 7px;line-height:18px;color:var(--text2)}
+.sv-chip .cnt{font-size:12px;font-weight:700;background:var(--bg3);border-radius:99px;padding:0 7px;line-height:18px;color:var(--text2)}
 .sv-chip.active .cnt{background:var(--primary);color:#fff}
 .sv-table td{vertical-align:top}
 .sv-table .col-n{width:40px;padding-top:15px}
 .stu-name{font-weight:600}
-.stu-meta{font-size:12px;color:var(--text3);margin-top:1px}
-.mini-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-top:4px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)}
+.stu-meta{font-size:13px;color:var(--text3);margin-top:1px}
+.mini-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;margin-top:4px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)}
 .mini-link:hover{color:var(--accent)}
 .mini-link .ic{width:13px;height:13px;flex-shrink:0}
-.pref-line{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--b-amber-fg);background:var(--b-amber-bg);border:1px solid var(--b-amber-bd);border-radius:6px;padding:1px 7px}
-.prop-title{font-weight:600;font-size:13px;line-height:1.45;max-width:420px}
-.prop-sum{font-size:12.5px;color:var(--text2);line-height:1.5;margin-top:4px;max-width:420px}
+.pref-line{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--b-amber-fg);background:var(--b-amber-bg);border:1px solid var(--b-amber-bd);border-radius:6px;padding:1px 7px}
+.prop-title{font-weight:600;font-size:14px;line-height:1.45;max-width:420px}
+.prop-sum{font-size:13.5px;color:var(--text2);line-height:1.5;margin-top:4px;max-width:420px}
 .prop-links{display:flex;gap:12px;align-items:center;margin-top:5px;flex-wrap:wrap}
-.prop-links a,.prop-links button{font-size:12px;font-weight:600}
+.prop-links a,.prop-links button{font-size:13px;font-weight:600}
 .sv-table td .btn-danger{margin-top:8px}
 tr.row-mine td{background:color-mix(in srgb,var(--primary-soft) 60%,transparent)!important}
 tr.row-mine td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
@@ -516,16 +586,16 @@ tr.row-mine td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
   .sv-table td{border:none;padding:3px 0;background:none!important;box-shadow:none!important}
   .sv-table tr.row-mine{box-shadow:inset 3px 0 0 var(--primary);background:color-mix(in srgb,var(--primary-soft) 60%,transparent)}
   .sv-table .col-n{display:none}
-  .sv-table td.col-lbl::before{content:attr(data-label);display:block;font-size:10.5px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 4px}
+  .sv-table td.col-lbl::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 4px}
   .sv-table .sup-select{width:100%;min-width:0}
   .sv-table .prop-title,.sv-table .prop-sum{max-width:none}
   .sv-tools2 .search-wrap{order:-1}
 }
 .stage-chip{margin:1px 4px 3px 0;padding-right:4px}
-.stage-chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 3px;margin-left:2px;border-radius:5px;opacity:.7;font-family:var(--font)}
+.stage-chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 3px;margin-left:2px;border-radius:5px;opacity:.7;font-family:var(--font)}
 .stage-chip button:hover{opacity:1;background:var(--b-red-bg);color:var(--red)}
 .doc-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.doc-opt{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border:1px solid var(--border2);border-radius:11px;background:var(--bg3);cursor:pointer;font-weight:400;color:var(--text);font-size:13.5px;line-height:1.45}
+.doc-opt{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border:1px solid var(--border2);border-radius:11px;background:var(--bg3);cursor:pointer;font-weight:400;color:var(--text);font-size:14.5px;line-height:1.45}
 .doc-opt:hover{border-color:var(--accent)}
 .doc-opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
 .doc-opt input{margin-top:3px;accent-color:var(--primary)}
@@ -539,16 +609,16 @@ tr.row-mine td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px}
 @media(max-width:1100px){ .g4{grid-template-columns:1fr 1fr} }
 @media(max-width:860px){ .g4{grid-template-columns:1fr} .ctx-picker.disc-picker{min-width:0;max-width:130px} }
-.disc-sm{font-size:10.5px;padding:0 7px;line-height:1.55;margin-left:3px;vertical-align:1px}
+.disc-sm{font-size:11.5px;padding:0 7px;line-height:1.55;margin-left:3px;vertical-align:1px}
 @media(min-width:861px){ .ctx-picker.disc-picker{max-width:170px} #admin-semester-picker{min-width:240px} }
 .assign-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px}
-.assign-bar label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12.5px;color:var(--text)}
-.assign-bar select{width:auto;min-width:260px;height:32px;font-size:12.5px}
+.assign-bar label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13.5px;color:var(--text)}
+.assign-bar select{width:auto;min-width:260px;height:32px;font-size:13.5px}
 .step.skip{border-style:dashed;color:var(--text3);background:transparent}
 .sig-pad{outline:none;max-width:460px}
 .sig-pad:focus-visible canvas,.sig-pad:focus-within canvas{border-color:var(--primary)}
 .sig-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.sig-tools kbd{font-family:var(--font);font-size:10.5px;border:1px solid var(--border2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg3)}
+.sig-tools kbd{font-family:var(--font);font-size:11.5px;border:1px solid var(--border2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg3)}
 .sig-msg{min-height:16px;margin-top:4px}
 .ae-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:12px}
 .ae-grid .wide{grid-column:1/-1}
@@ -560,32 +630,32 @@ tr.row-mine td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
 /* ───────────── Supervisor registration ───────────── */
 .reg-wrap{max-width:880px;margin:0 auto;padding:44px 16px 24px}
 .reg-wrap .card{margin-bottom:16px}
-.reg-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--accent);font-size:12px;font-weight:700;flex-shrink:0}
+.reg-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--accent);font-size:13px;font-weight:700;flex-shrink:0}
 .req{color:var(--red)}
-.check-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;margin:0;font-size:13.5px;font-weight:400;color:var(--text);cursor:pointer;line-height:1.5}
+.check-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;margin:0;font-size:14.5px;font-weight:400;color:var(--text);cursor:pointer;line-height:1.5}
 .check-row input{width:16px;height:16px;margin-top:3px;flex-shrink:0;accent-color:var(--primary);cursor:pointer}
 .check-row input:disabled{cursor:not-allowed}
 .radio-row{display:flex;gap:18px;align-items:center;height:38px}
-.radio-row label{display:inline-flex;gap:7px;align-items:center;margin:0;font-size:13.5px;font-weight:400;color:var(--text);cursor:pointer}
+.radio-row label{display:inline-flex;gap:7px;align-items:center;margin:0;font-size:14.5px;font-weight:400;color:var(--text);cursor:pointer}
 .radio-row input{accent-color:var(--primary)}
 .policy-list{list-style:none;display:grid;gap:8px;margin-top:10px}
-.policy-list li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px}
+.policy-list li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
 .policy-list .ic{color:var(--accent);margin-top:2px}
-.sub-head{font-family:var(--font);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin:14px 0 4px}
+.sub-head{font-family:var(--font);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin:14px 0 4px}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
-.step{flex:1;min-width:128px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);font-size:12px;font-weight:600;color:var(--text3);line-height:1.35}
-.step small{display:block;font-weight:500;font-size:11px;margin-top:1px}
+.step{flex:1;min-width:128px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);font-size:13px;font-weight:600;color:var(--text3);line-height:1.35}
+.step small{display:block;font-weight:500;font-size:12px;margin-top:1px}
 .step.done{color:var(--b-green-fg);background:var(--b-green-bg);border-color:var(--b-green-bd)}
 .step.now{color:var(--b-blue-fg);background:var(--b-blue-bg);border-color:var(--b-blue-bd)}
 .step.bad{color:var(--b-red-fg);background:var(--b-red-bg);border-color:var(--b-red-bd)}
-.ref-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:600;letter-spacing:.02em;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:8px 12px;display:inline-block;user-select:all;overflow-wrap:anywhere}
+.ref-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:600;letter-spacing:.02em;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:8px 12px;display:inline-block;user-select:all;overflow-wrap:anywhere}
 .reg-sec{border-top:1px solid var(--border);padding-top:14px;margin-top:16px}
-.reg-sec h4{font-family:var(--font);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);margin-bottom:10px}
+.reg-sec h4{font-family:var(--font);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);margin-bottom:10px}
 .reg-act{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:16px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;font-size:13.5px}
-.kv .k{font-size:11.5px;color:var(--text3);margin-bottom:1px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;font-size:14.5px}
+.kv .k{font-size:12.5px;color:var(--text3);margin-bottom:1px}
 .kv .wide{grid-column:1/-1}
-.nav-count{margin-left:auto;min-width:20px;text-align:center;background:var(--primary);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:0 6px;line-height:18px}
+.nav-count{margin-left:auto;min-width:20px;text-align:center;background:var(--primary);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:0 6px;line-height:18px}
 .btn .nav-count{margin-left:2px}
 .sem-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:6px 12px}
 .sem-box .sem-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 14px;border-top:1px solid var(--border);margin-top:4px;padding-top:4px}
@@ -610,7 +680,7 @@ tr.row-mine td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
 .acc-sum{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
 /* Footer */
-.app-foot{padding:26px 16px 30px;text-align:center;font-size:12px;color:var(--text3)}
+.app-foot{padding:26px 16px 30px;text-align:center;font-size:13px;color:var(--text3)}
 .app-foot a{color:var(--text2)}
 
 /* ───────────── Util ───────────── */
@@ -618,55 +688,55 @@ tr.row-mine td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
 .mt-8{margin-top:8px}.mt-16{margin-top:16px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
 .flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
 .gap-8{gap:8px}.gap-12{gap:12px}
-.text-muted{color:var(--text2)}.text-sm{font-size:12.5px}.text-xs{font-size:11.5px}.fw-600{font-weight:600}
+.text-muted{color:var(--text2)}.text-sm{font-size:13.5px}.text-xs{font-size:12.5px}.fw-600{font-weight:600}
 .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
 .g4s{display:grid;grid-template-columns:80px 1fr 1fr 1fr;gap:0 14px}
 .container{max-width:1500px;margin:0 auto;padding:24px 24px 8px}
-.chip-code{background:var(--bg3);border:1px solid var(--border);padding:1px 7px;border-radius:6px;font-size:11.5px}
+.chip-code{background:var(--bg3);border:1px solid var(--border);padding:1px 7px;border-radius:6px;font-size:12.5px}
 
 /* ───────────── Navigation between related admin pages ───────────── */
 /* Sidebar: a quiet count next to people pages */
-.side-num{margin-left:auto;min-width:22px;text-align:center;font-size:11px;font-weight:600;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:0 6px;line-height:17px}
+.side-num{margin-left:auto;min-width:22px;text-align:center;font-size:12px;font-weight:600;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:0 6px;line-height:17px}
 .sidebar-item.active .side-num{color:var(--accent);border-color:var(--b-blue-bd);background:transparent}
 .sidebar-item .nav-count+.side-num{margin-left:4px}
 /* Strip at the top of each page in a group: Registrations → Pool → Semester list | Staff */
 .section-nav{display:flex;align-items:center;gap:2px;margin:-8px 0 18px;padding:4px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:thin;box-shadow:var(--shadow-sm)}
-.sn-item{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;border:none;background:none;color:var(--text2);font-size:12.5px;font-weight:600;font-family:var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.sn-item{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;border:none;background:none;color:var(--text2);font-size:13.5px;font-weight:600;font-family:var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .sn-item .ic{width:15px;height:15px}
 .sn-item:hover{background:var(--bg-hover);color:var(--text)}
 .sn-item.on{background:var(--primary-soft);color:var(--accent)}
-.sn-step{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:var(--bg3);color:var(--text3);font-size:10.5px;font-weight:700}
+.sn-step{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:var(--bg3);color:var(--text3);font-size:11.5px;font-weight:700}
 .sn-item.on .sn-step{background:var(--primary);color:#fff}
-.sn-cnt{font-size:11px;font-weight:700;color:var(--text3);background:var(--bg3);border-radius:99px;padding:0 6px;line-height:17px}
+.sn-cnt{font-size:12px;font-weight:700;color:var(--text3);background:var(--bg3);border-radius:99px;padding:0 6px;line-height:17px}
 .sn-item.on .sn-cnt{background:var(--primary);color:#fff}
 .sn-arrow{display:inline-flex;color:var(--text3);flex:none}
 .sn-arrow .ic{width:13px;height:13px}
 .sn-div{width:1px;height:20px;background:var(--border2);margin:0 6px;flex:none}
 /* Sub-pages inside one admin page (Students: list / add / import) */
 .subtabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto}
-.subtab{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--text2);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;white-space:nowrap}
+.subtab{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--text2);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;white-space:nowrap}
 .subtab .ic{width:15px;height:15px}
 .subtab:hover{color:var(--text)}
 .subtab.on{color:var(--accent);border-bottom-color:var(--primary)}
 .subtab .sn-cnt{margin-left:2px}
 .subtab.on .sn-cnt{background:var(--primary);color:#fff}
 /* "Jump to" links within a long page */
-.jump-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--text3);margin:-10px 0 16px}
+.jump-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--text3);margin:-10px 0 16px}
 .jump-links a{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;color:var(--text2);background:var(--bg2)}
 .jump-links a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
 .tab-panel [id],.tab-panel .card,.tab-panel .scroll-wrap,.tab-panel .toolbar{scroll-margin-top:calc(var(--nav-h) + 14px)}
 /* Small cross-links under a name: Pool · Semester list · Staff account · Students */
 .xlinks{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px}
-.xlinks button{display:inline-flex;align-items:center;gap:3px;background:none;border:none;padding:0;color:var(--text2);font-size:11.5px;font-weight:600;font-family:var(--font);cursor:pointer}
+.xlinks button{display:inline-flex;align-items:center;gap:3px;background:none;border:none;padding:0;color:var(--text2);font-size:12.5px;font-weight:600;font-family:var(--font);cursor:pointer}
 .xlinks button:hover{color:var(--accent);text-decoration:underline}
 .xlinks .ic{width:12px;height:12px}
 button.sup-chip{cursor:pointer;font-family:var(--font)}
 button.sup-chip:hover{border-color:currentColor}
 /* Pager under long tables */
-.pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text2)}
-.pager select{width:auto;height:30px;font-size:12px;padding:0 26px 0 9px}
+.pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text2)}
+.pager select{width:auto;height:30px;font-size:13px;padding:0 26px 0 9px}
 .pager .pg-pos{min-width:92px;text-align:center;font-weight:600;color:var(--text)}
 .pager .btn{min-width:30px;padding:0 8px}
 /* Students table: keep the actions in reach while scrolling sideways */
@@ -678,13 +748,13 @@ button.sup-chip:hover{border-color:currentColor}
 .stu-table tr.row-off{opacity:.6}
 .stu-table td:nth-child(2){white-space:nowrap}
 /* Supervisor pool: what is missing, when last emailed */
-.pool-miss{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11.5px;color:var(--b-amber-fg)}
-.pool-mailed{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:11.5px;color:var(--text3)}
+.pool-miss{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12.5px;color:var(--b-amber-fg)}
+.pool-mailed{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:var(--text3)}
 .pool-mailed .ic,.pool-miss .ic{width:12px;height:12px}
 .email-cc-row .read-more-btn{padding:0;margin-left:6px}
 /* Supervisor pool: HDR supervision experience under the name */
-.hdr-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 3px}
-.hdr-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);white-space:nowrap}
+.hdr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 2px}
+.hdr-chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);white-space:nowrap}
 .hdr-chip b{font-weight:800;color:var(--text)}
 .hdr-chip .ic{width:12px;height:12px}
 .hdr-chip.done{background:var(--b-green-bg);border-color:var(--b-green-bd);color:var(--b-green-fg)}.hdr-chip.done b{color:var(--b-green-fg)}
@@ -695,14 +765,14 @@ button.sup-chip:hover{border-color:currentColor}
 .sl-cov .stat-card{padding:12px 14px}
 .sl-cov .stat-val{font-size:1.4rem}
 .sl-table td{vertical-align:top}
-.sl-table textarea.sl-com{min-height:64px;font-size:12.5px;padding:7px 9px}
+.sl-table textarea.sl-com{min-height:64px;font-size:13.5px;padding:7px 9px}
 .sl-warn{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .sl-ord{display:flex;flex-direction:column;gap:2px}
-.sl-ord .btn{height:22px;min-width:26px;padding:0 6px;font-size:10px}
+.sl-ord .btn{height:22px;min-width:26px;padding:0 6px;font-size:11px}
 .sl-dec{display:grid;gap:6px}
-.sl-dec select,.sl-dec input{height:32px;font-size:12.5px}
+.sl-dec select,.sl-dec input{height:32px;font-size:13.5px}
 .sl-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.sl-chips .badge{font-size:10.5px}
+.sl-chips .badge{font-size:11.5px;white-space:normal;text-align:left}
 .campus-pill .nav-count{margin-left:6px;display:inline-block;line-height:16px}
 /* ───────────── Scrolling long people tables ─────────────
    On desktop each list scrolls inside its own box no taller than the window,
@@ -719,8 +789,8 @@ button.sup-chip:hover{border-color:currentColor}
 .scroll-wrap::after{content:"";position:absolute;top:0;bottom:0;right:0;width:36px;pointer-events:none;opacity:0;transition:opacity .2s;border-radius:0 var(--r) var(--r) 0;background:linear-gradient(to left,rgba(0,0,0,.28),transparent);z-index:5}
 :root[data-theme="light"] .scroll-wrap::after{background:linear-gradient(to left,rgba(16,24,40,.10),transparent)}
 .scroll-wrap.can-right::after{opacity:1}
-.sx-hint{font-size:11.5px;color:var(--text3);display:none;align-items:center;gap:5px}
-.sx-hint kbd{font-family:var(--font);font-size:10.5px;border:1px solid var(--border2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg3)}
+.sx-hint{font-size:12.5px;color:var(--text3);display:none;align-items:center;gap:5px}
+.sx-hint kbd{font-family:var(--font);font-size:11.5px;border:1px solid var(--border2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg3)}
 @media(min-width:861px){
   .scroll-box{max-height:calc(100vh - var(--nav-h) - 64px);overscroll-behavior-x:contain}
   .scroll-wrap.can-left .sx-btn.left,.scroll-wrap.can-right .sx-btn.right{display:grid}
@@ -747,7 +817,7 @@ button.sup-chip:hover{border-color:currentColor}
   .auth-shell{grid-template-columns:1fr}
   .auth-brand{padding:28px 24px;gap:22px}
   .auth-copy h1{font-size:1.6rem}
-  .auth-copy p{font-size:14px}
+  .auth-copy p{font-size:15px}
   .auth-points{display:none}
   .auth-form{padding:64px 16px 48px}
   .auth-form .theme-toggle{top:16px;right:16px}
@@ -787,7 +857,7 @@ button.sup-chip:hover{border-color:currentColor}
   .navbar-right{gap:6px}
   .nav-badge{display:none}
   .ctx-picker{max-width:130px;padding-right:24px}
-  .brand-name{font-size:14px}
+  .brand-name{font-size:15px}
   .sv-hero-actions .btn{flex:1}
 }
 </style>
@@ -832,6 +902,9 @@ button.sup-chip:hover{border-color:currentColor}
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
 </svg>
 
@@ -935,7 +1008,7 @@ button.sup-chip:hover{border-color:currentColor}
       <textarea id="email-body" rows="9" placeholder="Write your message…"></textarea>
     </div>
 
-    <div id="email-bulk-note" class="alert alert-info hidden" style="font-size:12.5px">Sending to several students: recipients are added as <strong>Bcc</strong> so addresses stay private.</div>
+    <div id="email-bulk-note" class="alert alert-info hidden" style="font-size:13.5px">Sending to several students: recipients are added as <strong>Bcc</strong> so addresses stay private.</div>
 
     <div class="form-actions">
       <button class="btn btn-primary" id="email-send-btn"><svg class="ic"><use href="#i-send"/></svg>Open in email app</button>
@@ -972,7 +1045,7 @@ button.sup-chip:hover{border-color:currentColor}
 <div id="loading-overlay">
   <span class="brand-mark" style="width:46px;height:46px;border-radius:14px"><svg class="ic ic-lg"><use href="#i-cap"/></svg></span>
   <div class="spinner" style="width:22px;height:22px"></div>
-  <div style="color:var(--text2);font-size:13px">Connecting…</div>
+  <div style="color:var(--text2);font-size:14px">Connecting…</div>
 </div>
 <div id="toast-container"></div>
 
@@ -1063,7 +1136,7 @@ button.sup-chip:hover{border-color:currentColor}
       <div style="text-align:center;max-width:620px;width:100%">
         <span class="eyebrow">Get started</span>
         <h1 style="margin:6px 0 8px">Select your campus</h1>
-        <p style="color:var(--text2);font-size:14px;margin-bottom:28px">Choose the campus you are supervising to view its students.</p>
+        <p style="color:var(--text2);font-size:15px;margin-bottom:28px">Choose the campus you are supervising to view its students.</p>
         <div id="sv-campus-picker-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"></div>
       </div>
     </div>
@@ -1183,6 +1256,7 @@ button.sup-chip:hover{border-color:currentColor}
     <aside class="sidebar" id="admin-sidebar">
       <div class="sidebar-section">Workspace</div>
       <div class="sidebar-item active" data-tab="tab-overview"><svg class="ic"><use href="#i-sliders"/></svg>Overview</div>
+      <div class="sidebar-item" data-tab="tab-links" title="OneDrive / SharePoint folders and files you open often"><svg class="ic"><use href="#i-folder"/></svg>Quick links</div>
       <div class="sidebar-section">Supervisors &amp; staff</div>
       <div class="sidebar-item" data-tab="tab-registrations"><svg class="ic"><use href="#i-userplus"/></svg>Registrations<span class="nav-count hidden" id="reg-nav-count"></span></div>
       <div class="sidebar-item" data-tab="tab-pool" title="Everyone approved to supervise"><svg class="ic"><use href="#i-users"/></svg>Supervisor pool</div>
@@ -1223,7 +1297,21 @@ button.sup-chip:hover{border-color:currentColor}
             <button class="btn btn-sm btn-primary" data-goto-tab="tab-allocations"><svg class="ic"><use href="#i-layers"/></svg>Allocations</button>
           </div>
         </div>
+        <div id="ov-qlinks"></div>
         <div id="overview-host"><div class="card" style="text-align:center;padding:36px"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- QUICK LINKS (OneDrive / SharePoint) -->
+      <div id="tab-links" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Workspace</span>
+            <h2>Quick links</h2>
+            <p>Keep the OneDrive and SharePoint folders and files you open often in one place: registration forms, CVs, templates, meeting notes. Group them, and <strong>star</strong> the ones you want on the Overview. Only administrators see this page. A link opens only for someone who already has access to it in OneDrive.</p>
+          </div>
+          <div class="flex gap-8" style="flex-wrap:wrap"><button class="btn btn-sm btn-primary" id="ql-add-btn"><svg class="ic"><use href="#i-link"/></svg>Add a link</button></div>
+        </div>
+        <div id="ql-host"><div class="text-muted text-sm">Loading…</div></div>
       </div>
 
       <!-- SEMESTERS -->
@@ -1372,27 +1460,14 @@ button.sup-chip:hover{border-color:currentColor}
         </div></div>
         <div class="jump-links">Jump to:
           <a href="#" data-jump="admin-pool-host"><svg class="ic ic-sm"><use href="#i-users"/></svg>Supervisor list</a>
-          <a href="#" data-jump="pool-links-card"><svg class="ic ic-sm"><use href="#i-link"/></svg>Staff self-add links</a>
           <a href="#" data-jump="pool-admin-tools"><svg class="ic ic-sm"><use href="#i-upload"/></svg>Import or add supervisors</a>
-        </div>
-        <div class="card share-card mb-16" id="pool-links-card" style="display:block">
-          <div class="share-main">
-            <span class="share-ic"><svg class="ic"><use href="#i-link"/></svg></span>
-            <div style="min-width:0;flex:1">
-              <div class="flex items-center justify-between gap-12" style="flex-wrap:wrap">
-                <h3>Staff self-add links</h3>
-                <button class="btn btn-primary btn-sm" id="plk-new-btn"><svg class="ic"><use href="#i-link"/></svg>Create a staff link</button>
-              </div>
-              <p class="text-sm text-muted" style="margin-top:2px;max-width:860px">For <strong>CIHE Australia internal staff</strong> (full-time, or sessional / casual) in <strong>any discipline</strong> — Business, Accounting, IT or Early Childhood Education: each person ticks the discipline(s) they can supervise. Share the link with them; whoever fills in the form is <strong>added straight to the supervisor pool</strong>, exactly as if you had added them, with <strong>no registration review</strong>. Use the public <a href="#" data-goto-tab="tab-registrations">registration form</a> for external supervisors.</p>
-              <div id="plk-host"><div class="text-sm text-muted mt-8">Loading…</div></div>
-            </div>
-          </div>
+          <a href="#" data-jump="pool-links-card"><svg class="ic ic-sm"><use href="#i-link"/></svg>Staff self-add links</a>
         </div>
         <div id="admin-pool-host"></div>
         <div class="grid-2 mt-16" id="pool-admin-tools">
           <div class="card">
             <div class="card-header"><h3><svg class="ic"><use href="#i-upload"/></svg>Import existing supervisors</h3><button class="btn btn-sm" id="pool-template-btn"><svg class="ic"><use href="#i-download"/></svg>CSV template</button></div>
-            <p class="card-sub"><strong>Only for people who are already approved.</strong> New applications received as Word files that still need reviewing go under <a href="#" data-goto-tab="tab-registrations">Registrations</a> (Enter a form manually / CSV import) instead. For supervisors approved before registrations were kept here. Columns: <code class="chip-code">Title, First Name, Last Name, Email, Phone, Discipline, Supervision Level, Campus, Institution, Position, Research Areas, Affiliation, CV Link, ORCID / Google Scholar, HDR Completed, HDR Current, Notes</code>. Only names and email are required. Discipline is <em>Business</em>, <em>Accounting</em>, <em>IT</em> and/or <em>Early Childhood Education</em> (separate several with <code>;</code>); Supervision Level is <em>Principal</em>, <em>Associate</em>, <em>Both</em> or <em>Industry</em>; separate several campuses with <code>;</code>. Affiliation is <em>Internal full-time</em>, <em>Internal sessional</em>, <em>Internal</em> or <em>External</em>. HDR Completed / HDR Current take a number (e.g. <em>4</em>) or a range as on the registration form (<em>0, 1–2, 3–5, 6–10, 10+</em> / <em>0, 1–2, 3–5, 5+</em>). Anyone already in the pool (same email) is skipped.</p>
+            <p class="card-sub"><strong>Only for people who are already approved.</strong> New applications received as Word files that still need reviewing go under <a href="#" data-goto-tab="tab-registrations">Registrations</a> (Enter a form manually / CSV import) instead. For supervisors approved before registrations were kept here. Columns: <code class="chip-code">Title, First Name, Last Name, Email, Phone, Discipline, Supervision Level, Campus, Institution, Position, Research Areas, Affiliation, CV Link, ORCID / Google Scholar, HDR Completed, HDR Current, Notes</code>. Only names and email are required. Discipline is <em>Business</em>, <em>Accounting</em>, <em>IT</em> and/or <em>Early Childhood Education</em> (separate several with <code>;</code>); Supervision Level is <em>Principal</em>, <em>Associate</em>, <em>Both</em> or <em>Industry</em>; separate several campuses with <code>;</code>. Affiliation is <em>Internal full-time</em>, <em>Internal sessional</em>, <em>Internal</em> or <em>External</em>. HDR Completed / HDR Current take a whole number (e.g. <em>0</em>, <em>4</em> or <em>12</em>); older ranges such as <em>3–5</em> are kept as written. Anyone already in the pool (same email) is skipped.</p>
             <div id="pool-drop" class="drop-zone"><div class="dz-ic"><svg class="ic ic-lg"><use href="#i-file"/></svg></div><div class="fw-600" style="color:var(--text)">Drop a CSV file here or click to browse</div><div class="text-xs" style="margin-top:2px">You'll see a preview before anything is imported</div></div>
             <input type="file" id="pool-csv" accept=".csv" style="display:none"/>
             <div id="pool-import-preview" class="mt-16 hidden"></div>
@@ -1403,6 +1478,19 @@ button.sup-chip:hover{border-color:currentColor}
             <div class="flex gap-8" style="flex-wrap:wrap">
               <button class="btn btn-primary" id="pool-add-btn"><svg class="ic"><use href="#i-userplus"/></svg>Add to the pool</button>
               <button class="btn" data-jump="pool-links-card" title="Send internal staff a link so they enter their own details"><svg class="ic"><use href="#i-link"/></svg>Let staff add themselves</button>
+            </div>
+          </div>
+        </div>
+        <div class="card share-card mt-16" id="pool-links-card" style="display:block">
+          <div class="share-main">
+            <span class="share-ic"><svg class="ic"><use href="#i-link"/></svg></span>
+            <div style="min-width:0;flex:1">
+              <div class="flex items-center justify-between gap-12" style="flex-wrap:wrap">
+                <h3>Staff self-add links</h3>
+                <button class="btn btn-primary btn-sm" id="plk-new-btn"><svg class="ic"><use href="#i-link"/></svg>Create a staff link</button>
+              </div>
+              <p class="text-sm text-muted" style="margin-top:2px;max-width:860px">For <strong>CIHE Australia internal staff</strong> (full-time, or sessional / casual) in <strong>any discipline</strong> — Business, Accounting, IT or Early Childhood Education: each person ticks the discipline(s) they can supervise. Share the link with them; whoever fills in the form is <strong>added straight to the supervisor pool</strong>, exactly as if you had added them, with <strong>no registration review</strong>. Use the public <a href="#" data-goto-tab="tab-registrations">registration form</a> for external supervisors.</p>
+              <div id="plk-host"><div class="text-sm text-muted mt-8">Loading…</div></div>
             </div>
           </div>
         </div>
@@ -1425,6 +1513,11 @@ button.sup-chip:hover{border-color:currentColor}
           <h2>Supervisor registrations</h2>
           <p>Prospective supervisors fill in the registration form. Each form goes to the <strong>Course Coordinator / Research Officer</strong> of its school, then — only where an admin requires it — the <strong>Head of School</strong> for endorsement, then the <strong>Associate Dean Research / RSC</strong> for a decision. Approved supervisors join the <a href="#" data-goto-tab="tab-pool">supervisor pool</a>; a sign-in account is created only when they are invited for a semester. Open a form to <strong>assign</strong> it to a specific person.</p>
         </div></div>
+        <div class="jump-links">Jump to:
+          <a href="#" data-jump="admin-reg-host"><svg class="ic ic-sm"><use href="#i-users"/></svg>Registration queue</a>
+          <a href="#" data-jump="reg-paper-card"><svg class="ic ic-sm"><use href="#i-file"/></svg>Forms received as Word files</a>
+          <a href="#" data-jump="reg-setup"><svg class="ic ic-sm"><use href="#i-shield"/></svg>Reviewing officers &amp; endorsement</a>
+        </div>
 
         <div class="card share-card mb-16">
           <div class="share-main">
@@ -1441,18 +1534,18 @@ button.sup-chip:hover{border-color:currentColor}
           </div>
         </div>
 
-        <div class="card mb-16" id="reg-paper-card">
+        <div id="admin-reg-host"></div>
+
+        <div class="card mt-16" id="reg-paper-card">
           <div class="card-header"><h3><svg class="ic"><use href="#i-file"/></svg>Registration forms received as Word files</h3>
             <div class="flex gap-8" style="flex-wrap:wrap"><button class="btn btn-sm btn-primary" id="reg-paper-add"><svg class="ic"><use href="#i-edit"/></svg>Enter a form manually</button><button class="btn btn-sm" id="reg-paper-template"><svg class="ic"><use href="#i-download"/></svg>CSV template</button></div></div>
-          <p class="card-sub">For applications that arrived as a Word file (or on paper) and have <strong>not been approved yet</strong>. Enter them one at a time, or put several in a CSV file (one row per applicant, columns as in the template) and import them. Each one joins the queue below as a registration marked <em>Word form</em> and goes through the same review steps. The applicant does not need to fill in the online form. Supervisors who were <strong>already approved</strong> go straight into the <a href="#" data-goto-tab="tab-pool">supervisor pool</a> instead.</p>
+          <p class="card-sub">For applications that arrived as a Word file (or on paper) and have <strong>not been approved yet</strong>. Enter them one at a time, or put several in a CSV file (one row per applicant, columns as in the template) and import them. Each one joins the registration queue above as a registration marked <em>Word form</em> and goes through the same review steps. The applicant does not need to fill in the online form. Supervisors who were <strong>already approved</strong> go straight into the <a href="#" data-goto-tab="tab-pool">supervisor pool</a> instead.</p>
           <div id="reg-paper-drop" class="drop-zone"><div class="dz-ic"><svg class="ic ic-lg"><use href="#i-upload"/></svg></div><div class="fw-600" style="color:var(--text)">Drop a CSV of Word-form registrations here, or click to browse</div><div class="text-xs" style="margin-top:2px">You'll see a preview, and choose where in the review they start, before anything is added</div></div>
           <input type="file" id="reg-paper-csv" accept=".csv,text/csv" style="display:none"/>
           <div id="reg-paper-preview" class="mt-16 hidden"></div>
         </div>
 
-        <div id="admin-reg-host"></div>
-
-        <div class="grid-2 mt-16">
+        <div class="grid-2 mt-16" id="reg-setup">
           <div class="card">
             <div class="card-header"><h3><svg class="ic"><use href="#i-shield"/></svg>Reviewing officers</h3></div>
             <p class="card-sub">Who acts at each stage, and who the form is emailed to. Pick an <strong>administrator</strong>, a <strong>supervisor</strong> or a separate <strong>review-only account</strong>. Administrators can act at any stage regardless; naming one here makes them the person the form is routed to.</p>
@@ -1490,7 +1583,7 @@ button.sup-chip:hover{border-color:currentColor}
             <div id="hos-settings" class="mb-16"></div>
             <div class="card-header" style="border-top:1px solid var(--border);padding-top:16px"><h3><svg class="ic"><use href="#i-userplus"/></svg>Account policy</h3></div>
             <label class="check-row"><input type="checkbox" id="set-require-reg"/> <span><strong>Only create supervisor accounts through the supervisor pool</strong><br><span class="text-muted text-sm">When on, the manual "Add supervisor" form is hidden. Accounts are created when someone in the pool is invited for a semester. Existing supervisors are not affected.</span></span></label>
-            <div class="alert alert-info mt-16" style="font-size:12.5px">This app has no mail server, so nothing is emailed automatically. After each step you are offered a pre-filled email to the next office, and each officer sees their queue when they sign in.</div>
+            <div class="alert alert-info mt-16" style="font-size:13.5px">This app has no mail server, so nothing is emailed automatically. After each step you are offered a pre-filled email to the next office, and each officer sees their queue when they sign in.</div>
           </div>
         </div>
       </div>
@@ -1864,13 +1957,13 @@ button.sup-chip:hover{border-color:currentColor}
     <div style="text-align:center;margin-bottom:26px">
       <span class="eyebrow">Student portal</span>
       <h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin:8px 0 10px">Find your supervisors</h1>
-      <p style="color:var(--text2);font-size:15px;max-width:520px;margin:0 auto">Enter your Student ID to see your principal supervisor and co-supervisor, with their contact details.</p>
+      <p style="color:var(--text2);font-size:16px;max-width:520px;margin:0 auto">Enter your Student ID to see your principal supervisor and co-supervisor, with their contact details.</p>
     </div>
     <div class="card" style="padding:10px;border-radius:16px">
       <div style="display:flex;gap:8px;align-items:center">
         <div class="search-wrap" style="flex:1">
           <span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span>
-          <input type="text" id="student-lookup-id" class="search-input" placeholder="Student ID, e.g. cihe260140" style="width:100%;height:46px;font-size:15px;border-color:transparent;background:transparent;box-shadow:none" autocomplete="off"/>
+          <input type="text" id="student-lookup-id" class="search-input" placeholder="Student ID, e.g. cihe260140" style="width:100%;height:46px;font-size:16px;border-color:transparent;background:transparent;box-shadow:none" autocomplete="off"/>
         </div>
         <button class="btn btn-primary" id="student-lookup-btn" style="height:44px;padding:0 22px">Search</button>
       </div>
@@ -1927,7 +2020,7 @@ button.sup-chip:hover{border-color:currentColor}
     <div style="text-align:center;margin-bottom:24px">
       <span class="eyebrow">CIHE Australia · Master of Research</span>
       <h1 style="font-size:clamp(1.7rem,4vw,2.2rem);margin:8px 0 10px">Supervisor registration form</h1>
-      <p style="color:var(--text2);font-size:14.5px;max-width:640px;margin:0 auto">For academics who would like to register as <strong>external supervisors</strong> for CIHE Australia Master of Research students. Complete every field marked <span class="req">*</span>. Your form goes to the Research Office, then to the School / Division and the Associate Dean Research or RSC. An account is created once your registration is approved.</p>
+      <p style="color:var(--text2);font-size:15.5px;max-width:640px;margin:0 auto">For academics who would like to register as <strong>external supervisors</strong> for CIHE Australia Master of Research students. Complete every field marked <span class="req">*</span>. Your form goes to the Research Office, then to the School / Division and the Associate Dean Research or RSC. An account is created once your registration is approved.</p>
     </div>
 
     <div class="card">
@@ -1979,9 +2072,11 @@ button.sup-chip:hover{border-color:currentColor}
         <div class="form-group"><label for="rg-phd">PhD / doctoral qualification details <span class="opt">(degree, institution, year)</span></label><input type="text" id="rg-phd"/></div>
         <div class="form-group"><label for="rg-areas">Research areas &amp; specialisations <span class="req">*</span></label><textarea id="rg-areas" rows="3"></textarea></div>
         <div class="form-group"><label for="rg-profile">ORCID iD / Google Scholar profile link</label><input type="text" id="rg-profile" placeholder="https://orcid.org/0000-0000-0000-0000"/></div>
-        <div class="g3">
-          <div class="form-group"><label for="rg-hdr-done">HDR students supervised to completion <span class="req">*</span></label><select id="rg-hdr-done"></select></div>
-          <div class="form-group"><label for="rg-hdr-now">Current HDR students supervising <span class="req">*</span></label><select id="rg-hdr-now"></select></div>
+        <div class="g2">
+          <div class="form-group"><label for="rg-hdr-done">HDR students supervised to completion <span class="req">*</span></label><input type="text" id="rg-hdr-done" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 4 or 12"/><p class="hint">The exact number. Enter 0 if none.</p></div>
+          <div class="form-group"><label for="rg-hdr-now">Current HDR students supervising <span class="req">*</span></label><input type="text" id="rg-hdr-now" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 2 or 5"/><p class="hint">The exact number. Enter 0 if none.</p></div>
+        </div>
+        <div class="g2">
           <div class="form-group"><label for="rg-mode">Supervision mode <span class="req">*</span></label><select id="rg-mode"></select></div>
         </div>
         <div class="alert alert-info" style="margin:0"><strong>Note:</strong> Capstone project supervision is not considered HDR supervision.</div>
@@ -2076,7 +2171,7 @@ button.sup-chip:hover{border-color:currentColor}
     <div style="text-align:center;margin-bottom:24px">
       <span class="eyebrow">CIHE Australia · Master of Research</span>
       <h1 style="font-size:clamp(1.7rem,4vw,2.2rem);margin:8px 0 10px">Join the supervisor pool</h1>
-      <p style="color:var(--text2);font-size:14.5px;max-width:640px;margin:0 auto">For <strong>CIHE Australia staff</strong> who would like to be considered as supervisors for Master of Research students. Your details go <strong>straight into the supervisor pool</strong> — there is no separate registration form or approval step. Fields marked <span class="req">*</span> are required.</p>
+      <p style="color:var(--text2);font-size:15.5px;max-width:640px;margin:0 auto">For <strong>CIHE Australia staff</strong> who would like to be considered as supervisors for Master of Research students. Your details go <strong>straight into the supervisor pool</strong> — there is no separate registration form or approval step. Fields marked <span class="req">*</span> are required.</p>
     </div>
 
     <div id="jn-state"><div class="card" style="text-align:center;padding:36px"><div class="spinner"></div><div class="text-sm text-muted" style="margin-top:10px">Checking your link…</div></div></div>
@@ -2117,8 +2212,8 @@ button.sup-chip:hover{border-color:currentColor}
         <div class="card-header"><h3><span class="reg-num">3</span>Research &amp; supervision experience</h3></div>
         <div class="form-group"><label for="jn-areas">Research areas &amp; specialisations <span class="req">*</span></label><textarea id="jn-areas" rows="3" maxlength="1000"></textarea></div>
         <div class="g2">
-          <div class="form-group"><label for="jn-hdr-done">HDR students supervised to completion <span class="req">*</span></label><select id="jn-hdr-done"></select></div>
-          <div class="form-group"><label for="jn-hdr-now">Current HDR students supervising <span class="req">*</span></label><select id="jn-hdr-now"></select></div>
+          <div class="form-group"><label for="jn-hdr-done">HDR students supervised to completion <span class="req">*</span></label><input type="text" id="jn-hdr-done" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 4 or 12"/><p class="hint">The exact number. Enter 0 if none.</p></div>
+          <div class="form-group"><label for="jn-hdr-now">Current HDR students supervising <span class="req">*</span></label><input type="text" id="jn-hdr-now" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 2 or 5"/><p class="hint">The exact number. Enter 0 if none.</p></div>
         </div>
         <div class="alert alert-info" style="margin:0 0 14px"><strong>Note:</strong> Capstone project supervision is not considered HDR supervision.</div>
         <div class="form-group"><label for="jn-profile">ORCID iD / Google Scholar profile link</label><input type="text" id="jn-profile" maxlength="300" placeholder="https://orcid.org/0000-0000-0000-0000"/></div>
@@ -2223,13 +2318,14 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const pg=el(id);
   if(pg) pg.classList.add('active');
+  applyClampsSoon();
   // Always ensure loading overlay is gone when showing a page
   el('loading-overlay')?.classList.add('hidden');
 }
 
 function showErr(msg){
   // Fallback: show error on black screen
-  el('loading-overlay').innerHTML=`<div style="color:var(--red);font-size:14px;max-width:500px;text-align:center;padding:20px">${msg}</div>`;
+  el('loading-overlay').innerHTML=`<div style="color:var(--red);font-size:15px;max-width:500px;text-align:center;padding:20px">${msg}</div>`;
   el('loading-overlay').classList.remove('hidden');
 }
 
@@ -2243,6 +2339,39 @@ function deb(fn,ms=260){ let t; return(...a)=>{ clearTimeout(t); t=setTimeout(()
 
 /* Small inline icon from the sprite in <body>. */
 const icon = (id,cls='') => `<svg class="ic ${cls}"><use href="#${id}"/></svg>`;
+
+/* ── Collapsible descriptions (staff pages) ─────────────────
+   Page descriptions, card explanations and long hints show two lines with
+   a "Show more" toggle. An element is only measured once it is on screen
+   (hidden tabs have no height), so this runs on tab and page changes and
+   whenever new content is rendered. Opened texts stay open in this browser. */
+const CLAMP_SEL=['.page-head p','.card-sub','p.hint','.share-main p.text-sm.text-muted'].flatMap(c=>['#page-admin','#page-review','#page-supervisor'].map(pg=>`${pg} ${c}`)).join(',');
+const CLAMP_KEY='as-open-texts';
+let CLAMP_OPEN=new Set();
+try{ CLAMP_OPEN=new Set(JSON.parse(localStorage.getItem(CLAMP_KEY)||'[]')); }catch{}
+const clampId=e=>{ const t=(e.textContent||'').replace(/\s+/g,' ').trim(); let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return t.length+':'+h; };
+function clampSave(){ try{ localStorage.setItem(CLAMP_KEY, JSON.stringify([...CLAMP_OPEN].slice(-300))); }catch{} }
+function applyClamps(){
+  document.querySelectorAll(CLAMP_SEL).forEach(p=>{
+    if(p.dataset.clamp || !p.offsetParent || p.closest('.modal-overlay')) return;
+    if((p.textContent||'').trim().length<140){ p.dataset.clamp='short'; return; }
+    p.classList.add('clamp-on');
+    if(p.scrollHeight<=p.clientHeight+2){ p.classList.remove('clamp-on'); p.dataset.clamp='fits'; return; }
+    const id=clampId(p), b=document.createElement('button');
+    b.type='button'; b.className='more-btn';
+    const mb=getComputedStyle(p).marginBottom;
+    b.style.marginBottom=mb; p.style.marginBottom='2px';
+    const set=open=>{ p.classList.toggle('clamp-on',!open); b.setAttribute('aria-expanded',open?'true':'false'); b.innerHTML=`${open?'Show less':'Show more'}${icon('i-chev')}`; };
+    b.onclick=()=>{ const open=b.getAttribute('aria-expanded')!=='true'; set(open); open?CLAMP_OPEN.add(id):CLAMP_OPEN.delete(id); clampSave(); };
+    set(CLAMP_OPEN.has(id));
+    p.dataset.clamp='on';
+    p.after(b);
+  });
+}
+var _clampT=0;
+function applyClampsSoon(){ clearTimeout(_clampT); _clampT=setTimeout(applyClamps,120); }
+new MutationObserver(applyClampsSoon).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('resize',deb(()=>{ document.querySelectorAll('[data-clamp="fits"]').forEach(p=>delete p.dataset.clamp); applyClamps(); },300));
 
 /* ── Theme toggle (dark default, light optional, remembered per browser) ── */
 document.querySelectorAll('.theme-toggle').forEach(b=>b.addEventListener('click',()=>{
@@ -2366,6 +2495,9 @@ const ACT = {
   'sl.apply':          {v:'selected in the pool the approved names on the shortlist', c:'reg', i:'i-check'},
   'sl.status':         {v:'changed the status of the ADR shortlist', c:'reg', i:'i-list'},
   'sl.delete':         {v:'deleted the ADR shortlist',           c:'reg', i:'i-trash', t:'danger'},
+  'links.add':         {v:'added the quick link',                c:'setup', i:'i-link'},
+  'links.edit':        {v:'edited the quick link',               c:'setup', i:'i-edit'},
+  'links.delete':      {v:'deleted the quick link',              c:'setup', i:'i-trash', t:'danger'},
   'settings.edit':     {v:'changed settings',                   c:'system', i:'i-sliders'},
   'admin.promote':     {v:'made an admin:',                     c:'system', i:'i-shield'},
   'log.clear':         {v:'cleared the activity log',           c:'system', i:'i-trash', t:'danger'},
@@ -2454,7 +2586,7 @@ function logListHTML(rows, opts){
 const LOG_RULES_HINT = `<div class="log-empty" style="text-align:left;max-width:640px;margin:0 auto">
   <div class="fw-600" style="color:var(--text);margin-bottom:6px">The database doesn't allow the activity log yet</div>
   <div class="text-sm">Add this to your Firestore security rules (Firebase Console → Firestore → Rules), then refresh:</div>
-  <pre class="chip-code" style="display:block;white-space:pre;overflow-x:auto;padding:12px;margin-top:10px;font-size:12px;line-height:1.5">match /activityLog/{id} {
+  <pre class="chip-code" style="display:block;white-space:pre;overflow-x:auto;padding:12px;margin-top:10px;font-size:13px;line-height:1.5">match /activityLog/{id} {
   allow create: if request.auth != null;
   allow read, delete: if request.auth != null &&
     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
@@ -2649,7 +2781,7 @@ function renderContacts(){
     return `<div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--bg3)">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div style="display:flex;gap:10px;align-items:center">
-          <div class="avatar" style="width:34px;height:34px;font-size:12px">${esc(ini(s.name||'?'))}</div>
+          <div class="avatar" style="width:34px;height:34px;font-size:13px">${esc(ini(s.name||'?'))}</div>
           <div>
             <div class="fw-600">${esc(s.name||'(Unnamed student)')}</div>
             <div class="text-xs text-muted">${esc(s.studentId||'')}${s.campusName?' · '+esc(s.campusName):''}</div>
@@ -2661,7 +2793,7 @@ function renderContacts(){
         </div>
       </div>
       ${s.proposalTitle?`<div class="text-sm" style="margin-top:10px;color:var(--text2)">${esc(s.proposalTitle)}</div>`:''}
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:12px;font-size:13px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:12px;font-size:14px;padding-top:12px;border-top:1px solid var(--border)">
         <div><span class="text-xs text-muted">Student email</span><br>${mailLink(s.email,s.email)}</div>
         <div><span class="text-xs text-muted">Principal supervisor</span><br>${esc(pName)}<br>${mailLink(pEmail)}${altLine(pAlt)}</div>
         <div><span class="text-xs text-muted">Co-supervisor</span><br>${esc(cName)}<br>${mailLink(cEmail)}${altLine(cAlt)}</div>
@@ -3047,7 +3179,7 @@ onAuthStateChanged(auth, async user => {
     }
   } catch(e) {
     console.error('Fatal error:', e);
-    showErr('Error loading application: '+e.message+'<br><br><button onclick="location.reload()" style="padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px">Retry</button>');
+    showErr('Error loading application: '+e.message+'<br><br><button onclick="location.reload()" style="padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px">Retry</button>');
   }
 });
 
@@ -3137,8 +3269,8 @@ function studentLookup(idRaw){
         <span class="badge ${tone}">${label}</span>
         ${name
           ? `<div style="display:flex;gap:12px;align-items:center;margin-top:12px">
-               <div class="avatar" style="width:40px;height:40px;font-size:13px">${esc(ini(name))}</div>
-               <div style="min-width:0"><div class="fw-600" style="font-size:15px">${esc(name)}</div>
+               <div class="avatar" style="width:40px;height:40px;font-size:14px">${esc(ini(name))}</div>
+               <div style="min-width:0"><div class="fw-600" style="font-size:16px">${esc(name)}</div>
                  <div class="text-sm" style="word-break:break-all">${mail(email)}</div>
                  ${altEmail?`<div class="text-sm" style="word-break:break-all">${mail(altEmail)} <span class="text-xs text-muted">(alternative)</span></div>`:''}
                </div></div>`
@@ -3348,7 +3480,7 @@ function buildSVCampusPills(activeCampusId){
   // Principal-only supervisors only see their campus label — no switching
   if(!canBrowseAllCampuses && activeCampusId){
     const camp=CAMPUSES.find(c=>c.id===activeCampusId);
-    pillsEl.innerHTML=`<span class="badge badge-blue" style="font-size:12.5px;padding:4px 12px">${icon('i-building','ic-sm')}${esc(camp?.name||activeCampusId)}</span>`;
+    pillsEl.innerHTML=`<span class="badge badge-blue" style="font-size:13.5px;padding:4px 12px">${icon('i-building','ic-sm')}${esc(camp?.name||activeCampusId)}</span>`;
     return;
   }
   // Co-supervisor: campus switcher pills
@@ -3740,8 +3872,9 @@ async function mountAdmin(){
       if(item.dataset.tab==='tab-overview') renderOverview();
       if(item.dataset.tab==='tab-pool') openPoolTab();
       if(item.dataset.tab==='tab-shortlist') openShortlistTab();
+      if(item.dataset.tab==='tab-links') openQuickLinksTab();
       try{ sessionStorage.setItem('as-admin-tab', item.dataset.tab); }catch{}
-      refreshNavCounts(); refreshScrollWraps(el(item.dataset.tab)); updateToTop();
+      refreshNavCounts(); refreshScrollWraps(el(item.dataset.tab)); updateToTop(); applyClampsSoon();
       closeSidebarDrawer(); // collapse the drawer on mobile after choosing
       window.scrollTo({top:0});
     };
@@ -3774,6 +3907,8 @@ async function mountAdmin(){
   refreshNavCounts();
   // Pool and account counts for the sidebar, in the background.
   Promise.all([loadPool(), loadAllUsers(), loadShortlists()]).then(refreshNavCounts).catch(()=>{});
+  // Starred OneDrive / SharePoint links for the Overview.
+  el('ov-qlinks').innerHTML=''; loadQuickLinks().then(renderOvQuickLinks).catch(()=>{});
   // After a reload (or coming back from the supervisor view), reopen the page you were on.
   let last=''; try{ last=sessionStorage.getItem('as-admin-tab')||''; }catch{}
   if(last && last!=='tab-overview' && el(last)) gotoAdminTab(last);
@@ -4475,7 +4610,7 @@ const whoAmI=()=>String(PROFILE?.name||ME?.email||'Admin').slice(0,60);
 const NOTE_RULES_HINT=`<div style="text-align:left">
   <div class="fw-600" style="color:var(--text);margin-bottom:6px">The database doesn't allow student notes yet</div>
   <div class="text-sm text-muted">Add this inside <code class="chip-code">match /databases/{database}/documents { … }</code> in your Firestore rules (Firebase Console → Firestore → Rules), press Publish, then refresh. Only admins can read or write notes.</div>
-  <pre class="chip-code" style="display:block;white-space:pre;overflow-x:auto;padding:12px;margin-top:10px;font-size:12px;line-height:1.5">match /studentNotes/{id} {
+  <pre class="chip-code" style="display:block;white-space:pre;overflow-x:auto;padding:12px;margin-top:10px;font-size:13px;line-height:1.5">match /studentNotes/{id} {
   allow read, write: if request.auth != null &&
     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
 }</pre></div>`;
@@ -5972,6 +6107,29 @@ function regStepsHTML(status, noHos, returnedFrom){
   }).join('')}</div>`;
 }
 
+/* ── HDR supervision numbers ──────────────────────────────
+   Asked as an exact whole number (0, 4, 12 …), not a range. Answers given
+   before this change may still be a range such as "3–5": they are shown and
+   kept as they are, and can be replaced with the exact number. Stored as a
+   short string ("4"), as the database rules expect. */
+const HDR_MAX=999;
+const hdrValid=v=>/^\d{1,3}$/.test(String(v??'').trim());
+const hdrClean=v=>{ const t=String(v??'').trim(); return hdrValid(t)?String(parseInt(t,10)):t; };
+const hdrLegacy=v=>!!String(v??'').trim() && !hdrValid(v);
+function hdrInputHTML(attr, val, id=''){
+  return `<input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" data-hdr ${id?`id="${id}"`:''} ${attr} value="${esc(val||'')}" placeholder="e.g. 0, 4 or 12"/>`
+    + (hdrLegacy(val)?`<p class="hint">Given earlier as a range (${esc(val)}). Replace it with the exact number if you know it.</p>`:'');
+}
+/* Clicking into a box that still holds an older range selects it, so typing replaces it. */
+document.addEventListener('focusin',e=>{ const t=e.target; if(t?.matches?.('input[data-hdr]') && hdrLegacy(t.value)){ t.select(); t.addEventListener('mouseup',ev=>ev.preventDefault(),{once:true}); } });
+/* A changed HDR answer must be a whole number; an untouched older range may stay. */
+function hdrProblem(v, before){
+  const t=String(v??'').trim();
+  if(!t || hdrValid(t)) return '';
+  if(t===String(before??'').trim()) return '';
+  return 'Enter the number of HDR students as a whole number, for example 0, 4 or 12.';
+}
+
 /* ── Public form ────────────────────────────────────────── */
 // [field, element id, required, max length]
 const RG_FIELDS=[
@@ -5979,7 +6137,7 @@ const RG_FIELDS=[
   ['firstName','rg-first',1,60],['lastName','rg-last',1,60],['phone','rg-phone',1,40],['email','rg-email',1,120],
   ['address','rg-address',1,300],['position','rg-position',1,120],['institution','rg-institution',1,160],
   ['institutionAddress','rg-inst-address',0,300],['phd','rg-phd',0,300],['researchAreas','rg-areas',1,1000],
-  ['profileLink','rg-profile',0,300],['hdrCompleted','rg-hdr-done',1,10],['hdrCurrent','rg-hdr-now',1,10],['mode','rg-mode',1,60],
+  ['profileLink','rg-profile',0,300],['hdrCompleted','rg-hdr-done',1,3],['hdrCurrent','rg-hdr-now',1,3],['mode','rg-mode',1,60],
   ['docFolder','rg-doc-folder',0,500],['docCv','rg-doc-cv',0,500],['docPhd','rg-doc-phd',0,500],['docTranscripts','rg-doc-tr',0,500],['docOther','rg-doc-other',0,500],
   ['signature','rg-signature',1,120],
 ];
@@ -5993,7 +6151,7 @@ function openRegisterPortal(){
     el('rg-disc-box').innerHTML=DISCIPLINES.map(d=>`<label class="check-row" style="display:inline-flex;margin-right:18px"><input type="checkbox" data-rg-disc="${d.id}"/> <span>${esc(d.label)}</span></label>`).join('');
     el('rg-disc-box').querySelectorAll('[data-rg-disc]').forEach(c=>c.onchange=()=>{ el('rg-discipline').value=discText([...el('rg-disc-box').querySelectorAll('[data-rg-disc]:checked')].map(x=>x.dataset.rgDisc)); });
     fill('rg-level',REG_OPTS.level); fill('rg-title',REG_OPTS.title);
-    fill('rg-hdr-done',REG_OPTS.hdrCompleted); fill('rg-hdr-now',REG_OPTS.hdrCurrent); fill('rg-mode',REG_OPTS.mode);
+    fill('rg-mode',REG_OPTS.mode);
     RG_FIELDS.forEach(([,id,,max])=>{ const e=el(id); if(e && e.tagName!=='SELECT') e.maxLength=max; });
     el('rg-declarations').innerHTML=DECLARATIONS.map((t,i)=>
       `${i===COI_FROM?'<div class="sub-head">Conflict of Interest Declaration</div>':''}<label class="check-row"><input type="checkbox" data-decl="${i}"/> <span>${esc(t)}</span></label>`).join('');
@@ -6172,6 +6330,10 @@ async function submitRegistrationInner(){
     const v=el(id).value.trim();
     if(required && !v){ regFormError('Please complete every field marked * — "'+(document.querySelector(`label[for="${id}"]`)?.textContent.replace(/\s*\*.*$/,'').trim()||key)+'" is missing.', id); return; }
     data[key]=v;
+  }
+  for(const [key,id,what] of [['hdrCompleted','rg-hdr-done','HDR students supervised to completion'],['hdrCurrent','rg-hdr-now','current HDR students']]){
+    if(!hdrValid(data[key])){ regFormError(`Please enter the number of ${what} as a whole number, for example 0, 4 or 12.`, id); return; }
+    data[key]=hdrClean(data[key]);
   }
   const citizen=document.querySelector('input[name="rg-citizen"]:checked')?.value;
   if(!citizen){ regFormError('Please answer "Australian citizen / PR?".'); document.querySelector('input[name="rg-citizen"]').focus(); return; }
@@ -6497,14 +6659,15 @@ const FIELD_LABELS={discipline:'Discipline',level:'Supervision level sought',tit
   position:'Current position',institution:'Employing institution',institutionAddress:'Institution address',phd:'PhD / doctoral qualification',researchAreas:'Research areas',profileLink:'ORCID / Google Scholar',
   hdrCompleted:'HDR students supervised to completion',hdrCurrent:'Current HDR students',mode:'Supervision mode',docFolder:'Shared folder link',docCv:'CV link',docPhd:'PhD certificate link',docTranscripts:'Transcripts link',docOther:'Other documents link',
   citizen:'Australian citizen / PR',docMethod:'How documents are provided',campusIds:'Preferred campus'};
-const EDIT_SELECTS={level:'level',title:'title',hdrCompleted:'hdrCompleted',hdrCurrent:'hdrCurrent',mode:'mode'};
+const EDIT_SELECTS={level:'level',title:'title',mode:'mode'};
 const EDIT_LONG=['address','institutionAddress','researchAreas'];
 function openAdminEdit(r){
   const keys=RG_FIELDS.filter(([k])=>k!=='signature');
   const fld=([k,,req,max])=>{
     const lbl=`${esc(FIELD_LABELS[k]||k)}${req?' <span class="req">*</span>':''}`, v=r[k]||'';
     if(k==='discipline') return `<div class="form-group wide"><label>${lbl}</label><div>${discChecksHTML('ae-disc',regDisciplines(v))}</div></div>`;
-    const input = EDIT_SELECTS[k] ? `<select data-ae="${k}"><option value="">— Select —</option>${optsHTML([...REG_OPTS[EDIT_SELECTS[k]], ...(v && !REG_OPTS[EDIT_SELECTS[k]].includes(v)?[v]:[])],v)}</select>`
+    const input = (k==='hdrCompleted'||k==='hdrCurrent') ? hdrInputHTML(`data-ae="${k}"`, v)
+      : EDIT_SELECTS[k] ? `<select data-ae="${k}"><option value="">— Select —</option>${optsHTML([...REG_OPTS[EDIT_SELECTS[k]], ...(v && !REG_OPTS[EDIT_SELECTS[k]].includes(v)?[v]:[])],v)}</select>`
       : EDIT_LONG.includes(k) ? `<textarea data-ae="${k}" rows="2" maxlength="${max}">${esc(v)}</textarea>` : `<input type="text" data-ae="${k}" value="${esc(v)}" maxlength="${max}"/>`;
     return `<div class="form-group ${EDIT_LONG.includes(k)?'wide':''}"><label>${lbl}</label>${input}</div>`;
   };
@@ -6524,6 +6687,7 @@ function openAdminEdit(r){
     for(const [k,,req] of keys){
       const v=q(k);
       if(req && !v){ toast(`${FIELD_LABELS[k]||k} is required`,'error'); return; }
+      if((k==='hdrCompleted'||k==='hdrCurrent') && hdrProblem(v,r[k])){ toast(`${FIELD_LABELS[k]}: ${hdrProblem(v,r[k])}`,'error'); el('reg-modal-body').querySelector(`[data-ae="${k}"]`)?.focus(); return; }
       if(v!==(r[k]||'')){ patch[k]=v; changed.push(FIELD_LABELS[k]||k); }
     }
     ['citizen','docMethod'].forEach(k=>{ const v=q(k); if(v!==(r[k]||(k==='docMethod'?'links':''))){ patch[k]=v; changed.push(FIELD_LABELS[k]); } });
@@ -6701,8 +6865,8 @@ function openPaperReg(prefill){
       ${inp('phd','PhD / doctoral qualification (degree, institution, year)',{wide:1})}
       ${ta('researchAreas','Research areas & specialisations')}
       ${inp('profileLink','ORCID iD / Google Scholar link',{wide:1,ph:'https://orcid.org/…'})}
-      ${sel('hdrCompleted','HDR students supervised to completion',REG_OPTS.hdrCompleted)}
-      ${sel('hdrCurrent','Current HDR students supervising',REG_OPTS.hdrCurrent)}
+      <div class="form-group"><label>HDR students supervised to completion</label>${hdrInputHTML('data-pr="hdrCompleted"', v.hdrCompleted)}</div>
+      <div class="form-group"><label>Current HDR students supervising</label>${hdrInputHTML('data-pr="hdrCurrent"', v.hdrCurrent)}</div>
       ${sel('mode','Supervision mode',REG_OPTS.mode)}
       ${h('Supporting documents')}
       <div class="form-group wide"><label>How were the documents provided?</label><select data-pr="docMethod" id="pr-docmethod">
@@ -6749,6 +6913,7 @@ async function savePaperReg(another){
   if(!f.lastName) return bad('Last name is required','lastName');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return bad('Enter a valid email address','email');
   if(!f.discipline) return bad('Tick at least one discipline');
+  for(const k of ['hdrCompleted','hdrCurrent']){ const pb=hdrProblem(f[k], body.querySelector(`[data-pr="${k}"]`)?.defaultValue); if(pb) return bad(`${FIELD_LABELS[k]}: ${pb}`,k); f[k]=hdrClean(f[k]); }
   for(const k of ['docFolder','docCv','docPhd','docTranscripts','docOther']) if(f[k] && !safeUrl(f[k])) return bad(`${FIELD_LABELS[k]} must start with https://`,k);
   if(!f.signature) f.signature=`${f.firstName} ${f.lastName}`.slice(0,120);
   const stage=el('pr-stage').value, school=el('pr-school').value || regSchool(f);
@@ -6782,8 +6947,8 @@ async function savePaperReg(another){
 const PAPER_CSV_COLS=['Title','First Name','Last Name','Email','Phone','Australian Citizen / PR','Residential Address','Discipline','Supervision Level','Campus','Position','Institution','Institution Address','PhD / Doctoral Qualification','Research Areas','ORCID / Google Scholar','HDR Completed','HDR Current','Supervision Mode','Documents Provided','Shared Folder Link','CV Link','PhD Certificate Link','Transcripts Link','Other Documents Link','Signed Name','Date on Form','Word File Link','Notes'];
 function paperTemplate(){
   downloadCSV([PAPER_CSV_COLS.map(csvCell),
-    ['Dr.','Jane','Citizen','jane.citizen@example.edu.au','+61 400 000 000','Yes','1 Example St, Sydney NSW 2000','IT; Accounting','Both','Sydney Campus; Canberra Campus','Senior Lecturer','Example University','2 Uni Rd, Sydney NSW 2000','PhD Computer Science, Example University, 2015','Cyber security; machine learning','https://orcid.org/0000-0002-1825-0097','3–5','1–2','Hybrid','With the Word form','','','','','','Jane Citizen','03/11/2026','https://example.sharepoint.com/…/Jane_Citizen.docx','Emailed to the Research Office'].map(csvCell),
-    ['Prof','Sam','Lee','sam.lee@example.edu.au','','No','','Business','Principal','Sydney Campus','Professor','Example University','','','Accounting; corporate governance','','6–10','0','Remote','Links','https://drive.google.com/drive/folders/EXAMPLE','','','','','Sam Lee','2026-10-28','',''].map(csvCell)],
+    ['Dr.','Jane','Citizen','jane.citizen@example.edu.au','+61 400 000 000','Yes','1 Example St, Sydney NSW 2000','IT; Accounting','Both','Sydney Campus; Canberra Campus','Senior Lecturer','Example University','2 Uni Rd, Sydney NSW 2000','PhD Computer Science, Example University, 2015','Cyber security; machine learning','https://orcid.org/0000-0002-1825-0097','4','2','Hybrid','With the Word form','','','','','','Jane Citizen','03/11/2026','https://example.sharepoint.com/…/Jane_Citizen.docx','Emailed to the Research Office'].map(csvCell),
+    ['Prof','Sam','Lee','sam.lee@example.edu.au','','No','','Business','Principal','Sydney Campus','Professor','Example University','','','Accounting; corporate governance','','7','0','Remote','Links','https://drive.google.com/drive/folders/EXAMPLE','','','','','Sam Lee','2026-10-28','',''].map(csvCell)],
     'word-form-registrations-template.csv');
 }
 let PAPER_ROWS=null;
@@ -6886,7 +7051,7 @@ async function importPaperRows(){
   if(done.length) logAct('reg.paperImport', `${done.length} registration${done.length===1?'':'s'}`, `From ${P.fileName}${stage!=='submitted'?' · sent to '+paperStageWord(stage):''}`);
   try{ await loadRegs(); if(REG_HOST) renderRegQueue(); }catch{}
   const pv=el('reg-paper-preview');
-  pv.innerHTML=`${done.length?`<div class="alert alert-success"><strong>${done.length}</strong> registration${done.length===1?'':'s'} added to the queue below (marked <em>Word form</em>).${heldBack.length?` ${heldBack.length} cover${heldBack.length===1?'s':''} disciplines in more than one school, so ${heldBack.length===1?'it starts':'they start'} with the Research Officer: ${esc(heldBack.join(', '))}.`:''}</div>`:''}
+  pv.innerHTML=`${done.length?`<div class="alert alert-success"><strong>${done.length}</strong> registration${done.length===1?'':'s'} added to the queue above (marked <em>Word form</em>).${heldBack.length?` ${heldBack.length} cover${heldBack.length===1?'s':''} disciplines in more than one school, so ${heldBack.length===1?'it starts':'they start'} with the Research Officer: ${esc(heldBack.join(', '))}.`:''}</div>`:''}
     ${failed.length?`<div class="alert alert-danger"><strong>${failed.length}</strong> could not be added:<ul style="margin:6px 0 0 18px">${failed.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${failed.some(f=>f.includes('permission-denied'))?'<div class="text-sm" style="margin-top:6px">Run <strong>General settings → Check database rules</strong> and publish the latest Firestore rules, then import again — rows already added are listed above and will be flagged as duplicates.</div>':''}</div>`:''}
     ${done.length?`<p class="text-sm text-muted">Each applicant has a reference code for following their registration online. Download the list to email it to them, or use <strong>Email applicant</strong> on each form.</p>
     <div class="form-actions"><button class="btn btn-sm" id="pi-refs">${icon('i-download')}Download references (CSV)</button><button class="btn btn-sm btn-ghost" id="pi-close">Close</button></div>`:`<div class="form-actions"><button class="btn btn-sm btn-ghost" id="pi-close">Close</button></div>`}`;
@@ -8448,7 +8613,7 @@ let svDisc='all';
 function buildSVDiscPills(){
   const box=el('sv-disc-pills'); if(!box) return;
   const mine=PROFILE?.role==='admin' ? null : supCovers(PROFILE);
-  if(mine && mine.length===1){ svDisc=mine[0]; box.innerHTML=`<span class="badge disc-${mine[0]}" style="font-size:12.5px;padding:4px 12px">${esc(discLong(mine[0]))}</span>`; return; }
+  if(mine && mine.length===1){ svDisc=mine[0]; box.innerHTML=`<span class="badge disc-${mine[0]}" style="font-size:13.5px;padding:4px 12px">${esc(discLong(mine[0]))}</span>`; return; }
   const opts=[['all',mine?'All my disciplines':'All disciplines'],...DISCIPLINES.filter(d=>!mine||mine.includes(d.id)).map(d=>[d.id,d.short])];
   if(!opts.some(o=>o[0]===svDisc)) svDisc='all';
   box.innerHTML=opts.map(([k,l])=>`<button class="campus-pill ${svDisc===k?'active':''}" data-svdisc="${k}">${esc(l)}</button>`).join('');
@@ -8491,7 +8656,7 @@ function normLevel(t){
   if(s.includes('princ')) return REG_OPTS.level[0];
   return '';
 }
-/* HDR counts: keep the registration form's ranges ("1–2", "3–5" …); a plain number is put in its range. */
+/* HDR counts: only for older range answers ("1–2", "3–5" …). New answers are exact numbers (see hdrKeep / hdrValid). */
 function normHdr(t, opts){
   const s=String(t||'').trim().replace(/-/g,'–').replace(/\s+/g,'');
   if(!s) return '';
@@ -8505,7 +8670,6 @@ function normHdr(t, opts){
   }
   return opts[opts.length-1];
 }
-const hdrSelectHTML=(key,opts,val)=>`<select data-pf="${key}"><option value="">— Not given —</option>${(val&&!opts.includes(val)?[val,...opts]:opts).map(o=>`<option value="${esc(o)}" ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 function normDiscList(t){ const s=lc(t); if(s==='both'||s.includes('both business and it')) return ['business','it']; if(s==='all') return DISCIPLINES.map(d=>d.id); return regDisciplines(t); }
 function matchCampuses(text){
   const parts=String(text||'').split(/[;|\/]+/).map(x=>x.trim()).filter(Boolean);
@@ -8650,18 +8814,18 @@ function poolRecType(p){
 const poolSelRole=(p,sem)=>(p.selRole||{})[sem]||'';
 /* CV link: the pool's own, else the one on their registration form (if loaded). */
 const poolCv=p=>p.docCv || (p.registrationId && REGS.find(r=>r.id===p.registrationId)?.docCv) || '';
-/* HDR supervision experience, as given on the registration form (ranges such as "3–5"). */
+/* HDR supervision experience: an exact number, or a range on answers given before numbers were asked. */
 /* For sorting: the lowest number a value stands for ("3–5" → 3, "10+" → 10, "14" → 14); blank → -1. */
 function hdrRank(v){ const n=parseInt(String(v||'').trim(),10); return isNaN(n)?-1:n; }
 function hdrChipsHTML(p){
   const done=String(p.hdrCompleted||'').trim(), now=String(p.hdrCurrent||'').trim();
   if(!done && !now) return `<div class="hdr-chips"><span class="hdr-chip none" title="HDR supervision numbers were not given — use Email to ask for them">${icon('i-cap')}HDR numbers not given</span></div>`;
-  const chip=(v,cls,lbl,tip)=> v ? `<span class="hdr-chip ${v==='0'?'':cls}" title="${esc(tip)}">${icon('i-cap')}<b>${esc(v)}</b> ${lbl}</span>` : `<span class="hdr-chip none" title="${esc(tip)} — not given">${lbl}: —</span>`;
-  return `<div class="hdr-chips">${chip(done,'done','HDR completed','HDR students supervised to completion')}${chip(now,'now','HDR current','HDR students they supervise now')}</div>`;
+  const chip=(v,cls,lbl,tip)=> v ? `<span class="hdr-chip ${v==='0'?'':cls}" title="${esc(tip)}"><b>${esc(v)}</b> ${lbl}</span>` : `<span class="hdr-chip none" title="${esc(tip)} — not given">${lbl}: —</span>`;
+  return `<div class="hdr-chips"><span class="hdr-lbl" title="Higher-degree-by-research supervision experience">${icon('i-cap')}HDR</span>${chip(done,'done','completed','HDR students supervised to completion')}${chip(now,'now','current','HDR students they supervise now')}</div>`;
 }
 function poolNoteHTML(p){
   const n=p.adminNote; if(!n || !(n.text||n.rec)) return '';
-  return `<div class="pool-note">${icon('i-edit','ic-sm')}<div><strong>Admin note for the ADR</strong>${n.rec?` · recommends <strong>${esc(ROLE_WORD[n.rec]||n.rec)}</strong>`:''}${n.text?`<div>${esc(n.text)}</div>`:''}<div class="text-muted" style="font-size:10.5px">${esc(n.by||'')}${n.at?' · '+esc(fmtDate(n.at)):''}</div></div></div>`;
+  return `<div class="pool-note">${icon('i-edit','ic-sm')}<div><strong>Admin note for the ADR</strong>${n.rec?` · recommends <strong>${esc(ROLE_WORD[n.rec]||n.rec)}</strong>`:''}${n.text?`<div>${esc(n.text)}</div>`:''}<div class="text-muted" style="font-size:11.5px">${esc(n.by||'')}${n.at?' · '+esc(fmtDate(n.at)):''}</div></div></div>`;
 }
 function selAsHTML(p, attr, label){
   const rec=poolRecType(p);
@@ -8727,7 +8891,7 @@ function renderPool(){
         ${C.canEdit?`<button class="btn btn-sm btn-danger" data-pool-bulk="remove">${icon('i-trash')}Remove from pool</button>`:''}
         <button class="btn btn-sm btn-ghost" data-pool-bulk="clear">Clear</button>
       </div>
-      <div class="scroll-wrap"><div class="tw scroll-box" tabindex="0" aria-label="Supervisor pool table"><table class="lead2"><thead><tr><th style="width:34px"><input type="checkbox" data-pool-all style="width:auto" title="Tick everyone matching the filters"/></th><th>Supervisor</th><th>Discipline &amp; level</th><th>Campus</th><th>${esc(semLbl)}</th><th></th></tr></thead><tbody data-pool-rows></tbody></table></div></div>
+      <div class="scroll-wrap"><div class="tw scroll-box" tabindex="0" aria-label="Supervisor pool table"><table class="lead2 pool-table"><thead><tr><th style="width:34px"><input type="checkbox" data-pool-all style="width:auto" title="Tick everyone matching the filters"/></th><th>Supervisor</th><th>Discipline, level &amp; campus</th><th>${esc(semLbl)}</th><th></th></tr></thead><tbody data-pool-rows></tbody></table></div></div>
       <div data-pool-pager></div>
     </div>`;
   const q=s=>host.querySelector(s);
@@ -8765,26 +8929,26 @@ function renderPoolRows(){
       ? `<span class="badge badge-purple badge-dot">Selected${role?' as '+esc(ROLE_WORD[role]||role):''}</span>${C.canSelect?`<div style="margin-top:5px">${selAsHTML(p,`data-pool-role="${p.id}"`,'Change role…')}</div>`:''}`
       : `<span class="text-xs text-muted">Not selected</span>`;
     const disc=(p.disciplines||[]).length ? p.disciplines.map(d=>discBadge(d)).join(' ') : '<span class="badge badge-amber">Discipline not set</span>';
-    const actions=[];
+    const main=[], more=[], nm=esc(poolName(p)), hasNote=!!(p.adminNote?.text||p.adminNote?.rec);
     if(C.canSelect && p.active!==false && st!=='invited'){
-      if(st==='selected') actions.push(`<button class="btn btn-sm" data-pool-act="unselect" data-id="${p.id}">Unselect</button>`);
-      else actions.push(selAsHTML(p,`data-pool-selas="${p.id}"`,'Select as…'));
+      if(st==='selected') main.push(`<button class="btn btn-sm" data-pool-act="unselect" data-id="${p.id}">Unselect</button>`);
+      else main.push(selAsHTML(p,`data-pool-selas="${p.id}"`,'Select as…'));
     }
-    if(C.canInvite && p.active!==false && st!=='invited') actions.push(`<button class="btn btn-sm ${st==='selected'?'btn-primary':''}" data-pool-act="invite" data-id="${p.id}" title="Put ${esc(poolName(p))} on the ${esc(semesterLabel(poolSem))} list">${icon('i-userplus')}Add to semester</button>`);
-    if(C.canAccess && st==='invited' && acc) actions.push(`<button class="btn btn-sm" data-pool-act="access" data-id="${p.id}" title="When ${esc(poolName(p))} sees the students">${icon('i-eye')}</button>`);
-    if(C.canEmail && p.email) actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="email" data-id="${p.id}" title="Prepare an email to ${esc(poolName(p))}, e.g. to ask for more information">${icon('i-mail')}Email</button>`);
-    if(C.canComment) actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="note" data-id="${p.id}" title="Write a note for the Associate Dean Research">${icon('i-edit')}Note</button>`);
-    if(C.canComment && p.active!==false) actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="shortlist" data-id="${p.id}" title="Recommend ${esc(poolName(p))} to the Associate Dean Research on a shortlist">${icon('i-list')}Shortlist</button>`);
-    actions.push(`<button class="btn btn-sm btn-ghost" data-pool-act="view" data-id="${p.id}" title="Details">${icon('i-eye')}Details</button>`);
+    if(C.canInvite && p.active!==false && st!=='invited') main.push(`<button class="btn btn-sm ${st==='selected'?'btn-primary':''}" data-pool-act="invite" data-id="${p.id}" title="Put ${nm} on the ${esc(semesterLabel(poolSem))} list">${icon('i-userplus')}Add to semester</button>`);
+    if(C.canAccess && st==='invited' && acc) main.push(`<button class="btn btn-sm" data-pool-act="access" data-id="${p.id}" title="When ${nm} sees the students">${icon('i-eye')}Student access</button>`);
+    const ib=(act,ic,tip,cls='')=>`<button class="btn btn-sm btn-ghost btn-ic ${cls}" data-pool-act="${act}" data-id="${p.id}" title="${tip}" aria-label="${tip}">${icon(ic)}</button>`;
+    if(C.canEmail && p.email) more.push(ib('email','i-mail',`Email ${nm}, e.g. to ask for more information`));
+    if(C.canComment) more.push(ib('note','i-edit',hasNote?'Edit the note for the Associate Dean Research':'Write a note for the Associate Dean Research',hasNote?'has-note':''));
+    if(C.canComment && p.active!==false) more.push(ib('shortlist','i-list',`Add ${nm} to a shortlist for the Associate Dean Research`));
+    more.push(ib('view','i-eye',`All details for ${nm}`));
     return `<tr class="${st==='selected'?'row-sel':st==='invited'?'row-inv':''}" style="${p.active===false?'opacity:.55':''}">
       <td><input type="checkbox" data-pool-check="${p.id}" ${POOL_CHECK.has(p.id)?'checked':''} style="width:auto"/></td>
-      <td style="min-width:240px"><div class="fw-600">${esc(poolName(p))} ${affBadge(poolAff(p))}</div>${hdrChipsHTML(p)}<div class="text-xs text-muted">${esc(p.email||'no email')}${p.institution?' · '+esc(p.institution):''}</div>${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=safeUrl(p.profileLink); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr?`<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}Profile</a>`:''}</div>`:''; })()}
-        <div class="text-xs text-muted">${esc(srcLbl[p.source]||p.source||'')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${slPoolChipsHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
-      <td>${disc}<div class="text-xs text-muted" style="margin-top:3px">Applied as ${esc(LEVEL_SHORT[p.level]||p.level||'—')}</div>${poolRecHTML(p)}</td>
-      <td class="text-sm">${esc((p.campusNames||[]).join(', ')||'—')}</td>
+      <td class="pool-who"><div class="pool-name-row"><button type="button" class="pool-name" data-pool-act="view" data-id="${p.id}" title="All details for ${esc(poolName(p))}">${esc(poolName(p))}</button>${affBadge(poolAff(p))}${p.active===false?'<span class="badge badge-gray">Inactive</span>':''}</div>${p.position||p.institution?`<div class="pool-sub">${esc([p.position,p.institution].filter(Boolean).join(' · '))}</div>`:''}<div class="pool-mail">${p.email?esc(p.email):'<span class="c-amber">No email</span>'}</div>${hdrChipsHTML(p)}${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=safeUrl(p.profileLink); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr?`<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}Profile</a>`:''}</div>`:''; })()}
+        <div class="pool-meta">${esc(srcLbl[p.source]||p.source||'Source not recorded')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${slPoolChipsHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
+      <td class="pool-disc"><div class="pool-discs">${disc}</div><div class="text-xs text-muted" style="margin-top:5px">Applied as ${esc(LEVEL_SHORT[p.level]||p.level||'—')}</div>${poolRecHTML(p)}<div class="pool-camp" title="Campus">${icon('i-building')}<span>${(p.campusNames||[]).length?esc(p.campusNames.join(', ')):'No campus given'}</span></div></td>
       <td>${stCell}</td>
-      <td><div class="flex gap-8" style="flex-wrap:wrap;justify-content:flex-end;align-items:center">${actions.join('')}</div></td></tr>`;
-  }).join('') : `<tr><td colspan="6" style="text-align:center;padding:36px;color:var(--text2)">${POOL.length?'Nobody matches these filters.':'The pool is empty. Approved registrations are added automatically; import or add supervisors approved before.'}</td></tr>`;
+      <td><div class="pool-acts">${main.length?`<div class="pool-acts-main">${main.join('')}</div>`:''}<div class="pool-acts-more">${more.join('')}</div></div></td></tr>`;
+  }).join('') : `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text2)">${POOL.length?'Nobody matches these filters.':'The pool is empty. Approved registrations are added automatically; import or add supervisors approved before.'}</td></tr>`;
   const box=host.querySelector('.scroll-box');
   if(box){ const k=pgKey(pg); if(box.dataset.sxKey!==k){ box.scrollTop=0; box.dataset.sxKey=k; } }
   refreshScrollWraps(host);
@@ -8802,7 +8966,7 @@ function poolRecHTML(p){
   const k=hasRev(p.review?.adr)?'adr':hasRev(p.review?.office)?'office':''; if(!k) return '';
   const v=p.review[k], s=suitOpt(v.suitability), ro=roleOpt(v.role);
   const tip=['office','adr'].filter(x=>hasRev(p.review[x])).map(x=>`${REV_STAGES[x]}: ${revSummary(p.review[x])}${p.review[x].comment?' — '+p.review[x].comment:''}`).join('\n');
-  return `<div class="text-xs" style="margin-top:3px" title="${esc(tip)}">${ro?`${k==='adr'?'Approved as':'Recommended as'} <strong>${esc(ro[2])}</strong>`:''}${s&&v.suitability!=='yes'?` <span class="badge ${s[2]}" style="font-size:10.5px;padding:0 6px">${esc(s[3])}</span>`:''}${v.comment?` ${icon('i-edit','ic-sm')}`:''}</div>`;
+  return `<div class="text-xs" style="margin-top:3px" title="${esc(tip)}">${ro?`${k==='adr'?'Approved as':'Recommended as'} <strong>${esc(ro[2])}</strong>`:''}${s&&v.suitability!=='yes'?` <span class="badge ${s[2]}" style="font-size:11.5px;padding:0 6px">${esc(s[3])}</span>`:''}${v.comment?` ${icon('i-edit','ic-sm')}`:''}</div>`;
 }
 function updatePoolChecked(){
   const host=el(POOL_HOST), t=host?.querySelector('[data-pool-checked]'); if(t) t.textContent=`${POOL_CHECK.size} ticked`;
@@ -9084,8 +9248,8 @@ function openPoolModal(p, editing){
       <div class="form-group"><label>Affiliation <span class="opt">(Internal = CIHE Australia full-time or sessional staff; External = not affiliated)</span></label><select data-pf="affiliation">${affOptionsHTML(p.affiliation||poolAccount(p)?.affiliation||'')}</select></div>
       <div class="form-group"><label>CV link <span class="opt">(optional — Google Drive, OneDrive, etc.)</span></label><input type="url" data-pf="docCv" placeholder="https://drive.google.com/…" value="${esc(p.docCv||'')}"/>${p.docFolder?`<div class="text-xs text-muted" style="margin-top:4px">Documents folder from their registration: <a href="${esc(safeUrl(p.docFolder)||'#')}" target="_blank" rel="noopener noreferrer">${esc(p.docFolder)}</a></div>`:''}</div>
       <div class="form-group"><label>ORCID iD / Google Scholar profile link <span class="opt">(optional)</span></label><input type="text" data-pf="profileLink" placeholder="https://orcid.org/0000-0000-0000-0000 or https://scholar.google.com/…" value="${esc(p.profileLink||'')}"/></div>
-      <div class="g2"><div class="form-group"><label>HDR students supervised to completion <span class="opt">(optional)</span></label>${hdrSelectHTML('hdrCompleted',REG_OPTS.hdrCompleted,p.hdrCompleted||'')}</div>
-        <div class="form-group"><label>HDR students currently supervising <span class="opt">(optional)</span></label>${hdrSelectHTML('hdrCurrent',REG_OPTS.hdrCurrent,p.hdrCurrent||'')}</div></div>
+      <div class="g2"><div class="form-group"><label>HDR students supervised to completion <span class="opt">(optional)</span></label>${hdrInputHTML('data-pf="hdrCompleted"',p.hdrCompleted||'')}</div>
+        <div class="form-group"><label>HDR students currently supervising <span class="opt">(optional)</span></label>${hdrInputHTML('data-pf="hdrCurrent"',p.hdrCurrent||'')}</div></div>
       <div class="form-group"><label>Notes</label><textarea data-pf="notes" rows="2">${esc(p.notes||'')}</textarea></div>
       <div class="form-actions"><button class="btn btn-primary" data-pm="save">${isNew?'Add to the pool':'Save changes'}</button><button class="btn btn-ghost" data-pm-close>Cancel</button></div>`;
   }
@@ -9113,6 +9277,7 @@ async function poolModalAct(kind,p,isNew,btn){
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){ toast('Enter a valid email address','error'); return; }
       if(d.docCv && !safeUrl(d.docCv)){ toast('The CV link must start with http:// or https://','error'); return; }
       if(!d.disciplines.length){ toast('Tick at least one discipline','error'); return; }
+      for(const k of ['hdrCompleted','hdrCurrent']){ const pb=hdrProblem(d[k],p[k]); if(pb){ toast(pb,'error'); m.querySelector(`[data-pf="${k}"]`)?.focus(); return; } d[k]=hdrClean(d[k]); }
       if(POOL.some(x=>x.id!==p.id && lc(x.email)===lc(d.email))){ toast('Someone with that email is already in the pool','error'); return; }
       d.name=[d.title,d.firstName,d.lastName].filter(Boolean).join(' '); d.emailLower=lc(d.email); d.supervisorType=LEVEL_TYPE[d.level]||'both';
       btn.disabled=true;
@@ -9242,7 +9407,7 @@ function initPoolTools(){
   el('pool-add-btn').onclick=()=>openPoolModal(null,true);
   el('pool-template-btn').onclick=()=>downloadCSV([
     ['Title','First Name','Last Name','Email','Phone','Discipline','Supervision Level','Campus','Institution','Position','Research Areas','Affiliation','CV Link','ORCID / Google Scholar','HDR Completed','HDR Current','Notes'].map(csvCell),
-    ['Dr.','Jane','Citizen','jane.citizen@example.edu.au','+61 400 000 000','IT; Accounting','Both','Sydney Campus; Canberra Campus','Example University','Senior Lecturer','Cyber security; machine learning','Internal sessional','https://drive.google.com/file/d/EXAMPLE/view','https://orcid.org/0000-0002-1825-0097','3–5','1–2','Approved by RSC 2025'].map(csvCell),
+    ['Dr.','Jane','Citizen','jane.citizen@example.edu.au','+61 400 000 000','IT; Accounting','Both','Sydney Campus; Canberra Campus','Example University','Senior Lecturer','Cyber security; machine learning','Internal sessional','https://drive.google.com/file/d/EXAMPLE/view','https://orcid.org/0000-0002-1825-0097','4','2','Approved by RSC 2025'].map(csvCell),
     ['Prof','Sam','Lee','sam.lee@example.edu.au','','Business','Principal','Sydney Campus','Example University','Professor','Accounting; corporate governance','External','','','','',''].map(csvCell)],'supervisor-pool-template.csv');
 }
 async function previewPoolImport(file){
@@ -9268,8 +9433,8 @@ async function previewPoolImport(file){
       affiliation:normAff(g(r,'Affiliation','Internal / External','Internal/External','Employment','Employment Type','Staff Type','CIHE Staff')),
       docCv:(u=>safeUrl(u)?u.slice(0,500):'')(g(r,'CV Link','CV','CV URL','Curriculum Vitae','Resume','Résumé')),
       profileLink:g(r,'ORCID / Google Scholar','ORCID','Google Scholar','ORCID iD','Profile Link','Research Profile','Research Profile Link','Scholar Profile').slice(0,300),
-      hdrCompleted:normHdr(g(r,'HDR Completed','HDR Completions','HDR Supervised to Completion','HDR Students Supervised to Completion','Completed HDR','HDR Completion'),REG_OPTS.hdrCompleted),
-      hdrCurrent:normHdr(g(r,'HDR Current','Current HDR','Current Supervision','HDR Current Supervision','HDR Students Currently Supervising','Current HDR Students'),REG_OPTS.hdrCurrent)});
+      hdrCompleted:hdrKeep(g(r,'HDR Completed','HDR Completions','HDR Supervised to Completion','HDR Students Supervised to Completion','Completed HDR','HDR Completion'),REG_OPTS.hdrCompleted),
+      hdrCurrent:hdrKeep(g(r,'HDR Current','Current HDR','Current Supervision','HDR Current Supervision','HDR Students Currently Supervising','Current HDR Students'),REG_OPTS.hdrCurrent)});
   });
   const pv=el('pool-import-preview'); pv.classList.remove('hidden');
   const noDisc=out.filter(p=>!p.disciplines.length).length;
@@ -9348,7 +9513,7 @@ match /adrShortlists/{id} {
 function slRulesHintHTML(){
   return `<div class="card mb-16"><div class="fw-600" style="margin-bottom:6px">The database doesn't allow ADR shortlists yet</div>
     <div class="text-sm text-muted">${isAdminUser()?`In Firebase Console → Firestore Database → Rules, paste the rules below inside <code>match /databases/{database}/documents { … }</code> (keep everything already there), press <strong>Publish</strong>, then refresh this page. <button type="button" class="read-more-btn" data-sl-copy-rules>Copy the rules</button>`:'Ask an administrator to publish the Firestore rules for ADR shortlists, then refresh this page.'}</div>
-    ${isAdminUser()?`<pre class="chip-code" style="display:block;white-space:pre;overflow:auto;max-height:280px;padding:12px;margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--text)">${esc(SL_RULES)}</pre>`:''}</div>`;
+    ${isAdminUser()?`<pre class="chip-code" style="display:block;white-space:pre;overflow:auto;max-height:280px;padding:12px;margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--text)">${esc(SL_RULES)}</pre>`:''}</div>`;
 }
 document.addEventListener('click',e=>{ if(e.target.closest('[data-sl-copy-rules]')) copyText(SL_RULES,'Rules copied — paste them into Firebase Console → Firestore → Rules'); });
 function slErr(e){
@@ -9480,7 +9645,7 @@ function renderSlDetail(){
       ${CAMPUSES.length?`<div class="form-group"><label>Campus(es) these supervisors are for <span class="opt">(optional)</span></label><div class="sem-box"><div class="sem-list" style="border:none;margin:0;padding:0">${CAMPUSES.map(c=>`<label class="check-row"><input type="checkbox" data-slf-campus="${c.id}" ${(A.campusIds||[]).includes(c.id)?'checked':''}/> <span>${esc(campusLabel(c))}</span></label>`).join('')}</div></div></div>`:''}
       <div class="form-group"><label>Other arrangements <span class="opt">(induction, availability, workload, meetings, conditions…)</span></label><textarea data-slf="other" rows="3" maxlength="2000" placeholder="e.g. New supervisors to attend the induction on 3 February. Dr Lee is available from Week 3 only. Two names are reserves in case of withdrawals.">${esc(A.other||'')}</textarea></div>
       <div class="form-group"><label>Message to the ADR <span class="opt">(at the top of the email and the printed list)</span></label><textarea data-slf="cover" rows="4" maxlength="3000" placeholder="e.g. Please find below the supervisors I recommend for the IT students starting this semester. All have confirmed their availability.">${esc(s.cover||'')}</textarea></div>
-      <div class="form-actions"><button class="btn btn-primary btn-sm" data-sla="saveArr">${icon('i-check')}Save</button><span class="text-xs text-muted">Comments on each person are saved as you type them in the table below.</span></div>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" data-sla="saveArr">${icon('i-check')}Save</button><span class="text-xs text-muted">Comments on each person are saved as you type them in the table above.</span></div>
     </div>`
     : `<div class="card">
       <div class="card-header" style="margin-bottom:10px"><h3>${icon('i-sliders')}Arrangements</h3></div>
@@ -9524,7 +9689,7 @@ function renderSlDetail(){
     return `<tr>
       <td class="text-sm text-muted" style="width:34px">${i+1}</td>
       <td style="min-width:230px"><div class="fw-600">${esc(name)} ${p?affBadge(poolAff(p)):''}</div>${p?hdrChipsHTML(p):''}<div class="text-xs text-muted">${esc((p?.email||e.email)||'no email')}${p?.position?' · '+esc(p.position):''}${p?.institution?' · '+esc(p.institution):''}</div>${links}
-        ${warn.length?`<div class="sl-warn">${warn.map(([t,c])=>`<span class="badge ${c}" style="font-size:10.5px">${esc(t)}</span>`).join('')}</div>`:''}</td>
+        ${warn.length?`<div class="sl-warn">${warn.map(([t,c])=>`<span class="badge ${c}" style="font-size:11.5px">${esc(t)}</span>`).join('')}</div>`:''}</td>
       <td class="text-sm" style="min-width:150px">${p?((p.disciplines||[]).map(x=>discBadge(x)).join(' ')||'<span class="badge badge-amber">Discipline not set</span>'):''}<div class="text-xs text-muted" style="margin-top:3px">${p?'Applied as '+esc(LEVEL_SHORT[p.level]||p.level||'—'):''}</div>${p?poolRecHTML(p):''}<div class="text-xs" style="margin-top:3px">${esc((p?.campusNames||[]).join(', '))}</div></td>
       <td style="min-width:150px">${roleCell}</td>
       <td style="min-width:240px">${comCell}</td>
@@ -9553,8 +9718,7 @@ function renderSlDetail(){
         ${s.sentAt?`<span class="text-xs text-muted">· Sent ${esc(fmtDate(s.sentAt))}${s.sentBy?' by '+esc(s.sentBy):''}${s.sentTo?' to '+esc(s.sentTo):''}${s.sentCount>1?` (${s.sentCount} times)`:''}</span>`:''}</div>
       ${s.editedAfterSend&&ed?`<div class="alert alert-warning mt-8" style="margin-bottom:0">This shortlist has changed since it was sent to the ADR. Use <strong>Send again to the ADR</strong> so they have the latest version.</div>`:''}
     </div>
-    <div class="grid-2">${arrCard}${sumCard}</div>
-    <div class="card table-card mt-16" id="sl-entries">
+    <div class="card table-card" id="sl-entries">
       <div class="table-toolbar">
         <h3 style="margin:0">${icon('i-users')} Recommended supervisors <span class="text-xs text-muted" style="font-weight:500">· ${en.length}</span></h3>
         <div class="spacer"></div>
@@ -9565,6 +9729,7 @@ function renderSlDetail(){
       ${rs&&en.length?`<div class="text-xs text-muted" style="padding:10px 14px 0">${isAdr?'Record your decision on each person in the last column. It is saved straight away and the course coordinator sees it.':'Record the ADR\'s decision in the last column when they reply by email or in a meeting.'}</div>`:''}
       <div class="tw sl-table"><table><thead><tr><th>#</th><th>Supervisor</th><th>Discipline · campus</th><th>Recommended as</th><th>Comment for the ADR</th><th>ADR decision</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
     </div>
+    <div class="grid-2 mt-16">${arrCard}${sumCard}</div>
     <div class="card mt-16">
       <div class="card-header" style="margin-bottom:10px"><h3>${icon('i-shield')}Response from the Associate Dean Research</h3>${R.at?`<span class="text-xs text-muted">${esc(R.by||'')}${R.onBehalf?' (recorded on behalf of the ADR)':''} · ${esc(fmtDate(R.at))}</span>`:''}</div>
       ${rs?`<p class="card-sub" style="margin-top:-6px">${isAdr?'A reply for the course coordinator, e.g. conditions, who to ask next, or what else you need.':'When the ADR replies outside this app, record their reply here so it stays with the shortlist.'}</p>
@@ -10087,7 +10252,7 @@ function poolLinkAllows(l, d) {
 }`;
 function plkRulesHintHTML(){
   return `<div class="alert alert-warning mt-8" style="margin-bottom:0"><strong>The database doesn't allow staff links yet.</strong> In Firebase Console → Firestore Database → Rules, paste the rules below inside <code>match /databases/{database}/documents { … }</code> (keep everything already there), press <strong>Publish</strong>, then refresh this page. <button type="button" class="read-more-btn" data-plk-copy-rules>Copy the rules</button>
-    <pre class="chip-code" style="display:block;white-space:pre;overflow:auto;max-height:260px;padding:12px;margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--text)">${esc(POOL_LINK_RULES)}</pre></div>`;
+    <pre class="chip-code" style="display:block;white-space:pre;overflow:auto;max-height:260px;padding:12px;margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--text)">${esc(POOL_LINK_RULES)}</pre></div>`;
 }
 document.addEventListener('click',e=>{ if(e.target.closest('[data-plk-copy-rules]')) copyText(POOL_LINK_RULES,'Rules copied — paste them into Firebase Console → Firestore → Rules'); });
 
@@ -10304,8 +10469,6 @@ async function openJoinPortal(){
     joinBound=true;
     el('jn-title').innerHTML=`<option value="">— Select —</option>`+optsHTML(REG_OPTS.title);
     el('jn-level').innerHTML=`<option value="">— Select —</option>`+optsHTML(JOIN_LEVELS);
-    el('jn-hdr-done').innerHTML=`<option value="">— Select —</option>`+optsHTML(REG_OPTS.hdrCompleted);
-    el('jn-hdr-now').innerHTML=`<option value="">— Select —</option>`+optsHTML(REG_OPTS.hdrCurrent);
     el('jn-disc-box').innerHTML=discChecksHTML('jn-disc',[]);
     el('jn-submit-btn').onclick=()=>submitJoin().catch(e=>{ console.error('Staff link form:',e); joinError('Something went wrong: '+(e?.message||e)+'. Please try again.'); el('jn-submit-btn').disabled=false; });
     el('join-to-login-btn').onclick=()=>{ window.location.hash=''; if(ME) window.location.reload(); else showPage('page-login'); };
@@ -10368,8 +10531,9 @@ async function submitJoin(){
   d.campusNames = d.campusIds.length ? d.campusIds.map(id=>JN_CAMPUSES.find(c=>c.id===id)).filter(Boolean).map(c=>campusLabel(c).slice(0,200)) : [v('jn-campus-text')].filter(Boolean);
   if(!d.campusNames.length){ joinError('Please choose at least one campus where you can supervise.'); el('jn-campus-box').scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if(!d.researchAreas) return joinError('Please describe your research areas and specialisations.','jn-areas');
-  if(!d.hdrCompleted) return joinError('Please choose how many HDR students you have supervised to completion (0 is fine).','jn-hdr-done');
-  if(!d.hdrCurrent) return joinError('Please choose how many HDR students you supervise now (0 is fine).','jn-hdr-now');
+  if(!hdrValid(d.hdrCompleted)) return joinError('Please enter how many HDR students you have supervised to completion, as a whole number (0 is fine).','jn-hdr-done');
+  if(!hdrValid(d.hdrCurrent)) return joinError('Please enter how many HDR students you supervise now, as a whole number (0 is fine).','jn-hdr-now');
+  d.hdrCompleted=hdrClean(d.hdrCompleted); d.hdrCurrent=hdrClean(d.hdrCurrent);
   if(d.docCv && !safeUrl(d.docCv)) return joinError('The CV link must start with https:// — copy it from the Share window.','jn-cv');
   if(!el('jn-confirm').checked){ joinError('Please tick the box to confirm your details.'); el('jn-confirm').focus(); return; }
   const btn=el('jn-submit-btn'); btn.disabled=true;
@@ -10407,6 +10571,236 @@ window.addEventListener('hashchange',()=>{ if(window.location.hash.startsWith('#
 
 
 /* ══════════════════════════════════════════════════════════
+   QUICK LINKS (admin) — OneDrive / SharePoint folders and files the
+   administrators open often, kept in one place, grouped, and the starred
+   ones shown on the Overview. One document per link in `quickLinks`
+   (administrators only):
+     label, url, group, note, kind ('' = worked out from the address),
+     pinned (shown on the Overview), createdAt/By/ByName, updatedAt
+══════════════════════════════════════════════════════════ */
+const QL_COL='quickLinks';
+let QLS=[], QL_STATE='idle', qlQ='', qlBound=false;
+const QL_KINDS={
+  folder:{l:'Folder',     ic:'i-folder'},
+  word:  {l:'Word',       ic:'i-file'},
+  excel: {l:'Excel',      ic:'i-file'},
+  ppt:   {l:'PowerPoint', ic:'i-file'},
+  pdf:   {l:'PDF',        ic:'i-file'},
+  link:  {l:'Link',       ic:'i-link'},
+};
+const QL_RULES=`// ── Quick links (OneDrive / SharePoint shortcuts, administrators only) ──
+// Paste inside:  match /databases/{database}/documents { … }
+// This block ADDS to your existing rules; it does not replace them.
+match /quickLinks/{id} {
+  allow read, write: if request.auth != null &&
+    get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+}`;
+function qlRulesHintHTML(){
+  return `<div class="card mb-16"><div class="fw-600" style="margin-bottom:6px">The database doesn't allow quick links yet</div>
+    <div class="text-sm text-muted">In Firebase Console → Firestore Database → Rules, paste the rules below inside <code>match /databases/{database}/documents { … }</code> (keep everything already there), press <strong>Publish</strong>, then refresh this page. Only administrators can read or change quick links. <button type="button" class="read-more-btn" data-ql-copy-rules>Copy the rules</button></div>
+    <pre class="chip-code" style="display:block;white-space:pre;overflow:auto;max-height:260px;padding:12px;margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--text)">${esc(QL_RULES)}</pre></div>`;
+}
+document.addEventListener('click',e=>{ if(e.target.closest('[data-ql-copy-rules]')) copyText(QL_RULES,'Rules copied — paste them into Firebase Console → Firestore → Rules'); });
+
+const qlDecode=v=>{ try{ return decodeURIComponent(v); }catch{ return v; } };
+/* Folder, Word, Excel… from the address. Sharing links carry a letter
+   (…sharepoint.com/:f:/… or 1drv.ms/f/…); other addresses carry a path. */
+function qlAutoKind(u){
+  const s=String(u||'');
+  const m=s.match(/\/:([a-z]):\//i) || s.match(/1drv\.ms\/([a-z])\//i);
+  const byLetter={f:'folder',w:'word',x:'excel',p:'ppt',b:'pdf'};
+  const k=(m?m[1]:'').toLowerCase();
+  if(byLetter[k]) return byLetter[k];
+  let path=s;
+  try{ const x=new URL(s); path=(x.searchParams.get('id')||'')+' '+(x.searchParams.get('file')||'')+' '+qlDecode(x.pathname); }catch{}
+  if(/\.docx?\b/i.test(path)) return 'word';
+  if(/\.(xlsx?|xlsm|csv)\b/i.test(path)) return 'excel';
+  if(/\.pptx?\b/i.test(path)) return 'ppt';
+  if(/\.pdf\b/i.test(path)) return 'pdf';
+  if(/onedrive\.aspx|Forms\/AllItems\.aspx/i.test(s) || /onedrive\.live\.com\/.*[?&]id=/i.test(s)) return 'folder';
+  return 'link';
+}
+const qlKind=l=>QL_KINDS[l?.kind]?l.kind:qlAutoKind(l?.url);
+function qlSource(u){
+  try{
+    const h=new URL(u).hostname.toLowerCase();
+    if(/-my\.sharepoint\.com$/.test(h) || /(^|\.)onedrive\.live\.com$|(^|\.)1drv\.ms$|(^|\.)onedrive\.com$/.test(h)) return 'OneDrive';
+    if(/\.sharepoint\.com$/.test(h)) return 'SharePoint';
+    return h.replace(/^www\./,'');
+  }catch{ return ''; }
+}
+/* A name to start with, when the address has one in it (sharing links do not). */
+function qlGuessName(u){
+  try{
+    const x=new URL(String(u).trim());
+    let seg=(x.searchParams.get('id')||x.searchParams.get('file')||'').split('/').filter(Boolean).pop()||'';
+    if(!seg) seg=qlDecode(x.pathname.split('/').filter(Boolean).pop()||'');
+    seg=seg.trim();
+    if(!seg || /^:[a-z]:$/i.test(seg) || /\.aspx$/i.test(seg) || x.hostname===seg) return '';
+    if(/(^|\.)1drv\.ms$/i.test(x.hostname) || /^[A-Za-z0-9_!-]{18,}$/.test(seg)) return ''; // a sharing code, not a name
+    return seg.replace(/\.(docx?|xlsx?|xlsm|pptx?|pdf|csv)$/i,'').replace(/_+/g,' ').trim().slice(0,120);
+  }catch{ return ''; }
+}
+const qlCmp=(a,b)=>String(a.label||'').localeCompare(String(b.label||''),undefined,{numeric:true,sensitivity:'base'});
+function qlGroups(list){
+  const m=new Map();
+  [...list].sort(qlCmp).forEach(l=>{ const name=String(l.group||'').trim(), k=name.toLowerCase(); if(!m.has(k)) m.set(k,{name,items:[]}); m.get(k).items.push(l); });
+  return [...m.entries()].sort(([a],[b])=>(a===''?1:0)-(b===''?1:0) || a.localeCompare(b,undefined,{numeric:true})).map(([,v])=>v);
+}
+const qlIconHTML=k=>`<span class="ql-ic k-${k}">${icon(QL_KINDS[k].ic)}</span>`;
+
+async function loadQuickLinks(){
+  if(!isAdminUser()) return QL_STATE;
+  QL_STATE='loading';
+  try{ const s=await getDocs(collection(db,QL_COL)); QLS=s.docs.map(d=>({id:d.id,...d.data()})); QL_STATE='ok'; }
+  catch(e){ QLS=[]; QL_STATE=e.code==='permission-denied'?'denied':'error'; console.warn('Quick links:',e.code||e.message); }
+  return QL_STATE;
+}
+function initQuickLinks(){
+  if(qlBound) return; qlBound=true;
+  el('ql-add-btn').onclick=()=>{ if(QL_STATE==='denied'){ toast('Publish the quick-link rules shown on this page first','error',5000); return; } openQlModal(null); };
+}
+async function openQuickLinksTab(){
+  initQuickLinks();
+  const host=el('ql-host');
+  if(host && QL_STATE!=='ok') host.innerHTML=`<div class="card" style="text-align:center;padding:36px"><div class="spinner"></div></div>`;
+  await loadQuickLinks(); renderQuickLinks(); renderOvQuickLinks();
+}
+function renderQuickLinks(){
+  const host=el('ql-host'); if(!host) return;
+  if(QL_STATE==='denied'){ host.innerHTML=qlRulesHintHTML(); return; }
+  if(QL_STATE==='error'){ host.innerHTML=`<div class="alert alert-danger">Could not load the quick links. Check your connection and open this page again.</div>`; return; }
+  if(QL_STATE!=='ok'){ host.innerHTML=`<div class="card" style="text-align:center;padding:36px"><div class="spinner"></div></div>`; return; }
+  if(!QLS.length){
+    host.innerHTML=`<div class="card"><div class="semsup-empty">${icon('i-folder')}<div class="fw-600" style="color:var(--text)">No quick links yet</div>
+      <div class="text-sm" style="max-width:600px">Add the OneDrive or SharePoint folders and files you open often: the folder where Word registration forms are saved, supervisor CVs, shortlist templates, this semester's allocation spreadsheet. In OneDrive, choose <strong>Copy link</strong> on the folder or file and paste it here.</div>
+      <button class="btn btn-primary btn-sm" data-ql-new>${icon('i-link')}Add your first link</button></div></div>`;
+    host.querySelector('[data-ql-new]').onclick=()=>openQlModal(null);
+    return;
+  }
+  host.innerHTML=`<div class="ql-tools"><div class="search-wrap"><span class="search-icon">${icon('i-search')}</span><input type="text" class="search-input" id="ql-search" style="width:100%" placeholder="Search names, groups and notes…" value="${esc(qlQ)}"/></div><span class="text-sm text-muted" id="ql-count"></span></div><div id="ql-list"></div>`;
+  el('ql-search').oninput=deb(()=>{ qlQ=el('ql-search')?.value||''; renderQlList(); },150);
+  renderQlList();
+}
+function qlTileHTML(l){
+  const k=qlKind(l), url=safeUrl(l.url), name=esc(l.label||'Untitled link'), src=qlSource(url), id=esc(l.id);
+  return `<div class="ql-tile">
+    ${qlIconHTML(k)}
+    <div style="min-width:0">
+      ${url?`<a class="ql-name" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Open ${name} in a new tab">${name}</a>`:`<span class="ql-name">${name}</span>`}
+      <div class="ql-meta">${esc(QL_KINDS[k].l)}${src?' · '+esc(src):''}</div>
+      ${l.note?`<div class="ql-note">${esc(l.note)}</div>`:''}
+    </div>
+    <div class="ql-acts">
+      <button class="btn btn-sm btn-ghost ql-star ${l.pinned?'on':''}" data-ql="pin" data-id="${id}" title="${l.pinned?'Starred: shown on the Overview. Click to take it off':'Star it to show it on the Overview'}" aria-label="${l.pinned?'Unstar':'Star'}">${icon('i-star')}</button>
+      <button class="btn btn-sm btn-ghost" data-ql="copy" data-id="${id}" title="Copy the link" aria-label="Copy the link">${icon('i-copy')}</button>
+      <button class="btn btn-sm btn-ghost" data-ql="edit" data-id="${id}" title="Edit or delete" aria-label="Edit">${icon('i-edit')}</button>
+    </div></div>`;
+}
+function renderQlList(){
+  const box=el('ql-list'); if(!box) return;
+  const t=qlQ.trim().toLowerCase();
+  const list=t?QLS.filter(l=>[l.label,l.group,l.note,l.url].some(v=>String(v||'').toLowerCase().includes(t))):QLS;
+  const starred=QLS.filter(l=>l.pinned).length;
+  setTxt('ql-count', `${t?`${list.length} of `:''}${QLS.length} link${QLS.length===1?'':'s'} · ${starred} starred for the Overview`);
+  if(!list.length){ box.innerHTML=`<div class="card"><div class="semsup-empty">${icon('i-search')}<div class="fw-600" style="color:var(--text)">No links match “${esc(qlQ.trim())}”</div></div></div>`; return; }
+  const groups=qlGroups(list);
+  box.innerHTML=groups.map(g=>`<div class="card ql-group">
+      <div class="card-header" style="margin-bottom:12px"><h3>${icon(g.name?'i-folder':'i-link')}${esc(g.name||(groups.length>1?'Other links':'Links'))} <span class="text-xs text-muted" style="font-weight:500">· ${g.items.length}</span></h3>
+        <button class="btn btn-sm btn-ghost" data-ql-addto="${esc(g.name)}" title="Add a link${g.name?' to '+esc(g.name):''}">${icon('i-link')}Add</button></div>
+      <div class="ql-grid">${g.items.map(qlTileHTML).join('')}</div></div>`).join('');
+  box.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>qlAct(b.dataset.ql, QLS.find(l=>l.id===b.dataset.id), b));
+  box.querySelectorAll('[data-ql-addto]').forEach(b=>b.onclick=()=>openQlModal(null, b.dataset.qlAddto));
+}
+function qlErr(e){
+  console.warn('Quick links:',e.code||e.message,e);
+  toast(e.code==='permission-denied'?'The database refused this change. Publish the quick-link rules (shown on the Quick links page when they are missing) and try again.':'Error: '+(e.message||e),'error',7000);
+}
+async function qlAct(kind,l,btn){
+  if(!l) return;
+  if(kind==='copy') return copyText(l.url,'Link copied');
+  if(kind==='edit') return openQlModal(l);
+  if(kind==='pin'){
+    btn.disabled=true;
+    try{
+      await updateDoc(doc(db,QL_COL,l.id),{pinned:!l.pinned, updatedAt:serverTimestamp()});
+      l.pinned=!l.pinned; renderQlList(); renderOvQuickLinks();
+      toast(l.pinned?'Starred: it now shows on the Overview':'Taken off the Overview','success');
+    }catch(e){ btn.disabled=false; qlErr(e); }
+  }
+}
+function openQlModal(l, preGroup){
+  const m=miniModal('ql-modal', `${icon('i-folder','ic-sm')}Quick links`);
+  m.querySelector('[data-mm-title]').textContent = l ? 'Edit link' : 'Add a link';
+  const body=m.querySelector('[data-mm-body]');
+  const groups=[...new Set(QLS.map(x=>String(x.group||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  body.innerHTML=`<p class="modal-desc">Paste a link to a OneDrive or SharePoint folder or file. In OneDrive, choose <strong>Copy link</strong> on the folder or file, or open it and copy the address from your browser. The link opens only for people who already have access to it in OneDrive.</p>
+    <div class="form-group"><label for="ql-url">Link</label><input type="url" id="ql-url" maxlength="2000" value="${esc(l?.url||'')}" placeholder="https://…sharepoint.com/:f:/g/personal/…"/></div>
+    <div class="g2">
+      <div class="form-group"><label for="ql-label">Name</label><input type="text" id="ql-label" maxlength="120" value="${esc(l?.label||'')}" placeholder="e.g. Word registration forms"/></div>
+      <div class="form-group"><label for="ql-group">Group <span class="opt">(optional)</span></label><input type="text" id="ql-group" maxlength="60" list="ql-groups" value="${esc(l?(l.group||''):(preGroup||''))}" placeholder="e.g. Registrations, Templates"/><datalist id="ql-groups">${groups.map(g=>`<option value="${esc(g)}"></option>`).join('')}</datalist></div>
+      <div class="form-group"><label for="ql-kind">Type</label><select id="ql-kind"><option value="">Work it out from the link</option>${Object.entries(QL_KINDS).map(([k,v])=>`<option value="${k}" ${l?.kind===k?'selected':''}>${esc(v.l)}</option>`).join('')}</select><p class="hint" id="ql-kind-hint" style="margin-top:4px"></p></div>
+      <div class="form-group"><label>On the Overview</label><label class="check-row" style="padding-top:4px"><input type="checkbox" id="ql-pin" ${l?.pinned?'checked':''}/> <span>Star it, so it shows on the Overview</span></label></div>
+    </div>
+    <div class="form-group"><label for="ql-note">Note <span class="opt">(optional)</span></label><textarea id="ql-note" rows="2" maxlength="500" placeholder="e.g. Save each new Word form here as Surname_Firstname.docx">${esc(l?.note||'')}</textarea></div>
+    <div class="form-actions"><button class="btn btn-primary" id="ql-save">${icon('i-check')}${l?'Save':'Add link'}</button><button class="btn btn-ghost" data-mm-close>Cancel</button>${l?`<span class="spacer"></span><button class="btn btn-danger" id="ql-del">${icon('i-trash')}Delete</button>`:''}</div>`;
+  const urlIn=el('ql-url'), lblIn=el('ql-label'), kindSel=el('ql-kind');
+  let lblTouched=!!l;
+  lblIn.oninput=()=>{ lblTouched=!!lblIn.value.trim(); };
+  const upd=()=>{
+    const u=urlIn.value.trim();
+    el('ql-kind-hint').textContent = !kindSel.value && /^https?:\/\//i.test(u) ? 'Looks like: '+QL_KINDS[qlAutoKind(u)].l : '';
+    if(!lblTouched){ const g=qlGuessName(u); if(g) lblIn.value=g; }
+  };
+  urlIn.oninput=upd; kindSel.onchange=upd; upd();
+  el('ql-save').onclick=async()=>{
+    let url=urlIn.value.trim();
+    if(url && !/^[a-z][a-z0-9+.-]*:/i.test(url) && /^[\w-]+(\.[\w-]+)+\//.test(url)) url='https://'+url;
+    if(!/^https?:\/\/\S+$/i.test(url)){ toast('Paste the full link, starting with https://','info'); urlIn.focus(); return; }
+    const label=(lblIn.value.trim()||qlGuessName(url)).slice(0,120);
+    if(!label){ toast('Give the link a name','info'); lblIn.focus(); return; }
+    const data={label, url:url.slice(0,2000), group:el('ql-group').value.trim().slice(0,60), kind:QL_KINDS[kindSel.value]?kindSel.value:'',
+      note:el('ql-note').value.trim().slice(0,500), pinned:el('ql-pin').checked, updatedAt:serverTimestamp()};
+    const dup=QLS.find(x=>x.url===data.url && x.id!==l?.id);
+    if(dup && !confirm(`"${dup.label}" already has this link. Save it again anyway?`)) return;
+    const b=el('ql-save'); b.disabled=true;
+    try{
+      if(l){ await updateDoc(doc(db,QL_COL,l.id),data); logAct('links.edit',label,data.group,l.id); }
+      else { const ref=await addDoc(collection(db,QL_COL),{...data, createdAt:serverTimestamp(), createdBy:ME.uid, createdByName:String(myDisplayName()).slice(0,60)}); logAct('links.add',label,data.group,ref.id); }
+      m.classList.add('hidden');
+      toast(l?'Link saved':'Link added','success');
+      await loadQuickLinks(); renderQuickLinks(); renderOvQuickLinks();
+    }catch(e){
+      b.disabled=false;
+      if(e.code==='permission-denied'){ if(!body.querySelector('[data-ql-copy-rules]')) body.insertAdjacentHTML('beforeend', qlRulesHintHTML()); }
+      else qlErr(e);
+    }
+  };
+  if(l) el('ql-del').onclick=async()=>{
+    if(!confirm(`Delete "${l.label}" from the quick links?\n\nOnly the shortcut is removed. The folder or file in OneDrive is not touched.`)) return;
+    const b=el('ql-del'); b.disabled=true;
+    try{
+      await deleteDoc(doc(db,QL_COL,l.id)); logAct('links.delete',l.label,l.group||'',l.id);
+      m.classList.add('hidden'); toast('Link deleted','success');
+      await loadQuickLinks(); renderQuickLinks(); renderOvQuickLinks();
+    }catch(e){ b.disabled=false; qlErr(e); }
+  };
+  m.classList.remove('hidden');
+  setTimeout(()=>(l?lblIn:urlIn)?.focus(),50);
+}
+/* The starred links, at the top of the Overview. */
+function renderOvQuickLinks(){
+  const host=el('ov-qlinks'); if(!host) return;
+  if(!isAdminUser() || QL_STATE!=='ok' || !QLS.length){ host.innerHTML=''; return; }
+  const pins=QLS.filter(l=>l.pinned).sort(qlCmp);
+  host.innerHTML=`<div class="card mb-16" style="padding:16px 18px">
+    <div class="card-header" style="margin-bottom:10px"><h3>${icon('i-star')}Quick links</h3><a href="#" class="text-sm" data-goto-tab="tab-links">${pins.length?`All ${QLS.length} links`:'Open quick links'}</a></div>
+    ${pins.length?`<div class="ql-chips">${pins.map(l=>{ const k=qlKind(l), u=safeUrl(l.url); return u?`<a class="ql-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}${l.group?' · '+esc(l.group):''}${l.note?'\n'+esc(l.note):''}">${qlIconHTML(k)}<span>${esc(l.label)}</span></a>`:''; }).join('')}</div>`
+      :`<div class="text-sm text-muted">Star a link on the <a href="#" data-goto-tab="tab-links">Quick links</a> page to show it here.</div>`}
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════
    DATABASE RULES CHECK (admin, General settings)
    Runs the same writes the app makes against the real Firebase project and
    reports each one, so a rules problem shows up with Firebase's own error.
@@ -10426,6 +10820,7 @@ async function runDbCheck(){
   await step('Read the supervisor pool (staff)',()=>getDocs(query(collection(db,POOL_COL),limit(1))));
   await step('Read student notes (admin)',()=>getDocs(query(collection(db,NOTE_COL),limit(1))));
   await step('Read shortlists for the ADR (admin)',()=>getDocs(query(collection(db,SL_COL),limit(1))));
+  await step('Read quick links (admin)',()=>getDocs(query(collection(db,QL_COL),limit(1))));
   let testId=null;
   const formOk=await step('Public registration form: submit a test form',async()=>{
     const SAMPLE={discipline:'Business',level:REG_OPTS.level[0],title:'Dr.',firstName:'Rules',lastName:'Check',phone:'0000',email:'rules-check@example.com',address:'Test address',position:'Test',institution:'Test',researchAreas:'Test',hdrCompleted:REG_OPTS.hdrCompleted[0],hdrCurrent:REG_OPTS.hdrCurrent[0],mode:REG_OPTS.mode[0],docFolder:'https://example.com/folder',signature:'Rules Check'};
@@ -10458,9 +10853,9 @@ async function runDbCheck(){
     await step('Remove the test link'+(addOk?' and test pool entry':'')+' again',async()=>{ const b=writeBatch(db); b.delete(doc(db,POOL_LINK_COL,lkId)); if(addOk) b.delete(doc(db,POOL_COL,joinDocId(lkEmail))); await b.commit(); });
   }
   const failed=rows.filter(r=>r.ok===false);
-  const linkFailed=failed.some(r=>/staff self-add/i.test(r.name)), slFailed=failed.some(r=>/shortlists for the ADR/i.test(r.name));
+  const linkFailed=failed.some(r=>/staff self-add/i.test(r.name)), slFailed=failed.some(r=>/shortlists for the ADR/i.test(r.name)), qlFailed=failed.some(r=>/quick links/i.test(r.name));
   out.insertAdjacentHTML('afterbegin', failed.length
-    ? `<div class="alert alert-danger"><strong>${failed.length} check(s) failed.</strong> A <code>permission-denied</code> result almost always means Firebase is not using the latest rules. Open <strong>Firebase Console → Firestore Database → Rules</strong>, replace everything with the contents of the latest <code>firestore.rules</code>, press <strong>Publish</strong>, and make sure no red error appears. Then run this check again.</div>${linkFailed?plkRulesHintHTML():''}${slFailed?slRulesHintHTML():''}`
+    ? `<div class="alert alert-danger"><strong>${failed.length} check(s) failed.</strong> A <code>permission-denied</code> result almost always means Firebase is not using the latest rules. Open <strong>Firebase Console → Firestore Database → Rules</strong>, replace everything with the contents of the latest <code>firestore.rules</code>, press <strong>Publish</strong>, and make sure no red error appears. Then run this check again.</div>${linkFailed?plkRulesHintHTML():''}${slFailed?slRulesHintHTML():''}${qlFailed?qlRulesHintHTML():''}`
     : `<div class="alert alert-success"><strong>All checks passed.</strong> The registration form and the staff self-add links work with the rules currently in Firebase.</div>`);
   btn.disabled=false;
 }
