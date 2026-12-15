@@ -754,6 +754,8 @@ button.sup-chip:hover{border-color:currentColor}
 .email-cc-row .read-more-btn{padding:0;margin-left:6px}
 /* Supervisor pool: HDR supervision experience under the name */
 .hdr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 2px}
+.pool-prevcell{min-width:120px;white-space:nowrap}
+.pool-prev{cursor:help}
 .hdr-chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);white-space:nowrap}
 .hdr-chip b{font-weight:800;color:var(--text)}
 .hdr-chip .ic{width:12px;height:12px}
@@ -8807,6 +8809,59 @@ const poolAff=p=>p.affiliation || poolAccount(p)?.affiliation || '';
 const poolName=p=>p.name||[p.title,p.firstName,p.lastName].filter(Boolean).join(' ')||p.email||'—';
 const lc=s=>String(s||'').trim().toLowerCase();
 const poolAccount=p=>p.uid ? ALL_USERS.find(u=>u.id===p.uid) || SUPS.find(u=>u.id===p.uid) : null;
+
+/* ── Students each pool member had in an earlier semester ──
+   Shown in the pool (and on ADR shortlists) so the ADR can see who already supervises and how
+   many, when choosing for the semester ahead. Semesters have no dates, so "previous" comes from
+   the year plus the number or season in the name / term ("Semester 1", "T2", "Spring"), then
+   when the semester was created. The ADR can pick another semester to compare with. */
+let poolCmpSem=null;            // chosen semester to count; null = the one before poolSem
+let POOL_PREV={};               // semId -> {list:[students]} | {loading:Promise}
+function semOrderKey(x){
+  const t=`${x.name||''} ${x.term||''}`.toLowerCase();
+  const y=parseInt((String(x.year||'').match(/\d{4}/)||t.match(/\b(20\d\d)\b/)||[0])[0],10)||0;
+  let n=(t.match(/\b(?:semester|sem|term|trimester|tri|session|intake|s|t)\s*-?\s*(\d)\b/)||[])[1];
+  if(n==null){ const m={summer:0,autumn:1,fall:1,winter:2,spring:3}; for(const k in m) if(t.includes(k)){ n=m[k]; break; } }
+  return [y, n==null?9:+n, x.createdAt?.seconds||0];
+}
+function semChrono(){ return [...SEMESTERS].sort((a,b)=>{ const A=semOrderKey(a), B=semOrderKey(b); return A[0]-B[0]||A[1]-B[1]||A[2]-B[2]; }); }
+function prevSemesterOf(id){ const o=semChrono(), i=o.findIndex(x=>x.id===id); return i>0 ? o[i-1].id : null; }
+const poolCmp=()=> poolCmpSem && poolCmpSem!==poolSem && SEMESTERS.some(x=>x.id===poolCmpSem) ? poolCmpSem : prevSemesterOf(poolSem);
+/* Load the students of one semester once; calls back when it arrives. */
+function ensureSemStudents(sem, then){
+  if(!sem || POOL_PREV[sem]) return;
+  const pr=getDocs(query(collection(db,'students'),where('semester','==',sem)))
+    .then(sn=>{ POOL_PREV[sem]={list:sn.docs.map(d=>({id:d.id,...d.data()}))}; })
+    .catch(e=>{ console.warn('students for pool',e); POOL_PREV[sem]={list:[],err:e.message}; })
+    .then(()=>{ try{ then&&then(); }catch(e){ console.warn(e); } });
+  POOL_PREV[sem]={loading:pr};
+}
+/* {p, c, names, listed} for one pool member; {noAcc:true} without an account; null while loading. */
+function poolPrevOf(p, sem){
+  const c=sem&&POOL_PREV[sem]; if(!c?.list) return null;
+  const acc=poolAccount(p); if(!acc) return {noAcc:true, p:0, c:0, names:[]};
+  const pr=c.list.filter(x=>x.principalSupervisorId===acc.id), co=c.list.filter(x=>x.coSupervisorId===acc.id);
+  return {p:pr.length, c:co.length, listed:supInSemester(acc,sem),
+    names:[...pr.map(x=>`${x.name||x.studentId||'Student'} — principal`), ...co.map(x=>`${x.name||x.studentId||'Student'} — co-supervisor`)]};
+}
+const poolPrevTotal=(p,sem)=>{ const v=poolPrevOf(p,sem); return v ? v.p+v.c : -1; };
+function poolPrevHTML(p, sem, chip){
+  if(!sem) return chip ? '' : '<span class="text-xs text-muted">No earlier semester</span>';
+  const v=poolPrevOf(p,sem), lbl=semesterLabel(sem);
+  if(!v) return chip ? '' : '<span class="text-xs text-muted">Loading…</span>';
+  const tip=v.names.length ? `${lbl}:\n${v.names.slice(0,25).join('\n')}${v.names.length>25?`\n… and ${v.names.length-25} more`:''}` : '';
+  if(chip){
+    if(v.noAcc) return '';
+    const t=v.p+v.c;
+    return `<div class="hdr-chips"><span class="hdr-lbl" title="Students they supervised in ${esc(lbl)}">${icon('i-users')}${esc(lbl)}</span>${t
+      ? `<span class="hdr-chip now" title="${esc(tip)}"><b>${v.p}</b> principal</span><span class="hdr-chip now" title="${esc(tip)}"><b>${v.c}</b> co</span>`
+      : `<span class="hdr-chip none">${v.listed?'On the list, no students':'Not on that list'}</span>`}</div>`;
+  }
+  if(v.noAcc) return '<span class="text-xs text-muted" title="No sign-in account yet, so no students in the system">No account yet</span>';
+  const t=v.p+v.c;
+  if(!t) return `<span class="text-xs text-muted">${v.listed?'On the list, no students':'Not on that list'}</span>`;
+  return `<div class="pool-prev" title="${esc(tip)}"><div class="fw-600">${t} student${t===1?'':'s'}</div><div class="text-xs text-muted">${v.p} principal · ${v.c} co</div></div>`;
+}
 function poolSemState(p, sem){
   const acc=poolAccount(p);
   if(sem && acc && !acc.disabled && (acc.role||'supervisor')==='supervisor' && supInSemester(acc,sem)) return 'invited';
@@ -8925,7 +8980,7 @@ async function addRegToPool(r, decision, reviews){
 
 /* ── Rendering (admin tab and the review page share this) ── */
 async function openPool(hostId, ctx){
-  POOL_HOST=hostId; POOL_CTX=ctx;
+  POOL_HOST=hostId; POOL_CTX=ctx; POOL_PREV={};
   if(!poolSem) poolSem = (isAdminUser()?adminSemester:null) || SEMESTERS.find(s=>s.isActive)?.id || SEMESTERS[0]?.id || null;
   if(poolDisc===null) poolDisc = isAdminUser() && adminDiscipline!=='all' ? adminDiscipline : '';
   const host=el(hostId); if(!host) return;
@@ -8967,6 +9022,7 @@ function poolFiltered(ignoreView){
     const byName=String(a.lastName||poolName(a)).localeCompare(String(b.lastName||poolName(b)));
     if(poolSort==='done') return hdrRank(b.hdrCompleted,REG_OPTS.hdrCompleted)-hdrRank(a.hdrCompleted,REG_OPTS.hdrCompleted) || hdrRank(b.hdrCurrent,REG_OPTS.hdrCurrent)-hdrRank(a.hdrCurrent,REG_OPTS.hdrCurrent) || byName;
     if(poolSort==='now') return hdrRank(b.hdrCurrent,REG_OPTS.hdrCurrent)-hdrRank(a.hdrCurrent,REG_OPTS.hdrCurrent) || hdrRank(b.hdrCompleted,REG_OPTS.hdrCompleted)-hdrRank(a.hdrCompleted,REG_OPTS.hdrCompleted) || byName;
+    if(poolSort==='prev'){ const cs=poolCmp(); return poolPrevTotal(b,cs)-poolPrevTotal(a,cs) || byName; }
     return byName;
   });
 }
@@ -9082,7 +9138,8 @@ function renderPool(){
         <select data-pool-level style="width:auto;min-width:200px;height:34px">${LEVEL_FILTERS.map(([v,l])=>`<option value="${v}" ${poolLevel===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
         ${affFilterHTML('data-pool-aff',poolAffF)}
         <select data-pool-campus style="width:auto;min-width:170px;height:34px"><option value="">All campuses</option>${CAMPUSES.map(c=>`<option value="${c.id}" ${poolCampus===c.id?'selected':''}>${esc(campusLabel(c))}</option>`).join('')}</select>
-        <select data-pool-sort title="Order of the list" style="width:auto;min-width:200px;height:34px"><option value="name" ${poolSort==='name'?'selected':''}>Sort: by surname</option><option value="done" ${poolSort==='done'?'selected':''}>Sort: most HDR completions</option><option value="now" ${poolSort==='now'?'selected':''}>Sort: most current HDR students</option></select>
+        <select data-pool-sort title="Order of the list" style="width:auto;min-width:200px;height:34px"><option value="name" ${poolSort==='name'?'selected':''}>Sort: by surname</option><option value="done" ${poolSort==='done'?'selected':''}>Sort: most HDR completions</option><option value="now" ${poolSort==='now'?'selected':''}>Sort: most current HDR students</option>${poolCmp()?`<option value="prev" ${poolSort==='prev'?'selected':''}>Sort: most students in ${esc(semesterLabel(poolCmp()))}</option>`:''}</select>
+        ${SEMESTERS.length>1?`<select data-pool-cmp title="Count each supervisor's students in this semester" style="width:auto;min-width:210px;height:34px">${semChrono().reverse().filter(x=>x.id!==poolSem).map(x=>`<option value="${x.id}" ${poolCmp()===x.id?'selected':''}>Students in: ${esc(semesterLabel(x.id))}${x.id===prevSemesterOf(poolSem)?' (previous)':''}</option>`).join('')}</select>`:''}
         <select data-pool-miss title="Find people whose pool record is missing something — then tick them and email them" style="width:auto;min-width:190px;height:34px"><option value="">Any details</option><option value="any" ${poolMissF==='any'?'selected':''}>Missing any detail</option>${POOL_MISSING.map(m=>`<option value="${m.k}" ${poolMissF===m.k?'selected':''}>Missing: ${esc(m.short)}</option>`).join('')}</select>
         ${poolLinkF?`<span class="plk-filter">${icon('i-link','ic-sm')}Joined via “${esc(plkTitle(POOL_LINKS.find(l=>l.id===poolLinkF)||{id:poolLinkF}))}”<button type="button" data-pool-linkf-clear title="Show everyone" aria-label="Clear">×</button></span>`:''}
         ${poolQ||poolDisc||poolLevel||poolCampus||poolAffF||poolMissF||poolLinkF?`<button class="btn btn-sm btn-ghost" data-pool-reset>Clear filters</button>`:''}
@@ -9098,11 +9155,12 @@ function renderPool(){
         ${C.canEdit?`<button class="btn btn-sm btn-danger" data-pool-bulk="remove">${icon('i-trash')}Remove from pool</button>`:''}
         <button class="btn btn-sm btn-ghost" data-pool-bulk="clear">Clear</button>
       </div>
-      <div class="scroll-wrap"><div class="tw scroll-box" tabindex="0" aria-label="Supervisor pool table"><table class="lead2 pool-table"><thead><tr><th style="width:34px"><input type="checkbox" data-pool-all style="width:auto" title="Tick everyone matching the filters"/></th><th>Supervisor</th><th>Discipline, level &amp; campus</th><th>${esc(semLbl)}</th><th></th></tr></thead><tbody data-pool-rows></tbody></table></div></div>
+      <div class="scroll-wrap"><div class="tw scroll-box" tabindex="0" aria-label="Supervisor pool table"><table class="lead2 pool-table"><thead><tr><th style="width:34px"><input type="checkbox" data-pool-all style="width:auto" title="Tick everyone matching the filters"/></th><th>Supervisor</th><th>Discipline, level &amp; campus</th><th title="Students each person supervised in this semester, from the system">Students in ${esc(poolCmp()?semesterLabel(poolCmp()):'previous semester')}</th><th>${esc(semLbl)}</th><th></th></tr></thead><tbody data-pool-rows></tbody></table></div></div>
       <div data-pool-pager></div>
     </div>`;
   const q=s=>host.querySelector(s);
-  q('[data-pool-sem]').onchange=e=>{ poolSem=e.target.value; POOL_CHECK.clear(); renderPool(); };
+  q('[data-pool-sem]').onchange=e=>{ poolSem=e.target.value; poolCmpSem=null; POOL_CHECK.clear(); renderPool(); };
+  q('[data-pool-cmp]')?.addEventListener('change',e=>{ poolCmpSem=e.target.value===prevSemesterOf(poolSem)?null:e.target.value; renderPool(); });
   host.querySelectorAll('[data-pool-view]').forEach(b=>b.onclick=()=>{ poolView=b.dataset.poolView; renderPool(); });
   q('[data-pool-search]').oninput=deb(e=>{ poolQ=e.target.value; renderPoolRows(); },150);
   q('[data-pool-miss]').onchange=e=>{ poolMissF=e.target.value; renderPool(); };
@@ -9124,7 +9182,8 @@ function renderPool(){
 }
 function renderPoolRows(){
   const host=el(POOL_HOST), body=host?.querySelector('[data-pool-rows]'); if(!body) return;
-  const C=POOL_CTX, all=poolFiltered(), semLbl=poolSem?semesterLabel(poolSem):'—';
+  const C=POOL_CTX, all=poolFiltered(), semLbl=poolSem?semesterLabel(poolSem):'—', cmpSem=poolCmp();
+  ensureSemStudents(cmpSem, ()=>{ if(poolCmp()===cmpSem) poolSort==='prev' ? renderPool() : renderPoolRows(); });
   const pg=pageSlice('pool:'+POOL_HOST, all, [poolQ,poolDisc,poolLevel,poolCampus,poolAffF,poolMissF,poolLinkF,poolSort,poolView,poolSem].join('|'));
   const rows=pg.rows, adminHere=POOL_HOST==='admin-pool-host' && isAdminUser();
   const valid=new Set(POOL.map(p=>p.id)); [...POOL_CHECK].forEach(id=>{ if(!valid.has(id)) POOL_CHECK.delete(id); });
@@ -9158,9 +9217,10 @@ function renderPoolRows(){
       <td class="pool-who"><div class="pool-name-row"><button type="button" class="pool-name" data-pool-act="view" data-id="${p.id}" title="All details for ${esc(poolName(p))}">${esc(poolName(p))}</button>${affBadge(poolAff(p))}${p.active===false?'<span class="badge badge-gray">Inactive</span>':''}</div>${p.position||p.institution?`<div class="pool-sub">${esc([p.position,p.institution].filter(Boolean).join(' · '))}</div>`:''}<div class="pool-mail">${p.email?esc(p.email):'<span class="c-amber">No email</span>'}</div>${hdrChipsHTML(p)}${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=profileLinksHTML(p); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr}</div>`:''; })()}
         <div class="pool-meta">${esc(srcLbl[p.source]||p.source||'Source not recorded')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${slPoolChipsHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
       <td class="pool-disc"><div class="pool-discs">${disc}</div>${semDisc}<div class="text-xs text-muted" style="margin-top:5px">Applied as ${esc(LEVEL_SHORT[p.level]||p.level||'—')}</div>${poolRecHTML(p)}<div class="pool-camp" title="Campus">${icon('i-building')}<span>${(p.campusNames||[]).length?esc(p.campusNames.join(', ')):'No campus given'}</span></div></td>
+      <td class="pool-prevcell">${poolPrevHTML(p,cmpSem)}</td>
       <td>${stCell}</td>
       <td><div class="pool-acts">${main.length?`<div class="pool-acts-main">${main.join('')}</div>`:''}<div class="pool-acts-more">${more.join('')}</div></div></td></tr>`;
-  }).join('') : `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text2)">${POOL.length?'Nobody matches these filters.':'The pool is empty. Approved registrations are added automatically; import or add supervisors approved before.'}</td></tr>`;
+  }).join('') : `<tr><td colspan="6" style="text-align:center;padding:36px;color:var(--text2)">${POOL.length?'Nobody matches these filters.':'The pool is empty. Approved registrations are added automatically; import or add supervisors approved before.'}</td></tr>`;
   const box=host.querySelector('.scroll-box');
   if(box){ const k=pgKey(pg); if(box.dataset.sxKey!==k){ box.scrollTop=0; box.dataset.sxKey=k; } }
   refreshScrollWraps(host);
@@ -9583,10 +9643,12 @@ function confirmPoolRemove(list){
 
 /* ── Export ── */
 function poolRows(list){
-  const rows=[['Title','First Name','Last Name','Full Name','Email','Phone','Affiliation','Discipline','Supervision Level','Supervisor Type','Preferred Campus','Institution','Position','Research Areas','CV Link','Documents Folder','ORCID iD','Google Scholar','Scopus','Other Research Profile','HDR Completed','HDR Current','Supervision Mode','Source','Registration Ref','Registration Outcome','Conditions','Approved / Recommended Role','Reviewer Comments','Admin Recommends','Admin Note for ADR','Has Account','Selected For','On the List For','Status','Notes'].map(csvCell)];
+  const cmpS=poolCmp(), cmpLbl=cmpS?semesterLabel(cmpS):'previous semester';
+  const rows=[['Title','First Name','Last Name','Full Name','Email','Phone','Affiliation','Discipline','Supervision Level','Supervisor Type','Preferred Campus','Institution','Position','Research Areas','CV Link','Documents Folder','ORCID iD','Google Scholar','Scopus','Other Research Profile','HDR Completed','HDR Current',`Students in ${cmpLbl} (principal)`,`Students in ${cmpLbl} (co)`,'Supervision Mode','Source','Registration Ref','Registration Outcome','Conditions','Approved / Recommended Role','Reviewer Comments','Admin Recommends','Admin Note for ADR','Has Account','Selected For','On the List For','Status','Notes'].map(csvCell)];
   [...list].sort((a,b)=>String(a.lastName||poolName(a)).localeCompare(String(b.lastName||poolName(b)))).forEach(p=>rows.push([
     p.title,p.firstName,p.lastName,poolName(p),p.email,p.phone,affLabel(poolAff(p)),(p.disciplines||[]).map(discLabel).join(' & ')||'Not set',p.level,({principal:'Principal',co:'Co-supervisor',both:'Principal & co'})[p.supervisorType]||'',
-    (p.campusNames||[]).join('; '),p.institution,p.position,p.researchAreas,poolCv(p),p.docFolder,p.profileOrcid,p.profileScholar,p.profileScopus,p.profileLink,p.hdrCompleted,p.hdrCurrent,p.mode,p.source,p.registrationId,p.outcome,p.conditions,
+    (p.campusNames||[]).join('; '),p.institution,p.position,p.researchAreas,poolCv(p),p.docFolder,p.profileOrcid,p.profileScholar,p.profileScopus,p.profileLink,p.hdrCompleted,p.hdrCurrent,
+    ...(()=>{ const v=poolPrevOf(p,cmpS); return !v||v.noAcc ? ['',''] : [v.p,v.c]; })(),p.mode,p.source,p.registrationId,p.outcome,p.conditions,
     roleOpt((hasRev(p.review?.adr)?p.review.adr:p.review?.office)?.role)?.[2]||'',
     ['office','adr'].filter(k=>hasRev(p.review?.[k])).map(k=>`${REV_SHORT[k]}: ${revSummary(p.review[k])}${p.review[k].comment?' — '+p.review[k].comment:''}`).join(' | '),
     ROLE_WORD[p.adminNote?.rec]||'', p.adminNote?.text||'',
@@ -9835,6 +9897,8 @@ function renderSlDetail(){
   const s=SLS.find(x=>x.id===SL_OPEN); if(!s){ box.innerHTML=''; return; }
   const ed=!!SL_CTX.edit, rs=!!SL_CTX.respond, st=slStatus(s), en=slEntries(s), A=s.arr||{}, R=s.adrResponse||{}, sem=s.semester;
   const isAdr=isADRUser() && !isAdminUser();
+  const prevSem=sem?prevSemesterOf(sem):null;
+  ensureSemStudents(prevSem, ()=>{ if(SL_OPEN===s.id) renderSlDetail(); });
   const step=SL_STEP[s.status||'draft']??0;
   const steps=['Prepared','Sent to the ADR','ADR decision','Closed'].map((l,i)=>`<div class="step ${i<step||(i===3&&step===3)?'done':i===step?'now':''}">${esc(l)}<small>${i<step||(i===3&&step===3)?'Done':i===step?'Now':'To come'}</small></div>`).join('');
   // How the proposed names cover what is needed
@@ -9909,7 +9973,7 @@ function renderSlDetail(){
     if(ed) acts.push(`<button class="btn btn-sm btn-danger" data-sl-del="${pid}" title="Remove from this shortlist">${icon('i-x')}</button>`);
     return `<tr>
       <td class="text-sm text-muted" style="width:34px">${i+1}</td>
-      <td style="min-width:230px"><div class="fw-600">${esc(name)} ${p?affBadge(poolAff(p)):''}</div>${p?hdrChipsHTML(p):''}<div class="text-xs text-muted">${esc((p?.email||e.email)||'no email')}${p?.position?' · '+esc(p.position):''}${p?.institution?' · '+esc(p.institution):''}</div>${links}
+      <td style="min-width:230px"><div class="fw-600">${esc(name)} ${p?affBadge(poolAff(p)):''}</div>${p?hdrChipsHTML(p):''}${p?poolPrevHTML(p,prevSem,true):''}<div class="text-xs text-muted">${esc((p?.email||e.email)||'no email')}${p?.position?' · '+esc(p.position):''}${p?.institution?' · '+esc(p.institution):''}</div>${links}
         ${warn.length?`<div class="sl-warn">${warn.map(([t,c])=>`<span class="badge ${c}" style="font-size:11.5px">${esc(t)}</span>`).join('')}</div>`:''}</td>
       <td class="text-sm" style="min-width:150px">${p?((p.disciplines||[]).map(x=>discBadge(x)).join(' ')||'<span class="badge badge-amber">Discipline not set</span>'):''}<div class="text-xs text-muted" style="margin-top:3px">${p?'Applied as '+esc(LEVEL_SHORT[p.level]||p.level||'—'):''}</div>${p?poolRecHTML(p):''}<div class="text-xs" style="margin-top:3px">${esc((p?.campusNames||[]).join(', '))}</div></td>
       <td style="min-width:150px">${roleCell}</td>
