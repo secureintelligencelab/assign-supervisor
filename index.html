@@ -7762,7 +7762,7 @@ const safeFile=s=>String(s||'').normalize('NFKD').replace(/[^A-Za-z0-9]+/g,'').s
    registrations/{id}.filed = {at, by, uid, url}
    settings/global.regFormsFolder = OneDrive folder link (shared)
 ══════════════════════════════════════════════════════════ */
-const regFileBase=r=>`CIHE_Supervisor_Registration_${safeFile(r.lastName)}_${safeFile(r.firstName)}_${r.id}`;
+const regFileBase=r=>`${safeFile(r.firstName)}_${safeFile(r.lastName)}_Supervisor_Registration`;
 const regNeedsFiling=r=>['approved','registered'].includes(r.status) && !r.filed?.at;
 function regSigners(r){
   const e=r.endorsement||{}, d=r.decision||{};
