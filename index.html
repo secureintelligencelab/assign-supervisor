@@ -5980,7 +5980,7 @@ const REG_STATUS={
   closed:     {l:'Closed',                       b:'badge-gray',  step:1, bad:1, w:'—'},
 };
 const REG_STEPS=['Submitted','Course Coordinator / Research Officer','Head of School endorsement','Associate Dean Research / RSC','Supervisor pool'];
-const TRAIL={paper:'Received as a Word / paper form and entered by an administrator',review:'Reviewer comments saved',adrReturn:'Returned by the Associate Dean Research / RSC to the Course Coordinator / Research Officer',adminEdit:'Answers corrected by an administrator',poolRemove:'Removed from the supervisor pool by an administrator',forwardAdr:'Forwarded to the Associate Dean Research / RSC (Head of School endorsement not required)',assign:'Assigned by an administrator',returnApplicant:'Returned to the applicant for changes',resubmit:'Resubmitted by the applicant',forward:'Forwarded for School / Division endorsement',close:'Closed by the Research Office',endorse:'Endorsed by the School / Division',return:'Returned to the Research Office',decide:'Decision recorded',checklist:'Office checklist updated',account:'Supervisor account created',reopen:'Reopened',adminMove:'Moved by an administrator',withdraw:'Withdrawn by an administrator'};
+const TRAIL={paper:'Received as a Word / paper form and entered by an administrator',review:'Reviewer comments saved',adrReturn:'Returned by the Associate Dean Research / RSC to the Course Coordinator / Research Officer',adminEdit:'Answers corrected by an administrator',poolRemove:'Removed from the supervisor pool by an administrator',forwardAdr:'Forwarded to the Associate Dean Research / RSC (Head of School endorsement not required)',assign:'Assigned by an administrator',returnApplicant:'Returned to the applicant for changes',resubmit:'Resubmitted by the applicant',forward:'Forwarded for School / Division endorsement',close:'Closed by the Research Office',endorse:'Endorsed by the School / Division',return:'Returned to the Research Office',decide:'Decision recorded',checklist:'Office checklist updated',filed:'Signed form saved to OneDrive',unfiled:'OneDrive record cleared',account:'Supervisor account created',reopen:'Reopened',adminMove:'Moved by an administrator',withdraw:'Withdrawn by an administrator'};
 const DECLARATIONS=[
   'I confirm that I am actively engaged in research and scholarly activities relevant to the discipline in which I seek to supervise.',
   'I have read and understood the CIHE Australia relevant policies and procedures outlined in Section 4 and agree to supervise research candidates in accordance with these requirements.',
@@ -6522,7 +6522,7 @@ function renderRegQueue(){
   // Admins oversee every form, so they start on everything in progress (including forms assigned to someone else).
   if(REG_FILTER===null) REG_FILTER = isAdminUser() ? 'open' : 'mine';
   const assignedN=REGS.filter(regAssignedOpen).length;
-  const pills=[['mine',`Awaiting my action (${mine})`],['open',`In progress (${REGS.filter(regIsOpen).length})`],...(isAdminUser()?[['assigned',`Assigned to reviewers (${assignedN})`]]:[]),['approved','Approved'],['ended','Not approved / closed'],['all',`All (${REGS.length})`]];
+  const pills=[['mine',`Awaiting my action (${mine})`],['open',`In progress (${REGS.filter(regIsOpen).length})`],...(isAdminUser()?[['assigned',`Assigned to reviewers (${assignedN})`]]:[]),['approved','Approved'],...(isAdminUser()?[['tofile',`Not saved to OneDrive (${REGS.filter(regNeedsFiling).length})`]]:[]),['ended','Not approved / closed'],['all',`All (${REGS.length})`]];
   const term=host.querySelector('[data-reg-search]')?.value||'';
   host.innerHTML=`
     <div class="stats-strip">
@@ -6562,6 +6562,7 @@ function renderRegRows(){
     if(REG_FILTER==='assigned' && !regAssignedOpen(r)) return false;
     if(REG_FILTER==='approved' && !['approved','registered'].includes(r.status)) return false;
     if(REG_FILTER==='ended' && !['declined','closed'].includes(r.status)) return false;
+    if(REG_FILTER==='tofile' && !regNeedsFiling(r)) return false;
     if(!levelMatch(r.level,REG_LEVEL)) return false;
     if(regDiscF() && !regDisciplines(r.discipline).includes(regDiscF())) return false;
     if(REG_CAMPUS && !(r.campusIds||[]).includes(REG_CAMPUS)) return false;
@@ -6579,7 +6580,7 @@ function renderRegRows(){
       <td class="text-xs text-muted" style="white-space:nowrap">${esc(fmtDate(r.submittedAt))}</td>
       <td><div class="fw-600">${esc(regName(r))}${r.source==='paper'?' <span class="badge badge-gray" title="Received as a Word / paper form and entered by an administrator">Word form</span>':''}</div><div class="text-xs text-muted">${esc(r.email)}${r.institution?' · '+esc(r.institution):''}</div></td>
       <td class="text-sm">${esc(r.discipline)}<div class="text-xs text-muted">${esc(r.level)}</div>${regCampusText(r)?`<div class="text-xs" style="margin-top:2px">${icon('i-building','ic-sm')} ${esc(regCampusText(r))}</div>`:''}</td>
-      <td><span class="badge ${st.b}">${esc(st.l)}</span>${r.decision?.outcome?`<div class="text-xs text-muted" style="margin-top:3px">${esc(r.decision.outcome)}</div>`:''}${['office','adr'].map(k=>revSummary(r.reviews?.[k])?`<div class="text-xs text-muted" style="margin-top:2px" title="${esc(REV_STAGES[k])}">${REV_SHORT[k]}: ${esc(revSummary(r.reviews[k]))}</div>`:'').join('')}</td>
+      <td><span class="badge ${st.b}">${esc(st.l)}</span>${r.decision?.outcome?`<div class="text-xs text-muted" style="margin-top:3px">${esc(r.decision.outcome)}</div>`:''}${isAdminUser()&&['approved','registered'].includes(r.status)?`<div class="text-xs ${r.filed?.at?'text-muted':''}" style="margin-top:2px;${r.filed?.at?'':'color:var(--amber,#b45309)'}">${r.filed?.at?'✓ Saved to OneDrive':'Not saved to OneDrive'}</div>`:''}${['office','adr'].map(k=>revSummary(r.reviews?.[k])?`<div class="text-xs text-muted" style="margin-top:2px" title="${esc(REV_STAGES[k])}">${REV_SHORT[k]}: ${esc(revSummary(r.reviews[k]))}</div>`:'').join('')}</td>
       <td class="text-sm">${esc(withWho)}${r.assignee?' <span class="badge badge-gray" title="Assigned by an administrator">Assigned</span>':''}</td>
       <td><button class="btn btn-sm ${regAwaitsMe(r)?'btn-primary':''}" data-reg-open="${r.id}">${regAwaitsMe(r)?'Review':isAdminUser()&&regIsOpen(r)?'Manage':'Open'}</button></td>
     </tr>`;
@@ -7127,6 +7128,7 @@ function regActionHTML(r){
       h+=box('Office checklist',`${CHECKLIST.map(([k,l])=>`<label class="check-row"><input type="checkbox" id="ra-ck-${k}" ${ck[k]?'checked':''}/> <span>${esc(l)}</span></label>`).join('')}
         <div class="form-actions mt-8"><button class="btn" data-ra="checklist">Save checklist</button></div>`);
     }
+    if(adm) h+=box(`${icon('i-file')}Signed registration form · for OneDrive`, regFilingHTML(r));
   }
   return h;
 }
@@ -7217,6 +7219,8 @@ async function regAct(r, act, btn){
       return;
     }
     if(act==='word'){ downloadRegDocx(r); return; }
+    if(act==='pdf'){ printRegPdf(r); return; }
+    if(act==='copyFileName'){ copyText(regFileBase(r)+'.pdf','File name copied'); return; }
     if(act==='adminEdit'){ openAdminEdit(r); return; }
     if(act==='openPool'){ closeReg(); gotoAdminTab('tab-pool'); return; }
     if(act==='addPool'){
@@ -7384,6 +7388,27 @@ async function regAct(r, act, btn){
       const ck={}; CHECKLIST.forEach(([k])=>ck[k]=el('ra-ck-'+k).checked);
       await regSave(r,{checklist:ck},'checklist',CHECKLIST.filter(([k])=>ck[k]).map(([,l])=>l).join('; ')||'No items ticked',`${Object.values(ck).filter(Boolean).length} of ${CHECKLIST.length} done`);
       toast('Checklist saved','success'); openReg(r.id);
+    }
+    else if(act==='filed' || act==='unfiled' || act==='saveFolder'){
+      if(!isAdminUser()){ fail('Only administrators can do this.'); return; }
+      if(act==='saveFolder'){
+        const raw=v('ra-folder-url'), url=safeUrl(raw);
+        if(raw && !url){ fail('Paste the full folder link, starting with https://'); return; }
+        await setDoc(doc(db,'settings','global'),{regFormsFolder:url.slice(0,800)},{merge:true});
+        SETTINGS.regFormsFolder=url.slice(0,800);
+        logAct('settings.edit','OneDrive folder for signed registration forms', url||'Cleared');
+        toast(url?'OneDrive folder saved':'OneDrive folder cleared','success'); openReg(r.id); return;
+      }
+      if(act==='unfiled'){
+        if(!confirm(`Mark the form of ${name} as not saved to OneDrive?\n\nOnly the record here changes. The file in OneDrive is not touched.`)) return;
+        await regSave(r,{filed:null},'unfiled','');
+        toast('OneDrive record cleared','info'); openReg(r.id); return;
+      }
+      const raw=v('ra-filed-url'), url=safeUrl(raw);
+      if(raw && !url){ fail('Paste the full file link, starting with https://'); return; }
+      const filed={at:Timestamp.now(), by:String(myDisplayName()).slice(0,60), uid:ME.uid, url:url.slice(0,800)};
+      await regSave(r,{filed},'filed',url,url?'With file link':'No file link');
+      toast('Recorded as saved to OneDrive','success'); openReg(r.id);
     }
     else if(act==='reopen'){
       if(!confirm(`Reopen the registration of ${name} and send it back to the Research Office?`)) return;
@@ -7718,16 +7743,134 @@ function downloadRegDocx(r){
     const blob=buildRegDocx(r);
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download=`CIHE_Supervisor_Registration_${safeFile(r.lastName)}_${safeFile(r.firstName)}_${r.id}.docx`;
+    a.download=`${regFileBase(r)}.docx`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     const missing=[!okSig(r.signatureImg)&&r.source!=='paper'&&'applicant', ['approval','deferred','approved','registered','declined'].includes(r.status)&&!okSig(r.endorsement?.sig)&&'School / Division', ['approved','registered','declined','deferred'].includes(r.status)&&!okSig(r.decision?.sig)&&'Associate Dean Research / RSC'].filter(Boolean);
-    const open=!['registered','declined','closed'].includes(r.status);
+    const open=!['approved','registered','declined','closed'].includes(r.status);
     toast(open ? 'Word file downloaded. This registration is still in progress — download it again once it is complete for the final copy.'
       : missing.length ? `Word file downloaded. No drawn signature on record for: ${missing.join(', ')} (typed name shown instead).` : 'Word file downloaded', open||missing.length?'warning':'success', 6000);
   }catch(err){ toast('Could not build the Word file: '+err.message,'error'); }
 }
 const safeFile=s=>String(s||'').normalize('NFKD').replace(/[^A-Za-z0-9]+/g,'').slice(0,40)||'x';
+
+/* ══════════════════════════════════════════════════════════
+   SIGNED REGISTRATION FORM — for keeping in OneDrive (admins)
+   Once a registration is approved, administrators download the
+   completed, signed form (PDF via the browser's "Save as PDF", or
+   Word), save it in the OneDrive folder, and record that here.
+   registrations/{id}.filed = {at, by, uid, url}
+   settings/global.regFormsFolder = OneDrive folder link (shared)
+══════════════════════════════════════════════════════════ */
+const regFileBase=r=>`CIHE_Supervisor_Registration_${safeFile(r.lastName)}_${safeFile(r.firstName)}_${r.id}`;
+const regNeedsFiling=r=>['approved','registered'].includes(r.status) && !r.filed?.at;
+function regSigners(r){
+  const e=r.endorsement||{}, d=r.decision||{};
+  const s=(img,name,paper)=> okSig(img) ? 'drawn' : paper ? 'paper' : name ? 'typed' : 'none';
+  return [['Applicant', s(r.signatureImg, r.signature, r.source==='paper')],
+    ...(hosApplies(r)?[['School / Division', s(e.sig, e.by)]]:[]),
+    ['Associate Dean Research / RSC', s(d.sig, d.name)]];
+}
+function regFilingHTML(r){
+  const f=r.filed||{}, folder=safeUrl(SETTINGS.regFormsFolder), base=regFileBase(r), fileUrl=safeUrl(f.url);
+  const SIG={drawn:['badge-green','signed'],paper:['badge-green','signed on paper'],typed:['badge-amber','typed name only'],none:['badge-red','not signed']};
+  const sigs=regSigners(r).map(([l,k])=>`<span class="badge ${SIG[k][0]}">${k==='drawn'||k==='paper'?icon('i-check','ic-sm'):''}${esc(l)} · ${SIG[k][1]}</span>`).join(' ');
+  return `
+    <p class="text-sm text-muted" style="margin-top:0">The completed form with every signature, to keep in OneDrive. Save the <strong>PDF</strong> for the record; the Word file is there if you need an editable copy.</p>
+    <div class="flex gap-8" style="flex-wrap:wrap;margin:4px 0 10px">${sigs}</div>
+    <div class="form-actions" style="margin-top:0">
+      <button class="btn btn-primary" data-ra="pdf">${icon('i-download')}Download PDF</button>
+      <button class="btn" data-ra="word">${icon('i-download')}Download Word (.docx)</button>
+      ${folder?`<a class="btn" href="${esc(folder)}" target="_blank" rel="noopener noreferrer">${icon('i-folder')}Open OneDrive folder</a>`:''}
+    </div>
+    <div class="text-xs text-muted" style="margin:8px 0 12px">File name: <code>${esc(base)}.pdf</code> <button class="btn btn-sm btn-ghost" data-ra="copyFileName">${icon('i-copy','ic-sm')}Copy</button></div>
+    ${f.at?`<div class="alert alert-success" style="margin:0 0 10px">${icon('i-check','ic-sm')} <strong>Saved to OneDrive</strong> on ${esc(fmtDate(f.at))}${f.by?' by '+esc(f.by):''}.${fileUrl?` <a href="${esc(fileUrl)}" target="_blank" rel="noopener noreferrer">Open the file</a>`:''}</div>`
+      :`<div class="alert alert-warning" style="margin:0 0 10px">Not yet recorded as saved to OneDrive. Download the PDF, upload it to the folder, then mark it as saved below.</div>`}
+    <div class="form-group" style="margin-bottom:6px"><label for="ra-filed-url">Link to the file in OneDrive <span class="opt">(optional — in OneDrive choose Copy link on the file)</span></label><input type="url" id="ra-filed-url" maxlength="800" placeholder="https://…sharepoint.com/…" value="${esc(f.url||'')}"/></div>
+    <div class="form-actions mt-8">
+      <button class="btn ${f.at?'':'btn-primary'}" data-ra="filed">${icon('i-check')}${f.at?'Update OneDrive record':'Mark as saved to OneDrive'}</button>
+      ${f.at?`<button class="btn btn-ghost" data-ra="unfiled">Mark as not saved</button>`:''}
+    </div>
+    <details style="margin-top:14px"${folder?'':' open'}><summary class="text-sm" style="cursor:pointer">OneDrive folder for signed forms${folder?'':' <span class="badge badge-amber">not set</span>'}</summary>
+      <p class="text-xs text-muted" style="margin:6px 0">In OneDrive, choose <strong>Copy link</strong> on the folder and paste it here. It is shared by all administrators and shows as <em>Open OneDrive folder</em> on every approved registration.</p>
+      <div class="flex gap-8" style="flex-wrap:wrap"><input type="url" id="ra-folder-url" style="flex:1;min-width:240px" maxlength="800" placeholder="https://…-my.sharepoint.com/…" value="${esc(SETTINGS.regFormsFolder||'')}"/><button class="btn" data-ra="saveFolder">Save folder</button></div>
+    </details>`;
+}
+/* The same content as the Word file, as a printable page: the browser's "Save as PDF" makes the PDF. */
+function printRegPdf(r){
+  const e=r.endorsement||{}, d=r.decision||{}, ck=r.checklist||{}, docs=r.officeReview?.docs||{};
+  const st=REG_STATUS[r.status]||{l:r.status};
+  const tick=on=>on?'☑':'☐';
+  const val=v=>esc(v||'—');
+  const sec=(t,rows)=>`<table><tr><td colspan="2" class="h">${esc(t)}</td></tr>${rows.map(x=>x.full!=null?`<tr><td colspan="2">${x.full}</td></tr>`:`<tr><th>${esc(x[0])}</th><td>${x[1]&&x[1].html!=null?x[1].html:val(x[1])}</td></tr>`).join('')}</table>`;
+  const sigCell=(img,name,dateTxt,note,paperSig)=>({html:`${okSig(img)?`<img class="sig" alt="Signature" src="${esc(okSig(img))}"/>`:''}<div class="s">${name?`${okSig(img)?'Signed':paperSig?'Signed on the Word / paper form':'Signed electronically (typed name)'}: ${esc(name)}${dateTxt?' · '+esc(dateTxt):''}`:'Not yet signed'}</div>${note?`<div class="s">${esc(note)}</div>`:''}`});
+  const docLine=(url,got)=> url || (got ? 'Received by the Research Office' : r.docFolder ? 'See the shared folder' : r.docMethod==='paper' ? 'With the Word / paper form' : r.docMethod==='email' ? 'To be emailed to the Research Office' : 'Not provided');
+  const policies=[...document.querySelectorAll('#page-register .policy-list li')].map(li=>li.textContent.trim()).filter(Boolean);
+  const acct=uid=>{ const n=uid && personName(uid); return n && n!=='you' ? n : (uid===PROFILE?.uid ? (PROFILE.name||PROFILE.email) : ''); };
+  const eAcct=acct(e.uid), dAcct=acct(d.uid);
+  const lines=arr=>arr.map(t=>`<div class="li">${esc(t)}</div>`).join('');
+  let b='';
+  b+=sec('SECTION 1: Registration Type',[['Master of Research Discipline',r.discipline],['Supervision Level Sought',r.level],['Preferred Campus / Location',regCampusText(r)]]);
+  b+=sec('SECTION 2: Personal Details',[['Title',r.title],['First Name',r.firstName],['Last Name',r.lastName],['Australian Citizen / PR?',r.citizen],['Phone Number',r.phone],['Email Address',r.email],['Residential Address',r.address]]);
+  b+=sec('SECTION 3: Academic & Professional Profile',[['Current Position Title',r.position],['Employing Institution',r.institution],['Institution Address',r.institutionAddress],['PhD / Doctoral Qualification Details',r.phd],['Research Areas & Specializations',r.researchAreas],['ORCID iD / Google Scholar Profile',r.profileLink],['HDR Students Supervised to Completion',r.hdrCompleted],['Current HDR Students Supervising',r.hdrCurrent],{full:'<div class="s">Note: Capstone project supervision is not considered HDR supervision.</div>'},['Supervision Mode',r.mode]]);
+  b+=sec('Supporting Documents',[['How provided',docMethodText(r)],...(r.docFolder?[['Shared folder',r.docFolder]]:[]),['CV',docLine(r.docCv,docs.cv)],['PhD certificate',docLine(r.docPhd,docs.phd)],['Transcripts',docLine(r.docTranscripts,docs.tr)],...(r.docOther?[['Other documents',r.docOther]]:[])]);
+  b+=sec('SECTION 4: Relevant Policies',[{full:'<div>As a supervisor at CIHE Australia, you are required to read and comply with the following:</div>'+lines(policies.map(t=>'•  '+t))}]);
+  b+=sec('SECTION 5: Supervisor Declaration',[
+    {full:DECLARATIONS.map((t,i)=>(i===COI_FROM?'<div class="li"><b>Conflict of Interest Declaration</b></div>':'')+`<div class="li">${tick(r.declarations===true)}  ${esc(t)}</div>`).join('')},
+    ['Signature', r.source==='paper'
+      ? sigCell(r.signatureImg,r.signature,dmy(r.signedOn),`Received as a Word / paper form${r.paper?.received?' dated '+dmy(r.paper.received):''} and entered into Assign Supervisor by ${r.paper?.by||'an administrator'}${r.paper?.at?' on '+fmtDate(r.paper.at):''}. The original is kept by the Research Office.`,true)
+      : sigCell(r.signatureImg,r.signature,dmy(r.signedOn),'Signed by the applicant on the online registration form.')],
+    ['Print Full Name',r.signature],['Date',dmy(r.signedOn)]]);
+  b+='<h2>OFFICE USE ONLY</h2>';
+  const revKeys=['office','adr'].filter(k=>hasRev(r.reviews?.[k]));
+  if(revKeys.length) b+=sec('Reviewer Assessment (staff only)', revKeys.flatMap(k=>{ const v=r.reviews[k];
+    return [[REV_STAGES[k],{html:esc(`Can be assigned students: ${suitOpt(v.suitability)?.[1]||'—'}\nRole: ${roleOpt(v.role)?.[1]||'—'}\n${[v.by,fmtDate(v.at)].filter(x=>x&&x!=='—').join(' · ')}`)}],['Comments',v.comment||'—']]; }));
+  if(hosApplies(r)) b+=sec('SECTION 6: Faculty / School Endorsement',[['Forwarding School / Division',e.school],['Endorsed By (Name)',e.by],['Date of Endorsement',dmy(e.date)],
+    ['Signature',sigCell(e.sig,e.by,dmy(e.date),eAcct?`Recorded in Assign Supervisor by the signed-in account of ${eAcct}.`:'')],...(e.note?[['Comment',e.note]]:[])]);
+  b+=sec(`SECTION ${adrSec(r)}: Approval by Associate Dean Research or RSC`,[['Name',d.name],['Registration Outcome',d.outcome],['Date of Decision',dmy(d.date)],['Comments / Conditions',d.comments],
+    ['Signature',sigCell(d.sig,d.name,dmy(d.date),dAcct?`Recorded in Assign Supervisor by the signed-in account of ${dAcct}.`:'')],['RSC decision / date',d.rsc]]);
+  b+=sec('Checklist – Office Use Only',[{full:lines([...CHECKLIST.map(([k,l])=>`${tick(ck[k])}  ${l}`), ...(['approved','registered'].includes(r.status)?['☑  Approved and added to the supervisor pool']:[]), ...(r.account?.uid?[`☑  Assign Supervisor account created ${fmtDate(r.account.at)}`]:[])])}]);
+  if(fullTrail(r).length) b+=sec('Electronic Record',[{full:fullTrail(r).map(t=>`<div class="li s">${esc(`${fmtDate(t.at)}  ·  ${TRAIL[t.act]||t.act}  ·  ${t.who||''}`)}${t.note?`<br>${esc(t.note)}`:''}</div>`).join('')}]);
+  const base=regFileBase(r);
+  const html=`<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><title>${esc(base)}</title><style>
+    @page{size:A4;margin:14mm 16mm}
+    *{box-sizing:border-box}
+    body{font-family:Calibri,'Segoe UI',Arial,sans-serif;color:#111;font-size:10pt;margin:0;padding:18px;line-height:1.35}
+    .hdr{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid #1f3864;padding-bottom:6px;margin-bottom:14px}
+    .hdr img{width:46px;height:46px;object-fit:contain}.hdr b{display:block;color:#1f3864;font-size:10.5pt}.hdr span{color:#555;font-size:9pt}
+    .t1{text-align:center;color:#1f3864;font-weight:700;font-size:10pt}.t2{text-align:center;font-weight:700;font-size:18pt;margin:2px 0}
+    .t3{text-align:center;color:#555;font-size:9pt;margin-bottom:14px}
+    h2{font-size:12pt;margin:16px 0 8px;break-after:avoid}
+    table{width:100%;border-collapse:collapse;margin:0 0 10px;table-layout:fixed}
+    td,th{border:1px solid #8c8c8c;padding:4px 7px;vertical-align:top;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+    th{width:32%;background:#f2f2f2;font-weight:700}
+    td.h{background:#1f3864;color:#fff;font-weight:700;font-size:10.5pt}
+    tr{break-inside:avoid}
+    .li{margin:3px 0}.s{color:#555;font-style:italic;font-size:9pt}
+    .sig{display:block;max-width:200px;max-height:60px;margin:2px 0 3px}
+    .foot{color:#777;font-style:italic;font-size:8.5pt;margin-top:10px}
+    .bar{margin-bottom:14px;padding:10px 12px;background:#eef2fa;border:1px solid #c9d3e8;border-radius:6px;font-size:10pt}
+    .bar button{font:inherit;padding:6px 14px;cursor:pointer;margin-right:10px}
+    @media print{.bar{display:none}body{padding:0}td.h,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style></head><body>
+  <div class="bar"><button onclick="window.print()">Print / Save as PDF</button>In the print window choose <b>Save as PDF</b> (or <b>Microsoft Print to PDF</b>), then save it into the OneDrive folder as <b>${esc(base)}.pdf</b>.</div>
+  <div class="hdr"><img src="${CIHE_LOGO}" alt=""/><div><b>CIHE Australia — Crown Institute of Higher Education</b><span>Master of Research — External Supervisor Registration Form</span></div></div>
+  <div class="t1">CIHE Australia · Master of Research</div>
+  <div class="t2">Supervisor Registration Form</div>
+  <div class="t3">Reference ${esc(r.id)}  ·  Submitted ${esc(fmtDate(r.submittedAt))}  ·  Status: ${esc(st.l)}</div>
+  ${b}
+  <div class="foot">Generated from Assign Supervisor on ${esc(fmtDate(new Date()))} by ${esc(PROFILE?.name||ME?.email||'')}. Signatures were captured electronically at each step.</div>
+  </body></html>`;
+  const w=window.open('','_blank');
+  if(!w){ toast('Your browser blocked the new window. Allow pop-ups for this site, then try again.','error',6000); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+  const go=()=>{ try{ w.focus(); w.print(); }catch{} };
+  const imgs=[...w.document.images].filter(i=>!i.complete);
+  if(!imgs.length) setTimeout(go,350);
+  else { let left=imgs.length; const done=()=>{ if(--left===0) setTimeout(go,150); }; imgs.forEach(i=>{ i.onload=i.onerror=done; }); setTimeout(()=>{ if(left>0){ left=0; go(); } },2500); }
+  const missing=regSigners(r).filter(([,k])=>k==='typed'||k==='none').map(([l])=>l);
+  if(missing.length) toast(`No drawn signature on record for: ${missing.join(', ')} (typed name shown instead).`,'warning',6000);
+}
 
 /* ══════════════════════════════════════════════════════════
    STAFF — every account in `users`, whatever its role
@@ -8014,7 +8157,8 @@ async function addAdminAccount(){
 ══════════════════════════════════════════════════════════ */
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-goto-tab]'); if(!a) return;
-  e.preventDefault(); gotoAdminTab(a.dataset.gotoTab, a.dataset.gotoSub?{stuView:a.dataset.gotoSub}:undefined);
+  e.preventDefault(); if(a.dataset.setRegFilter) REG_FILTER=a.dataset.setRegFilter;
+  gotoAdminTab(a.dataset.gotoTab, a.dataset.gotoSub?{stuView:a.dataset.gotoSub}:undefined);
 });
 function syncSemEyebrows(){
   document.querySelectorAll('[data-sem-eyebrow]').forEach(e=>e.textContent='Per semester · '+(adminSemester?semesterLabel(adminSemester):'all semesters')+(typeof discCtx==='function'?discCtx():''));
@@ -8063,6 +8207,8 @@ async function renderOverview(){
   item(poolSelected,'blue',`Supervisor${poolSelected===1?'':'s'} selected but not yet invited`,`Selected for ${adminSemester?semesterLabel(adminSemester):'this semester'} in the supervisor pool.`,'tab-pool','Send invitations');
   const hiddenSup=adminSemester?listed.filter(s=>!accessState(s,adminSemester).open).length:0;
   item(hiddenSup,'amber',`Invited supervisor${hiddenSup===1?'':'s'} who cannot see students yet`,`On hold or scheduled for ${adminSemester?semesterLabel(adminSemester):'this semester'}. Release them in the supervisor pool when you are ready.`,'tab-pool','Student access');
+  const unfiled=REGS.filter(regNeedsFiling).length;
+  if(unfiled) att.push(`<div class="att-row"><span class="att-n t-amber">${unfiled}</span><div><div class="att-t">Approved registration form${unfiled===1?'':'s'} not yet saved to OneDrive</div><div class="att-s">Open each one, download the signed form as a PDF and save it in the OneDrive folder.</div></div><button class="btn btn-sm" data-goto-tab="tab-registrations" data-set-reg-filter="tofile">Registrations${icon('i-arrow')}</button></div>`);
   item(notPooled,'green',`Approved registration${notPooled===1?'':'s'} not in the pool`,'Approved before the supervisor pool existed. Open each one and add it to the pool.','tab-registrations','Registrations');
   item(total-pA,'amber',`Student${total-pA===1?'':'s'} without a principal supervisor`,'In this semester, active students only.','tab-allocations','Allocations');
   item(needCo,'amber',`Student${needCo===1?'':'s'} still needing a co-supervisor`,'They have a principal supervisor but no co-supervisor yet.','tab-allocations','Allocations');
