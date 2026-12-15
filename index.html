@@ -2071,7 +2071,14 @@ button.sup-chip:hover{border-color:currentColor}
         <div class="form-group"><label for="rg-inst-address">Institution address <span class="opt">(street, suburb, city, state, postcode, country)</span></label><textarea id="rg-inst-address" rows="2"></textarea></div>
         <div class="form-group"><label for="rg-phd">PhD / doctoral qualification details <span class="opt">(degree, institution, year)</span></label><input type="text" id="rg-phd"/></div>
         <div class="form-group"><label for="rg-areas">Research areas &amp; specialisations <span class="req">*</span></label><textarea id="rg-areas" rows="3"></textarea></div>
-        <div class="form-group"><label for="rg-profile">ORCID iD / Google Scholar profile link</label><input type="text" id="rg-profile" placeholder="https://orcid.org/0000-0000-0000-0000"/></div>
+        <div class="sub-head" style="margin-top:4px">Research profiles <span class="req">*</span> <span class="opt">(at least one)</span></div>
+        <p class="hint" style="margin:-2px 0 8px">Links to your public research profiles, so the panel can see your publications and research record.</p>
+        <div class="g2">
+          <div class="form-group"><label for="rg-orcid">ORCID iD</label><input type="text" id="rg-orcid" placeholder="https://orcid.org/0000-0000-0000-0000"/></div>
+          <div class="form-group"><label for="rg-scholar">Google Scholar profile</label><input type="text" id="rg-scholar" placeholder="https://scholar.google.com/citations?user=…"/></div>
+          <div class="form-group"><label for="rg-scopus">Scopus author profile</label><input type="text" id="rg-scopus" placeholder="https://www.scopus.com/authid/detail.uri?authorId=…"/></div>
+          <div class="form-group"><label for="rg-profile">Other research profile <span class="opt">(e.g. ResearchGate, university staff page)</span></label><input type="text" id="rg-profile" placeholder="https://…"/></div>
+        </div>
         <div class="g2">
           <div class="form-group"><label for="rg-hdr-done">HDR students supervised to completion <span class="req">*</span></label><input type="text" id="rg-hdr-done" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 4 or 12"/><p class="hint">The exact number. Enter 0 if none.</p></div>
           <div class="form-group"><label for="rg-hdr-now">Current HDR students supervising <span class="req">*</span></label><input type="text" id="rg-hdr-now" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 2 or 5"/><p class="hint">The exact number. Enter 0 if none.</p></div>
@@ -2084,37 +2091,15 @@ button.sup-chip:hover{border-color:currentColor}
 
       <div class="card">
         <div class="card-header"><h3><svg class="ic"><use href="#i-file"/></svg>Supporting documents <span class="req">*</span></h3></div>
-        <p class="card-sub">The Research Office needs your <strong>CV</strong>, <strong>PhD certificate</strong> and <strong>academic transcripts</strong>, plus any other relevant documents. Choose how you will provide them.</p>
-        <div class="doc-choice">
-          <label class="doc-opt"><input type="radio" name="rg-doc-method" value="links"/> <span><strong>Share links in this form</strong><br><span class="text-sm text-muted">Upload to Google Drive (or OneDrive / Dropbox) and paste links anyone can open.</span></span></label>
-          <label class="doc-opt"><input type="radio" name="rg-doc-method" value="email"/> <span><strong>Email them to the Research Office</strong><br><span class="text-sm text-muted">If you cannot share links, send the files or a folder to <a data-office-mail href="mailto:research.office@cihe.edu.au">research.office@cihe.edu.au</a>.</span></span></label>
+        <div class="alert alert-info" style="margin-top:0">
+          <strong>Email your PhD certificate and academic transcripts to People and Culture.</strong> They contain personal information, so please <strong>do not upload them or share links to them</strong> in this form. Send a copy to <strong>Ed Harriott</strong>, People and Culture Advisor, at <a data-pc-mail href="mailto:ed.harriott@cihe.edu.au">ed.harriott@cihe.edu.au</a>. After you submit you get a reference code, and a button that opens the email with it already filled in.
         </div>
-
-        <div id="rg-doc-links" class="hidden">
-          <div class="alert alert-info" style="margin-top:4px">
-            <strong>Make sure anyone with the link can open your documents.</strong> In Google Drive:
-            <ol class="howto">
-              <li>Put your documents in one folder (or upload each file).</li>
-              <li>Right-click the folder or file → <strong>Share</strong> → <strong>Share</strong>.</li>
-              <li>Under <strong>General access</strong>, change <em>Restricted</em> to <strong>Anyone with the link</strong>, with the role <strong>Viewer</strong>. Viewers can open and download the files.</li>
-              <li>Click <strong>Copy link</strong> and paste it below.</li>
-            </ol>
-            <span class="text-sm">Tip: open the link in a private / incognito window. If it asks you to sign in or request access, the sharing setting is not right yet.</span>
-          </div>
-          <div class="form-group"><label for="rg-doc-folder">Shared folder link <span class="opt">(easiest — one folder holding all your documents)</span></label><input type="url" id="rg-doc-folder" placeholder="https://drive.google.com/drive/folders/…"/></div>
-          <div class="sub-head" style="margin-top:2px">…or a link to each document</div>
-          <div class="g2">
-            <div class="form-group"><label for="rg-doc-cv">CV link</label><input type="url" id="rg-doc-cv" placeholder="https://drive.google.com/file/d/…"/></div>
-            <div class="form-group"><label for="rg-doc-phd">PhD certificate link</label><input type="url" id="rg-doc-phd" placeholder="https://drive.google.com/file/d/…"/></div>
-            <div class="form-group"><label for="rg-doc-tr">Transcripts link</label><input type="url" id="rg-doc-tr" placeholder="https://drive.google.com/file/d/…"/></div>
-            <div class="form-group"><label for="rg-doc-other">Other relevant documents <span class="opt">(optional)</span></label><input type="url" id="rg-doc-other" placeholder="https://…"/></div>
-          </div>
-          <label class="check-row"><input type="checkbox" id="rg-doc-access"/> <span>I have set these links so that <strong>anyone with the link can view and download</strong> the documents. <span class="req">*</span></span></label>
+        <label class="check-row"><input type="checkbox" id="rg-doc-pc"/> <span>I will email a copy of my <strong>PhD certificate</strong> and <strong>academic transcripts</strong> to Ed Harriott (People and Culture). <span class="req">*</span></span></label>
+        <div class="g2 mt-8">
+          <div class="form-group"><label for="rg-doc-cv">CV link <span class="opt">(optional — or attach your CV to the same email)</span></label><input type="url" id="rg-doc-cv" placeholder="https://drive.google.com/file/d/…"/></div>
+          <div class="form-group"><label for="rg-doc-other">Other relevant documents <span class="opt">(optional link)</span></label><input type="url" id="rg-doc-other" placeholder="https://…"/></div>
         </div>
-
-        <div id="rg-doc-email" class="hidden">
-          <div class="alert alert-warning" style="margin-top:4px">After you submit, you will get a <strong>reference code</strong>. Email your documents (or a zipped folder) to <a data-office-mail href="mailto:research.office@cihe.edu.au">research.office@cihe.edu.au</a> with that reference in the subject line. A button to open the email with the reference already filled in appears after you submit. Your registration cannot progress until the documents arrive.</div>
-        </div>
+        <p class="hint" style="margin-top:0">If you add a link, set it so that anyone with the link can view it (Google Drive: Share → General access → Anyone with the link). Do not link to your certificates or transcripts.</p>
       </div>
 
       <div class="card">
@@ -2216,7 +2201,14 @@ button.sup-chip:hover{border-color:currentColor}
           <div class="form-group"><label for="jn-hdr-now">Current HDR students supervising <span class="req">*</span></label><input type="text" id="jn-hdr-now" data-hdr inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="e.g. 0, 2 or 5"/><p class="hint">The exact number. Enter 0 if none.</p></div>
         </div>
         <div class="alert alert-info" style="margin:0 0 14px"><strong>Note:</strong> Capstone project supervision is not considered HDR supervision.</div>
-        <div class="form-group"><label for="jn-profile">ORCID iD / Google Scholar profile link</label><input type="text" id="jn-profile" maxlength="300" placeholder="https://orcid.org/0000-0000-0000-0000"/></div>
+        <div class="sub-head" style="margin-top:4px">Research profiles <span class="opt">(as many as you have)</span></div>
+        <div class="g2">
+          <div class="form-group"><label for="jn-orcid">ORCID iD</label><input type="text" id="jn-orcid" maxlength="300" placeholder="https://orcid.org/0000-0000-0000-0000"/></div>
+          <div class="form-group"><label for="jn-scholar">Google Scholar profile</label><input type="text" id="jn-scholar" maxlength="300" placeholder="https://scholar.google.com/citations?user=…"/></div>
+          <div class="form-group"><label for="jn-scopus">Scopus author profile</label><input type="text" id="jn-scopus" maxlength="300" placeholder="https://www.scopus.com/authid/detail.uri?authorId=…"/></div>
+          <div class="form-group"><label for="jn-profile">Other research profile <span class="opt">(e.g. ResearchGate)</span></label><input type="text" id="jn-profile" maxlength="300" placeholder="https://…"/></div>
+        </div>
+        <div class="alert alert-info" style="margin:0 0 14px"><strong>PhD certificate and academic transcripts:</strong> please email a copy to <strong>Ed Harriott</strong>, People and Culture Advisor, at <a data-pc-mail href="mailto:ed.harriott@cihe.edu.au">ed.harriott@cihe.edu.au</a>. They contain personal information, so do not share links to them here.</div>
         <div class="form-group"><label for="jn-cv">CV link <span class="opt">(Google Drive / OneDrive — set to "anyone with the link can view")</span></label><input type="url" id="jn-cv" maxlength="500" placeholder="https://…"/></div>
         <div class="form-group"><label for="jn-notes">Anything else the Research Office should know <span class="opt">(optional)</span></label><textarea id="jn-notes" rows="2" maxlength="1000" placeholder="e.g. Available from Semester 2; happy to co-supervise only at first."></textarea></div>
         <input type="text" id="jn-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true"/>
@@ -5940,6 +5932,28 @@ function scheduleAccessTick(){
 ══════════════════════════════════════════════════════════ */
 const REG_COL='registrations', REG_STATUS_COL='registrationStatus';
 const RESEARCH_OFFICE_EMAIL='research.office@cihe.edu.au';
+/* PhD certificates and transcripts hold personal information: applicants email them to
+   People and Culture, never as links in a form. */
+const PC_CONTACT={name:'Ed Harriott', role:'People and Culture Advisor', email:'ed.harriott@cihe.edu.au'};
+const PC_WHO=`${PC_CONTACT.name} (${PC_CONTACT.role}, ${PC_CONTACT.email})`;
+/* Research profiles. profileLink is "other", and also the single "ORCID / Google Scholar" field of older forms. */
+const PROFILE_FIELDS=[['profileOrcid','ORCID iD','ORCID'],['profileScholar','Google Scholar','Scholar'],['profileScopus','Scopus author profile','Scopus'],['profileLink','Other research profile','Profile']];
+function profUrl(k,v){
+  v=String(v||'').trim(); if(!v) return '';
+  if(/^https?:\/\//i.test(v)) return v;
+  if(k==='profileOrcid' && /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(v)) return 'https://orcid.org/'+v.toUpperCase();
+  if(k==='profileScopus' && /^\d{6,15}$/.test(v)) return 'https://www.scopus.com/authid/detail.uri?authorId='+v;
+  return '';
+}
+function researchProfiles(x){
+  const newer=!!(x?.profileOrcid||x?.profileScholar||x?.profileScopus);
+  return PROFILE_FIELDS.map(([k,l,sh])=>({k, l:k==='profileLink'&&!newer?'Research profile':l, s:sh, v:String(x?.[k]||'').trim()}))
+    .filter(o=>o.v).map(o=>({...o, url:profUrl(o.k,o.v)}));
+}
+const profilesText=x=>researchProfiles(x).map(o=>`${o.s}: ${o.v}`).join('; ');
+const profileLinksHTML=x=>researchProfiles(x).filter(o=>o.url).map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}${esc(o.s)}</a>`).join('');
+const profileRows=x=>{ const l=researchProfiles(x); return l.length ? l.map(o=>[o.l,o.v]) : [['Research profiles','']]; };
+const pcMailto=(name,ref,email)=>`mailto:${PC_CONTACT.email}?subject=${encodeURIComponent(`PhD certificate and transcripts – supervisor registration – ${name}${ref?' (ref '+ref+')':''}`)}&body=${encodeURIComponent(`Dear ${PC_CONTACT.name},\n\nPlease find attached a copy of my PhD certificate and academic transcripts for my CIHE Australia Master of Research supervisor registration.\n\n${ref?'Reference: '+ref+'\n':''}Name: ${name}\n${email?'Email: '+email+'\n':''}\nKind regards,\n${name}`)}`;
 const REGISTER_URL=APP_URL+'#register';
 const REG_OPTS={
   discipline:['Business','Accounting','Information Technology (IT)','Early Childhood Education'],
@@ -6090,8 +6104,9 @@ const regName=r=>[r.title,r.firstName,r.lastName].filter(Boolean).join(' ');
 document.querySelectorAll('[data-register-url]').forEach(e=>e.textContent=REGISTER_URL);
 document.querySelectorAll('[data-register-link]').forEach(a=>a.href=REGISTER_URL);
 document.querySelectorAll('[data-office-mail]').forEach(a=>{ a.href='mailto:'+RESEARCH_OFFICE_EMAIL; a.textContent=RESEARCH_OFFICE_EMAIL; });
+document.querySelectorAll('[data-pc-mail]').forEach(a=>{ a.href='mailto:'+PC_CONTACT.email; a.textContent=PC_CONTACT.email; });
 
-const APPLICANT_KEYS=['discipline','level','title','firstName','lastName','citizen','phone','email','address','position','institution','institutionAddress','phd','researchAreas','profileLink','hdrCompleted','hdrCurrent','mode','docMethod','docFolder','docCv','docPhd','docTranscripts','docOther','campusIds','campusNames','signature'];
+const APPLICANT_KEYS=['discipline','level','title','firstName','lastName','citizen','phone','email','address','position','institution','institutionAddress','phd','researchAreas','profileOrcid','profileScholar','profileScopus','profileLink','hdrCompleted','hdrCurrent','mode','docMethod','docFolder','docCv','docPhd','docTranscripts','docOther','campusIds','campusNames','signature'];
 /* Office history, plus the applicant's resubmissions (they cannot write to the office trail). */
 function fullTrail(r){
   const t=[...(r.trail||[])];
@@ -6138,8 +6153,9 @@ const RG_FIELDS=[
   ['firstName','rg-first',1,60],['lastName','rg-last',1,60],['phone','rg-phone',1,40],['email','rg-email',1,120],
   ['address','rg-address',1,300],['position','rg-position',1,120],['institution','rg-institution',1,160],
   ['institutionAddress','rg-inst-address',0,300],['phd','rg-phd',0,300],['researchAreas','rg-areas',1,1000],
-  ['profileLink','rg-profile',0,300],['hdrCompleted','rg-hdr-done',1,3],['hdrCurrent','rg-hdr-now',1,3],['mode','rg-mode',1,60],
-  ['docFolder','rg-doc-folder',0,500],['docCv','rg-doc-cv',0,500],['docPhd','rg-doc-phd',0,500],['docTranscripts','rg-doc-tr',0,500],['docOther','rg-doc-other',0,500],
+  ['profileOrcid','rg-orcid',0,300],['profileScholar','rg-scholar',0,300],['profileScopus','rg-scopus',0,300],['profileLink','rg-profile',0,300],
+  ['hdrCompleted','rg-hdr-done',1,3],['hdrCurrent','rg-hdr-now',1,3],['mode','rg-mode',1,60],
+  ['docCv','rg-doc-cv',0,500],['docOther','rg-doc-other',0,500],
   ['signature','rg-signature',1,120],
 ];
 let registerBound=false;
@@ -6157,10 +6173,6 @@ function openRegisterPortal(){
     el('rg-declarations').innerHTML=DECLARATIONS.map((t,i)=>
       `${i===COI_FROM?'<div class="sub-head">Conflict of Interest Declaration</div>':''}<label class="check-row"><input type="checkbox" data-decl="${i}"/> <span>${esc(t)}</span></label>`).join('');
     el('rg-submit-btn').onclick=submitRegistration;
-    document.querySelectorAll('input[name="rg-doc-method"]').forEach(r=>r.onchange=()=>{
-      el('rg-doc-links').classList.toggle('hidden', r.value!=='links' || !r.checked);
-      el('rg-doc-email').classList.toggle('hidden', r.value!=='email' || !r.checked);
-    });
     el('rg-ref-btn').onclick=()=>checkRegStatus(el('rg-ref').value);
     el('rg-ref').onkeydown=e=>{ if(e.key==='Enter') checkRegStatus(el('rg-ref').value); };
     el('register-to-login-btn').onclick=()=>{
@@ -6311,8 +6323,7 @@ async function startRegEdit(id, s){
   document.querySelectorAll('input[name="rg-citizen"]').forEach(r=>r.checked=r.value===f.citizen);
   document.querySelectorAll('#rg-campus-box [data-campus]').forEach(c=>c.checked=(f.campusIds||[]).includes(c.dataset.campus));
   if(el('rg-campus-text') && !(f.campusIds||[]).length) el('rg-campus-text').value=(f.campusNames||[]).join(', ');
-  const m=document.querySelector(`input[name="rg-doc-method"][value="${f.docMethod||'links'}"]`); if(m){ m.checked=true; m.onchange(); }
-  el('rg-doc-access').checked=false;
+  el('rg-doc-pc').checked=false;
   document.querySelectorAll('#rg-declarations [data-decl]').forEach(c=>c.checked=false);
   SIG['rg-sig']?.clear();
   el('rg-edit-banner').innerHTML=`<div class="alert alert-warning"><strong>You are updating registration <code>${esc(id)}</code>.</strong> ${s.returnedFrom==='adr'?'The Associate Dean Research':'The Research Office'} asked for these changes:<div style="white-space:pre-wrap;margin-top:4px">${esc(s.note||'')}</div><div class="text-sm" style="margin-top:6px">Make the changes, tick the declarations, sign again and press <strong>Resubmit registration</strong>.</div></div>`;
@@ -6339,18 +6350,12 @@ async function submitRegistrationInner(){
   const citizen=document.querySelector('input[name="rg-citizen"]:checked')?.value;
   if(!citizen){ regFormError('Please answer "Australian citizen / PR?".'); document.querySelector('input[name="rg-citizen"]').focus(); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){ regFormError('Please enter a valid email address.','rg-email'); return; }
-  const docMethod=document.querySelector('input[name="rg-doc-method"]:checked')?.value;
-  if(!docMethod){ regFormError('Choose how you will provide your supporting documents.'); el('rg-doc-links').closest('.card').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  const DOC_IDS=[['docFolder','rg-doc-folder'],['docCv','rg-doc-cv'],['docPhd','rg-doc-phd'],['docTranscripts','rg-doc-tr'],['docOther','rg-doc-other']];
-  if(docMethod==='email') DOC_IDS.forEach(([k])=>data[k]=''); // links are not used when emailing
-  for(const [key,id] of DOC_IDS){
+  if(!researchProfiles(data).length){ regFormError('Please give at least one research profile: ORCID iD, Google Scholar, Scopus or another profile.','rg-orcid'); return; }
+  if(!el('rg-doc-pc').checked){ regFormError('Please confirm that you will email your PhD certificate and academic transcripts to Ed Harriott (People and Culture).','rg-doc-pc'); return; }
+  const docMethod='pc';
+  data.docFolder=''; data.docPhd=''; data.docTranscripts=''; // never links to certificates (also clears them on an older form being resubmitted)
+  for(const [key,id] of [['docCv','rg-doc-cv'],['docOther','rg-doc-other']]){
     if(data[key] && !safeUrl(data[key])){ regFormError('Document links must start with https:// — copy the link from the Share window.', id); return; }
-  }
-  if(docMethod==='links'){
-    if(!data.docFolder && !(data.docCv && data.docPhd && data.docTranscripts)){
-      regFormError('Paste a shared folder link, or a link for each of your CV, PhD certificate and transcripts. If you cannot share links, choose "Email them to the Research Office".', data.docCv||data.docPhd||data.docTranscripts ? (!data.docCv?'rg-doc-cv':!data.docPhd?'rg-doc-phd':'rg-doc-tr') : 'rg-doc-folder'); return;
-    }
-    if(!el('rg-doc-access').checked){ regFormError('Please confirm that anyone with the link can view and download your documents.','rg-doc-access'); return; }
   }
   const campusIds=[...document.querySelectorAll('#rg-campus-box [data-campus]:checked')].map(c=>c.dataset.campus);
   const campusNames = campusIds.length ? campusIds.map(id=>RG_CAMPUSES.find(c=>c.id===id)).filter(Boolean).map(c=>campusLabel(c).slice(0,200))
@@ -6374,8 +6379,7 @@ async function submitRegistrationInner(){
     b.set(doc(db,REG_STATUS_COL,ref.id),{status:nextStatus, name:`${data.firstName} ${data.lastName}`.slice(0,80), at:serverTimestamp()});
     await b.commit();
     RG_EDIT=null; hide('rg-edit-banner'); el('rg-submit-btn').innerHTML=`${icon('i-send')}Submit registration`;
-    const docsSent=docMethod==='links';
-    const mail=`mailto:${RESEARCH_OFFICE_EMAIL}?subject=${encodeURIComponent('Supervisor registration documents – ref '+ref.id)}&body=${encodeURIComponent(`Dear Research Office,\n\nPlease find attached my supporting documents (CV, PhD certificate, academic transcripts) for my supervisor registration.\n\nReference: ${ref.id}\nName: ${regName(data)}\n\nKind regards,\n${data.firstName} ${data.lastName}`)}`;
+    const mail=pcMailto(`${data.firstName} ${data.lastName}`, ref.id, data.email);
     hide('rg-form-wrap');
     el('rg-done').innerHTML=`<div class="card" style="text-align:center;padding:34px 22px">
         <span class="share-ic" style="margin:0 auto 12px;background:var(--green)">${icon('i-check')}</span>
@@ -6384,9 +6388,9 @@ async function submitRegistrationInner(){
         <div><span class="ref-code" id="rg-done-ref">${esc(ref.id)}</span></div>
         <div class="form-actions" style="justify-content:center;margin-top:14px">
           <button class="btn" id="rg-done-copy">${icon('i-copy')}Copy reference</button>
-          <a class="btn ${docsSent?'':'btn-primary'}" href="${esc(mail)}">${icon('i-mail')}Email documents to the Research Office</a>
+          <a class="btn btn-primary" href="${esc(mail)}">${icon('i-mail')}Email certificates to Ed Harriott</a>
         </div>
-        ${docsSent?'':`<div class="alert alert-warning" style="text-align:left;margin:18px auto 0;max-width:560px"><strong>Next step:</strong> email your CV, PhD certificate and transcripts (or a zipped folder) to ${esc(RESEARCH_OFFICE_EMAIL)} with the reference above in the subject line. The button above opens that email for you. Your registration cannot progress until the documents arrive.</div>`}
+        <div class="alert alert-warning" style="text-align:left;margin:18px auto 0;max-width:560px"><strong>Next step${editing?' (if you have not sent them already)':''}:</strong> email a copy of your <strong>PhD certificate</strong> and <strong>academic transcripts</strong>${data.docCv?'':' (and your CV)'} to ${esc(PC_CONTACT.name)}, ${esc(PC_CONTACT.role)}, at <a href="mailto:${esc(PC_CONTACT.email)}">${esc(PC_CONTACT.email)}</a>, with the reference above in the subject line. The button above opens that email for you. Your registration cannot progress until they arrive.</div>
         ${regStepsHTML(nextStatus)}
         <p class="text-sm text-muted" style="margin-top:10px">A sign-in account is created only after your registration is approved. You will be contacted at ${esc(data.email)}.</p>
       </div>`;
@@ -6596,14 +6600,15 @@ function kvHTML(label,val,cls=''){
   return `<div class="${cls}"><div class="k">${esc(label)}</div><div style="overflow-wrap:anywhere;white-space:pre-wrap">${v}</div></div>`;
 }
 const sigKV=(label,u)=>`<div><div class="k">${esc(label)}</div>${okSig(u)?`<img class="sig-img" alt="Signature" src="${esc(okSig(u))}"/>`:'<div>—</div>'}</div>`;
-const docMethodText=r=> r.docMethod==='paper' ? 'Sent with the Word / paper form (kept by the Research Office)'
+const docMethodText=r=> r.docMethod==='pc' ? `PhD certificate and transcripts emailed to ${PC_WHO}`
+  : r.docMethod==='paper' ? 'Sent with the Word / paper form (kept by the Research Office)'
   : r.docMethod==='email' ? 'Emailing the documents to the Research Office (quoting the reference)'
   : r.docMethod==='links' ? 'Shared links — applicant confirmed anyone with the link can view and download' : 'Links in the form';
 function regDetailHTML(r){
   const st=REG_STATUS[r.status]||{l:r.status,b:'badge-gray'};
   const e=r.endorsement||{}, d=r.decision||{}, ck=r.checklist||{}, docs=r.officeReview?.docs||{};
   const sec=(t,inner)=>`<div class="reg-sec"><h4>${t}</h4>${inner}</div>`;
-  const docLine=(lbl,url,got)=>kvHTML(lbl, url || (got?'Received by the Research Office':r.docFolder?'See the shared folder':r.docMethod==='paper'?'With the Word / paper form':r.docMethod==='email'?'To be emailed to the Research Office':'Not provided'));
+  const docLine=(lbl,url,got)=>kvHTML(lbl, url || (got?'Received by the Research Office':r.docFolder?'See the shared folder':r.docMethod==='paper'?'With the Word / paper form':r.docMethod==='pc'?'Emailed to People and Culture (Ed Harriott)':r.docMethod==='email'?'To be emailed to the Research Office':'Not provided'));
   return `
     <div class="flex items-center gap-8" style="flex-wrap:wrap"><span class="badge ${st.b}">${esc(st.l)}</span><span class="text-xs text-muted">Ref <code>${esc(r.id)}</code> · submitted ${esc(fmtDate(r.submittedAt))}</span>
       <div class="spacer"></div>${isAdminUser()?`<button class="btn btn-sm" data-ra="adminEdit">${icon('i-edit')}Correct answers</button>`:''}<button class="btn btn-sm btn-primary" data-ra="word">${icon('i-download')}Download Word file</button><button class="btn btn-sm" data-ra="mail-applicant">${icon('i-mail')}Email applicant</button></div>
@@ -6614,7 +6619,7 @@ function regDetailHTML(r){
     <div id="reg-action">${regActionHTML(r)}</div>
     ${sec('Section 1 · Registration type',`<div class="kv">${kvHTML('Master of Research discipline',r.discipline)}${kvHTML('Supervision level sought',r.level)}${kvHTML('Preferred campus / location',regCampusText(r),'wide')}</div>`)}
     ${sec('Section 2 · Personal details',`<div class="kv">${kvHTML('Name',regName(r))}${kvHTML('Australian citizen / PR',r.citizen)}${kvHTML('Phone',r.phone)}${kvHTML('Email',r.email)}${kvHTML('Residential address',r.address,'wide')}</div>`)}
-    ${sec('Section 3 · Academic & professional profile',`<div class="kv">${kvHTML('Current position title',r.position)}${kvHTML('Employing institution',r.institution)}${kvHTML('Institution address',r.institutionAddress,'wide')}${kvHTML('PhD / doctoral qualification',r.phd,'wide')}${kvHTML('Research areas & specialisations',r.researchAreas,'wide')}${kvHTML('ORCID / Google Scholar',r.profileLink,'wide')}${kvHTML('HDR students supervised to completion',r.hdrCompleted)}${kvHTML('Current HDR students supervising',r.hdrCurrent)}${kvHTML('Supervision mode',r.mode)}</div>`)}
+    ${sec('Section 3 · Academic & professional profile',`<div class="kv">${kvHTML('Current position title',r.position)}${kvHTML('Employing institution',r.institution)}${kvHTML('Institution address',r.institutionAddress,'wide')}${kvHTML('PhD / doctoral qualification',r.phd,'wide')}${kvHTML('Research areas & specialisations',r.researchAreas,'wide')}${profileRows(r).map(([l,v])=>kvHTML(l,profUrl(PROFILE_FIELDS.find(f=>f[1]===l)?.[0]||'profileLink',v)||v,'wide')).join('')}${kvHTML('HDR students supervised to completion',r.hdrCompleted)}${kvHTML('Current HDR students supervising',r.hdrCurrent)}${kvHTML('Supervision mode',r.mode)}</div>`)}
     ${sec('Supporting documents',`<div class="kv">${kvHTML('How provided',docMethodText(r),'wide')}${r.docFolder?kvHTML('Shared folder',r.docFolder,'wide'):''}${docLine('CV',r.docCv,docs.cv)}${docLine('PhD certificate',r.docPhd,docs.phd)}${docLine('Transcripts',r.docTranscripts,docs.tr)}${r.docOther?kvHTML('Other documents',r.docOther):''}</div>`)}
     ${sec('Section 5 · Supervisor declaration', r.source==='paper'
       ? `<div class="text-sm">${r.declarations===true?`${icon('i-check','ic-sm')} All ${DECLARATIONS.length} statements ticked on the Word / paper form, including the Conflict of Interest Declaration.`:`<span class="c-amber">The declarations were not recorded as ticked on the Word / paper form — check the original.</span>`}</div><div class="kv mt-8">${okSig(r.signatureImg)?sigKV('Signature',r.signatureImg):kvHTML('Signature','Signed on the Word / paper form')}${kvHTML('Print full name',r.signature)}${kvHTML('Date',dmy(r.signedOn))}</div>`
@@ -6658,7 +6663,7 @@ function assignCtlHTML(r){
 }
 /* ── Admin: correct the applicant's answers on their behalf ── */
 const FIELD_LABELS={discipline:'Discipline',level:'Supervision level sought',title:'Title',firstName:'First name',lastName:'Last name',phone:'Phone',email:'Email',address:'Residential address',
-  position:'Current position',institution:'Employing institution',institutionAddress:'Institution address',phd:'PhD / doctoral qualification',researchAreas:'Research areas',profileLink:'ORCID / Google Scholar',
+  position:'Current position',institution:'Employing institution',institutionAddress:'Institution address',phd:'PhD / doctoral qualification',researchAreas:'Research areas',profileOrcid:'ORCID iD',profileScholar:'Google Scholar profile',profileScopus:'Scopus author profile',profileLink:'Other research profile',
   hdrCompleted:'HDR students supervised to completion',hdrCurrent:'Current HDR students',mode:'Supervision mode',docFolder:'Shared folder link',docCv:'CV link',docPhd:'PhD certificate link',docTranscripts:'Transcripts link',docOther:'Other documents link',
   citizen:'Australian citizen / PR',docMethod:'How documents are provided',campusIds:'Preferred campus'};
 const EDIT_SELECTS={level:'level',title:'title',mode:'mode'};
@@ -6677,7 +6682,8 @@ function openAdminEdit(r){
     <div class="alert alert-info" style="margin-top:8px">You are correcting <strong>${esc(regName(r))}</strong>'s answers on their behalf. Every change is recorded in the form's history (and the Word file). The applicant's signature and declarations are not changed.</div>
     <div class="ae-grid">${keys.map(fld).join('')}
       <div class="form-group"><label>${esc(FIELD_LABELS.citizen)}</label><select data-ae="citizen">${optsHTML(['Yes','No'],r.citizen||'')}</select></div>
-      <div class="form-group"><label>${esc(FIELD_LABELS.docMethod)}</label><select data-ae="docMethod"><option value="links" ${!['email','paper'].includes(r.docMethod)?'selected':''}>Shared links</option><option value="email" ${r.docMethod==='email'?'selected':''}>Emailed to the Research Office</option><option value="paper" ${r.docMethod==='paper'?'selected':''}>Sent with the Word / paper form</option></select></div>
+      <div class="form-group"><label>${esc(FIELD_LABELS.docMethod)}</label><select data-ae="docMethod"><option value="pc" ${r.docMethod==='pc'?'selected':''}>Certificates emailed to People and Culture</option><option value="links" ${!['email','paper','pc'].includes(r.docMethod)?'selected':''}>Shared links</option><option value="email" ${r.docMethod==='email'?'selected':''}>Emailed to the Research Office</option><option value="paper" ${r.docMethod==='paper'?'selected':''}>Sent with the Word / paper form</option></select></div>
+      ${r.docPhd||r.docTranscripts||r.docFolder?`<label class="check-row wide" style="grid-column:1/-1"><input type="checkbox" id="ae-clear-certs"/> <span>Remove the stored links to the ${[r.docPhd&&'PhD certificate',r.docTranscripts&&'transcripts',r.docFolder&&'documents folder'].filter(Boolean).join(', ')} (they hold personal information; the certificates go to People and Culture)</span></label>`:''}
       <div class="form-group wide"><label>${esc(FIELD_LABELS.campusIds)} <span class="req">*</span></label><div class="sem-box"><div class="sem-list" style="border:none;margin:0;padding:0">${CAMPUSES.map(c=>`<label class="check-row"><input type="checkbox" data-ae-campus="${c.id}" ${(r.campusIds||[]).includes(c.id)?'checked':''}/> <span>${esc(campusLabel(c))}</span></label>`).join('')}</div></div></div>
     </div>
     <div class="form-group"><label>Reason for the correction <span class="opt">(recorded in the history)</span></label><input type="text" id="ae-reason" maxlength="200" placeholder="e.g. Applicant emailed a new phone number"/></div>
@@ -6697,6 +6703,7 @@ function openAdminEdit(r){
     if(!ids.length && !(r.campusNames||[]).length){ toast('Choose at least one preferred campus','error'); return; }
     if(ids.length && ids.slice().sort().join()!==(r.campusIds||[]).slice().sort().join()){ patch.campusIds=ids; patch.campusNames=ids.map(id=>campusLabel(CAMPUSES.find(c=>c.id===id))); changed.push(FIELD_LABELS.campusIds); }
     if(patch.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(patch.email)){ toast('Enter a valid email address','error'); return; }
+    if(el('ae-clear-certs')?.checked){ ['docPhd','docTranscripts','docFolder'].forEach(k=>{ if(r[k]){ patch[k]=''; changed.push(k==='docFolder'?'Documents folder link removed':k==='docPhd'?'PhD certificate link removed':'Transcripts link removed'); } }); }
     for(const k of ['docFolder','docCv','docPhd','docTranscripts','docOther','profileLink']) if(patch[k] && k!=='profileLink' && !safeUrl(patch[k])){ toast(`${FIELD_LABELS[k]} must start with https://`,'error'); return; }
     if(!changed.length){ toast('Nothing was changed','info'); return; }
     const reason=el('ae-reason').value.trim();
@@ -6709,7 +6716,7 @@ function openAdminEdit(r){
         const nr={...r,...patch}, pp={};
         if(patch.title!==undefined||patch.firstName!==undefined||patch.lastName!==undefined){ pp.title=nr.title||''; pp.firstName=nr.firstName; pp.lastName=nr.lastName; pp.name=regName(nr); }
         if(patch.email!==undefined){ pp.email=nr.email; pp.emailLower=lc(nr.email); }
-        ['phone','institution','position','researchAreas','profileLink','mode','hdrCompleted','hdrCurrent','docCv','docFolder'].forEach(k=>{ if(patch[k]!==undefined) pp[k]=patch[k]; });
+        ['phone','institution','position','researchAreas','profileOrcid','profileScholar','profileScopus','profileLink','mode','hdrCompleted','hdrCurrent','docCv','docFolder'].forEach(k=>{ if(patch[k]!==undefined) pp[k]=patch[k]; });
         if(patch.discipline!==undefined) pp.disciplines=regDisciplines(nr.discipline);
         if(patch.level!==undefined){ pp.level=nr.level; pp.supervisorType=LEVEL_TYPE[nr.level]||'both'; }
         if(patch.campusIds){ pp.campusIds=patch.campusIds; pp.campusNames=patch.campusNames; }
@@ -6741,7 +6748,7 @@ const paperBlanks=f=>PAPER_REQ.filter(k=>!String(f[k]||'').trim()).map(k=>FIELD_
 const normMode=t=>{ const s=lc(t); if(!s) return ''; if(s.includes('hybrid')) return REG_OPTS.mode[2]; if(/remote|online/.test(s)) return REG_OPTS.mode[1]; if(/site|campus|person/.test(s)) return REG_OPTS.mode[0]; return String(t).trim().slice(0,60); };
 const normTitle=t=>{ const s=lc(t).replace(/\./g,''); if(!s) return ''; if(/^(a\/?prof|assoc(iate)? ?prof(essor)?)$/.test(s)) return 'Assoc Prof'; if(/^prof(essor)?$/.test(s)) return 'Prof'; if(s==='dr'||s==='doctor') return 'Dr.'; if(s==='mr') return 'Mr'; if(s==='ms') return 'Ms'; return String(t).trim().slice(0,20); };
 const normYesNo=t=>{ const s=lc(t); return /^(y|yes|true|1|citizen|pr|permanent)/.test(s)?'Yes':/^(n|no|false|0)/.test(s)?'No':''; };
-const normDocMethod=(t,hasLinks)=>{ const s=lc(t); if(/link|drive|onedrive|dropbox|share/.test(s)) return 'links'; if(/e-?mail/.test(s)) return 'email'; if(s) return 'paper'; return hasLinks?'links':'paper'; };
+const normDocMethod=(t,hasLinks)=>{ const s=lc(t); if(/people|culture|harriott|p ?& ?c\b|\bhr\b/.test(s)) return 'pc'; if(/link|drive|onedrive|dropbox|share/.test(s)) return 'links'; if(/e-?mail/.test(s)) return 'email'; if(s) return 'paper'; return hasLinks?'links':'paper'; };
 /* "12/03/2025", "2025-03-12", "12 March 2025", Excel serial numbers → YYYY-MM-DD (day first, as in Australia). */
 function parseDateISO(t){
   const s=String(t||'').trim(); if(!s) return '';
@@ -6866,19 +6873,20 @@ function openPaperReg(prefill){
       ${ta('institutionAddress','Institution address')}
       ${inp('phd','PhD / doctoral qualification (degree, institution, year)',{wide:1})}
       ${ta('researchAreas','Research areas & specialisations')}
-      ${inp('profileLink','ORCID iD / Google Scholar link',{wide:1,ph:'https://orcid.org/…'})}
+      ${inp('profileOrcid','ORCID iD',{ph:'https://orcid.org/…'})}${inp('profileScholar','Google Scholar profile',{ph:'https://scholar.google.com/…'})}
+      ${inp('profileScopus','Scopus author profile',{ph:'https://www.scopus.com/…'})}${inp('profileLink','Other research profile',{ph:'https://…'})}
       <div class="form-group"><label>HDR students supervised to completion</label>${hdrInputHTML('data-pr="hdrCompleted"', v.hdrCompleted)}</div>
       <div class="form-group"><label>Current HDR students supervising</label>${hdrInputHTML('data-pr="hdrCurrent"', v.hdrCurrent)}</div>
       ${sel('mode','Supervision mode',REG_OPTS.mode)}
       ${h('Supporting documents')}
       <div class="form-group wide"><label>How were the documents provided?</label><select data-pr="docMethod" id="pr-docmethod">
+        <option value="pc" ${v.docMethod==='pc'?'selected':''}>Certificates emailed to People and Culture (Ed Harriott)</option>
         <option value="paper" ${(v.docMethod||'paper')==='paper'?'selected':''}>Sent with the Word form (kept by the Research Office)</option>
-        <option value="links" ${v.docMethod==='links'?'selected':''}>Shared links (Google Drive / OneDrive …)</option>
+        <option value="links" ${v.docMethod==='links'?'selected':''}>CV shared as a link</option>
         <option value="email" ${v.docMethod==='email'?'selected':''}>Still to be emailed to the Research Office</option></select></div>
       <div class="wide ${v.docMethod==='links'?'':'hidden'}" id="pr-doc-links" style="grid-column:1/-1"><div class="ae-grid" style="margin-top:0">
-        ${inp('docFolder','Shared folder link',{type:'url',ph:'https://…'})}${inp('docCv','CV link',{type:'url',ph:'https://…'})}
-        ${inp('docPhd','PhD certificate link',{type:'url',ph:'https://…'})}${inp('docTranscripts','Transcripts link',{type:'url',ph:'https://…'})}
-        ${inp('docOther','Other documents link',{type:'url',ph:'https://…',wide:1})}</div></div>
+        ${inp('docCv','CV link',{type:'url',ph:'https://…'})}${inp('docOther','Other documents link',{type:'url',ph:'https://…'})}
+        <p class="hint wide" style="grid-column:1/-1;margin:0">Do not store links to PhD certificates or transcripts: they go to People and Culture.</p></div></div>
       ${h('5 · Declaration &amp; signature (from the Word form)')}
       <label class="check-row wide" style="grid-column:1/-1"><input type="checkbox" id="pr-decl" checked/> <span>The applicant ticked <strong>every declaration</strong> on the Word form, including the Conflict of Interest Declaration</span></label>
       ${inp('signature','Print full name (as signed)',{ph:'Defaults to the applicant\'s name'})}
@@ -6909,7 +6917,8 @@ async function savePaperReg(another){
   f.citizen=q('citizen'); f.docMethod=q('docMethod')||'paper';
   f.campusIds=[...body.querySelectorAll('[data-pr-campus]:checked')].map(c=>c.dataset.prCampus);
   f.campusNames=f.campusIds.map(id=>campusLabel(CAMPUSES.find(c=>c.id===id)));
-  if(f.docMethod!=='links') ['docFolder','docCv','docPhd','docTranscripts','docOther'].forEach(k=>f[k]='');
+  if(f.docMethod!=='links') ['docCv','docOther'].forEach(k=>f[k]='');
+  f.docFolder=''; f.docPhd=''; f.docTranscripts='';
   const bad=(m,k)=>{ toast(m,'error'); const e=k&&body.querySelector(`[data-pr="${k}"]`); if(e){ e.focus(); e.scrollIntoView({block:'center',behavior:'smooth'}); } };
   if(!f.firstName) return bad('First name is required','firstName');
   if(!f.lastName) return bad('Last name is required','lastName');
@@ -6946,11 +6955,11 @@ async function savePaperReg(another){
 }
 
 /* ── Import several from a CSV ── */
-const PAPER_CSV_COLS=['Title','First Name','Last Name','Email','Phone','Australian Citizen / PR','Residential Address','Discipline','Supervision Level','Campus','Position','Institution','Institution Address','PhD / Doctoral Qualification','Research Areas','ORCID / Google Scholar','HDR Completed','HDR Current','Supervision Mode','Documents Provided','Shared Folder Link','CV Link','PhD Certificate Link','Transcripts Link','Other Documents Link','Signed Name','Date on Form','Word File Link','Notes'];
+const PAPER_CSV_COLS=['Title','First Name','Last Name','Email','Phone','Australian Citizen / PR','Residential Address','Discipline','Supervision Level','Campus','Position','Institution','Institution Address','PhD / Doctoral Qualification','Research Areas','ORCID iD','Google Scholar','Scopus','Other Research Profile','HDR Completed','HDR Current','Supervision Mode','Documents Provided','CV Link','Other Documents Link','Signed Name','Date on Form','Word File Link','Notes'];
 function paperTemplate(){
   downloadCSV([PAPER_CSV_COLS.map(csvCell),
-    ['Dr.','Jane','Citizen','jane.citizen@example.edu.au','+61 400 000 000','Yes','1 Example St, Sydney NSW 2000','IT; Accounting','Both','Sydney Campus; Canberra Campus','Senior Lecturer','Example University','2 Uni Rd, Sydney NSW 2000','PhD Computer Science, Example University, 2015','Cyber security; machine learning','https://orcid.org/0000-0002-1825-0097','4','2','Hybrid','With the Word form','','','','','','Jane Citizen','03/11/2026','https://example.sharepoint.com/…/Jane_Citizen.docx','Emailed to the Research Office'].map(csvCell),
-    ['Prof','Sam','Lee','sam.lee@example.edu.au','','No','','Business','Principal','Sydney Campus','Professor','Example University','','','Accounting; corporate governance','','7','0','Remote','Links','https://drive.google.com/drive/folders/EXAMPLE','','','','','Sam Lee','2026-10-28','',''].map(csvCell)],
+    ['Dr.','Jane','Citizen','jane.citizen@example.edu.au','+61 400 000 000','Yes','1 Example St, Sydney NSW 2000','IT; Accounting','Both','Sydney Campus; Canberra Campus','Senior Lecturer','Example University','2 Uni Rd, Sydney NSW 2000','PhD Computer Science, Example University, 2015','Cyber security; machine learning','https://orcid.org/0000-0002-1825-0097','https://scholar.google.com/citations?user=EXAMPLE','','','4','2','Hybrid','Emailed to People and Culture','','','Jane Citizen','03/11/2026','https://example.sharepoint.com/…/Jane_Citizen.docx','Emailed to the Research Office'].map(csvCell),
+    ['Prof','Sam','Lee','sam.lee@example.edu.au','','No','','Business','Principal','Sydney Campus','Professor','Example University','','','Accounting; corporate governance','','','https://www.scopus.com/authid/detail.uri?authorId=EXAMPLE','','7','0','Remote','Links','https://drive.google.com/file/d/EXAMPLE-CV','','Sam Lee','2026-10-28','',''].map(csvCell)],
     'word-form-registrations-template.csv');
 }
 let PAPER_ROWS=null;
@@ -6962,7 +6971,7 @@ function paperRowFromCSV(r){
   const full=g('Name','Full Name','Applicant','Applicant Name');
   if(!first && !last && full){ const parts=full.split(/\s+/); if(parts.length>1 && /^(dr|prof|professor|assoc|a\/prof|mr|mrs|ms|miss)\.?$/i.test(parts[0])) title=title||normTitle(parts.shift()); last=parts.pop()||''; first=parts.join(' '); }
   const cm=matchCampuses(g('Campus','Campuses','Preferred Campus','Preferred Campus / Location','Location'));
-  const links={docFolder:g('Shared Folder Link','Documents Folder','Folder Link','Shared Folder'),docCv:g('CV Link','CV'),docPhd:g('PhD Certificate Link','PhD Certificate'),docTranscripts:g('Transcripts Link','Transcripts','Academic Transcripts'),docOther:g('Other Documents Link','Other Documents')};
+  const links={docCv:g('CV Link','CV'),docOther:g('Other Documents Link','Other Documents')};
   const warn=[];
   Object.keys(links).forEach(k=>{ if(links[k] && !safeUrl(links[k])){ warn.push(`${FIELD_LABELS[k]} is not a link — left out`); links[k]=''; } });
   const hasLinks=Object.values(links).some(Boolean);
@@ -6971,7 +6980,8 @@ function paperRowFromCSV(r){
     discipline:discText(normDiscList(g('Discipline','Disciplines','Master of Research Discipline','School'))), level:normLevel(g('Supervision Level','Supervision Level Sought','Level','Role')),
     campusIds:cm.ids, campusNames:cm.names, position:g('Position','Current Position','Position Title','Current Position Title'), institution:g('Institution','Employing Institution','University','Organisation','Organization'),
     institutionAddress:g('Institution Address'), phd:g('PhD / Doctoral Qualification','PhD','PhD Details','Doctoral Qualification','Qualification'), researchAreas:g('Research Areas','Research Areas & Specialisations','Research Areas and Specialisations','Expertise','Specialisations'),
-    profileLink:g('ORCID / Google Scholar','ORCID','Google Scholar','ORCID iD','Profile Link','Research Profile'),
+    profileOrcid:g('ORCID iD','ORCID'), profileScholar:g('Google Scholar','Google Scholar Profile','Scholar'), profileScopus:g('Scopus','Scopus Profile','Scopus Author Profile','Scopus ID'),
+    profileLink:g('Other Research Profile','Research Profile','Profile Link','ORCID / Google Scholar'),
     hdrCompleted:hdrKeep(g('HDR Completed','HDR Students Supervised to Completion','HDR Completions','Completed HDR'),REG_OPTS.hdrCompleted), hdrCurrent:hdrKeep(g('HDR Current','Current HDR Students','Current HDR','HDR Students Currently Supervising'),REG_OPTS.hdrCurrent),
     mode:normMode(g('Supervision Mode','Mode')), docMethod:normDocMethod(g('Documents Provided','Documents','How Documents Provided','Document Method'),hasLinks), ...links,
     signature:g('Signed Name','Print Full Name','Signature','Signed By')};
@@ -7083,8 +7093,8 @@ function regActionHTML(r){
     const guess = regSchool(r);
     const docs=r.officeReview?.docs||{};
     h=box('Research Office · check and forward',`
-      <p class="text-sm text-muted">Confirm the supporting documents, then forward the form. It goes to the <strong>Head of School</strong> only if endorsement is required for that school; otherwise straight to the <strong>Associate Dean Research / RSC</strong>.${r.docMethod==='email'?' <strong>The applicant chose to email the documents</strong> — check your inbox for the reference <code>'+esc(r.id)+'</code>.':' Open each link to check it works without signing in.'} Your comments under <strong>Reviewer assessment</strong> above are saved when you forward, and go to the Associate Dean Research with the form.</p>
-      ${[['cv','CV received'],['phd','PhD certificate received'],['tr','Transcripts received']].map(([k,l])=>`<label class="check-row"><input type="checkbox" id="ra-doc-${k}" ${docs[k]?'checked':''}/> <span>${l}</span></label>`).join('')}
+      <p class="text-sm text-muted">Confirm the supporting documents, then forward the form. It goes to the <strong>Head of School</strong> only if endorsement is required for that school; otherwise straight to the <strong>Associate Dean Research / RSC</strong>.${r.docMethod==='pc'?' <strong>The PhD certificate and transcripts go to '+esc(PC_CONTACT.name)+' (People and Culture)</strong>, not to the Research Office — check with People and Culture that they have arrived (reference <code>'+esc(r.id)+'</code>).':r.docMethod==='email'?' <strong>The applicant chose to email the documents</strong> — check your inbox for the reference <code>'+esc(r.id)+'</code>.':' Open each link to check it works without signing in.'} Your comments under <strong>Reviewer assessment</strong> above are saved when you forward, and go to the Associate Dean Research with the form.</p>
+      ${[['cv','CV received'],['phd',r.docMethod==='pc'?'PhD certificate received by People and Culture':'PhD certificate received'],['tr',r.docMethod==='pc'?'Transcripts received by People and Culture':'Transcripts received']].map(([k,l])=>`<label class="check-row"><input type="checkbox" id="ra-doc-${k}" ${docs[k]?'checked':''}/> <span>${l}</span></label>`).join('')}
       <div class="g2 mt-8"><div class="form-group"><label>Forwarding School / Division <span class="req">*</span></label><select id="ra-school"><option value="">— Select —</option>${optsHTML(REG_OPTS.school,guess)}</select></div></div>
       <div class="form-group"><label>Note <span class="opt">(required to return or close — a return note is shown to the applicant)</span></label><textarea id="ra-note" rows="3" maxlength="600" placeholder="e.g. Your transcripts link asks for sign-in — please set it to 'Anyone with the link'."></textarea></div>
       <div class="form-actions"><button class="btn btn-primary" data-ra="forward" id="ra-forward-btn">${icon('i-arrow')}${hosRequired(guess)?'Forward to the Head of School':'Forward to the Associate Dean Research'}</button><button class="btn" data-ra="returnApplicant">${icon('i-back')}Return to applicant</button><button class="btn btn-danger" data-ra="close">Close without progressing</button></div>`);
@@ -7684,7 +7694,7 @@ function buildRegDocx(r){
     return {xml};
   };
   const tick=on=>on?'☑':'☐';
-  const docLine=(url,got)=> url || (got ? 'Received by the Research Office' : r.docFolder ? 'See the shared folder' : r.docMethod==='paper' ? 'With the Word / paper form' : r.docMethod==='email' ? 'To be emailed to the Research Office' : 'Not provided');
+  const docLine=(url,got)=> url || (got ? 'Received by the Research Office' : r.docFolder ? 'See the shared folder' : r.docMethod==='paper' ? 'With the Word / paper form' : r.docMethod==='pc' ? 'Emailed to People and Culture (Ed Harriott)' : r.docMethod==='email' ? 'To be emailed to the Research Office' : 'Not provided');
   const policies=[...document.querySelectorAll('#page-register .policy-list li')].map(li=>li.textContent.trim()).filter(Boolean);
   const acct=uid=>{ const n=uid && personName(uid); return n && n!=='you' ? n : (uid===PROFILE?.uid ? (PROFILE.name||PROFILE.email) : ''); };
   const eAcct=acct(e.uid), dAcct=acct(d.uid);
@@ -7695,7 +7705,7 @@ function buildRegDocx(r){
   body+=wP(wRun(`Reference ${r.id}  ·  Submitted ${fmtDate(r.submittedAt)}  ·  Status: ${st.l}`,{color:'555555',sz:18}),{align:'center',after:160});
   body+=wTable([{head:'SECTION 1: Registration Type'},['Master of Research Discipline',r.discipline],['Supervision Level Sought',r.level],['Preferred Campus / Location',regCampusText(r)]]);
   body+=wTable([{head:'SECTION 2: Personal Details'},['Title',r.title],['First Name',r.firstName],['Last Name',r.lastName],['Australian Citizen / PR?',r.citizen],['Phone Number',r.phone],['Email Address',r.email],['Residential Address',r.address]]);
-  body+=wTable([{head:'SECTION 3: Academic & Professional Profile'},['Current Position Title',r.position],['Employing Institution',r.institution],['Institution Address',r.institutionAddress],['PhD / Doctoral Qualification Details',r.phd],['Research Areas & Specializations',r.researchAreas],['ORCID iD / Google Scholar Profile',r.profileLink],['HDR Students Supervised to Completion',r.hdrCompleted],['Current HDR Students Supervising',r.hdrCurrent],{full:wP(wRun('Note: Capstone project supervision is not considered HDR supervision.',{i:1,color:'555555',sz:18}))},['Supervision Mode',r.mode]]);
+  body+=wTable([{head:'SECTION 3: Academic & Professional Profile'},['Current Position Title',r.position],['Employing Institution',r.institution],['Institution Address',r.institutionAddress],['PhD / Doctoral Qualification Details',r.phd],['Research Areas & Specializations',r.researchAreas],...profileRows(r),['HDR Students Supervised to Completion',r.hdrCompleted],['Current HDR Students Supervising',r.hdrCurrent],{full:wP(wRun('Note: Capstone project supervision is not considered HDR supervision.',{i:1,color:'555555',sz:18}))},['Supervision Mode',r.mode]]);
   body+=wTable([{head:'Supporting Documents'},['How provided',docMethodText(r)],...(r.docFolder?[['Shared folder',r.docFolder]]:[]),['CV',docLine(r.docCv,docs.cv)],['PhD certificate',docLine(r.docPhd,docs.phd)],['Transcripts',docLine(r.docTranscripts,docs.tr)],...(r.docOther?[['Other documents',r.docOther]]:[])]);
   body+=wTable([{head:'SECTION 4: Relevant Policies'},{full:wP(wRun('As a supervisor at CIHE Australia, you are required to read and comply with the following:'))+policies.map(t=>wP(wRun('•  '+t),{before:10,after:10})).join('')}]);
   body+=wTable([{head:'SECTION 5: Supervisor Declaration'},
@@ -7805,7 +7815,7 @@ function printRegPdf(r){
   const val=v=>esc(v||'—');
   const sec=(t,rows)=>`<table><tr><td colspan="2" class="h">${esc(t)}</td></tr>${rows.map(x=>x.full!=null?`<tr><td colspan="2">${x.full}</td></tr>`:`<tr><th>${esc(x[0])}</th><td>${x[1]&&x[1].html!=null?x[1].html:val(x[1])}</td></tr>`).join('')}</table>`;
   const sigCell=(img,name,dateTxt,note,paperSig)=>({html:`${okSig(img)?`<img class="sig" alt="Signature" src="${esc(okSig(img))}"/>`:''}<div class="s">${name?`${okSig(img)?'Signed':paperSig?'Signed on the Word / paper form':'Signed electronically (typed name)'}: ${esc(name)}${dateTxt?' · '+esc(dateTxt):''}`:'Not yet signed'}</div>${note?`<div class="s">${esc(note)}</div>`:''}`});
-  const docLine=(url,got)=> url || (got ? 'Received by the Research Office' : r.docFolder ? 'See the shared folder' : r.docMethod==='paper' ? 'With the Word / paper form' : r.docMethod==='email' ? 'To be emailed to the Research Office' : 'Not provided');
+  const docLine=(url,got)=> url || (got ? 'Received by the Research Office' : r.docFolder ? 'See the shared folder' : r.docMethod==='paper' ? 'With the Word / paper form' : r.docMethod==='pc' ? 'Emailed to People and Culture (Ed Harriott)' : r.docMethod==='email' ? 'To be emailed to the Research Office' : 'Not provided');
   const policies=[...document.querySelectorAll('#page-register .policy-list li')].map(li=>li.textContent.trim()).filter(Boolean);
   const acct=uid=>{ const n=uid && personName(uid); return n && n!=='you' ? n : (uid===PROFILE?.uid ? (PROFILE.name||PROFILE.email) : ''); };
   const eAcct=acct(e.uid), dAcct=acct(d.uid);
@@ -7813,7 +7823,7 @@ function printRegPdf(r){
   let b='';
   b+=sec('SECTION 1: Registration Type',[['Master of Research Discipline',r.discipline],['Supervision Level Sought',r.level],['Preferred Campus / Location',regCampusText(r)]]);
   b+=sec('SECTION 2: Personal Details',[['Title',r.title],['First Name',r.firstName],['Last Name',r.lastName],['Australian Citizen / PR?',r.citizen],['Phone Number',r.phone],['Email Address',r.email],['Residential Address',r.address]]);
-  b+=sec('SECTION 3: Academic & Professional Profile',[['Current Position Title',r.position],['Employing Institution',r.institution],['Institution Address',r.institutionAddress],['PhD / Doctoral Qualification Details',r.phd],['Research Areas & Specializations',r.researchAreas],['ORCID iD / Google Scholar Profile',r.profileLink],['HDR Students Supervised to Completion',r.hdrCompleted],['Current HDR Students Supervising',r.hdrCurrent],{full:'<div class="s">Note: Capstone project supervision is not considered HDR supervision.</div>'},['Supervision Mode',r.mode]]);
+  b+=sec('SECTION 3: Academic & Professional Profile',[['Current Position Title',r.position],['Employing Institution',r.institution],['Institution Address',r.institutionAddress],['PhD / Doctoral Qualification Details',r.phd],['Research Areas & Specializations',r.researchAreas],...profileRows(r),['HDR Students Supervised to Completion',r.hdrCompleted],['Current HDR Students Supervising',r.hdrCurrent],{full:'<div class="s">Note: Capstone project supervision is not considered HDR supervision.</div>'},['Supervision Mode',r.mode]]);
   b+=sec('Supporting Documents',[['How provided',docMethodText(r)],...(r.docFolder?[['Shared folder',r.docFolder]]:[]),['CV',docLine(r.docCv,docs.cv)],['PhD certificate',docLine(r.docPhd,docs.phd)],['Transcripts',docLine(r.docTranscripts,docs.tr)],...(r.docOther?[['Other documents',r.docOther]]:[])]);
   b+=sec('SECTION 4: Relevant Policies',[{full:'<div>As a supervisor at CIHE Australia, you are required to read and comply with the following:</div>'+lines(policies.map(t=>'•  '+t))}]);
   b+=sec('SECTION 5: Supervisor Declaration',[
@@ -8905,7 +8915,7 @@ async function addRegToPool(r, decision, reviews){
     title:r.title||'', firstName:r.firstName||'', lastName:r.lastName||'', name:regName(r), email:r.email||'', emailLower:lc(r.email), phone:r.phone||'',
     disciplines:regDisciplines(r.discipline), level:r.level||'', supervisorType:type, review:poolReview(rv),
     campusIds:r.campusIds||[], campusNames:r.campusNames||[], institution:r.institution||'', position:r.position||'',
-    researchAreas:r.researchAreas||'', profileLink:r.profileLink||'', hdrCompleted:r.hdrCompleted||'', hdrCurrent:r.hdrCurrent||'', mode:r.mode||'',
+    researchAreas:r.researchAreas||'', profileOrcid:r.profileOrcid||'', profileScholar:r.profileScholar||'', profileScopus:r.profileScopus||'', profileLink:r.profileLink||'', hdrCompleted:r.hdrCompleted||'', hdrCurrent:r.hdrCurrent||'', mode:r.mode||'',
     docCv:r.docCv||'', docFolder:r.docFolder||'',
     outcome:decision?.outcome||r.decision?.outcome||'', conditions:decision?.comments||r.decision?.comments||'',
     affiliation:'external', source:'registration', registrationId:id, active:true, selected:[], invited:[], addedAt:serverTimestamp(), addedBy:ME.uid
@@ -9145,7 +9155,7 @@ function renderPoolRows(){
     more.push(ib('view','i-eye',`All details for ${nm}`));
     return `<tr class="${st==='selected'?'row-sel':st==='invited'?'row-inv':''}" style="${p.active===false?'opacity:.55':''}">
       <td><input type="checkbox" data-pool-check="${p.id}" ${POOL_CHECK.has(p.id)?'checked':''} style="width:auto"/></td>
-      <td class="pool-who"><div class="pool-name-row"><button type="button" class="pool-name" data-pool-act="view" data-id="${p.id}" title="All details for ${esc(poolName(p))}">${esc(poolName(p))}</button>${affBadge(poolAff(p))}${p.active===false?'<span class="badge badge-gray">Inactive</span>':''}</div>${p.position||p.institution?`<div class="pool-sub">${esc([p.position,p.institution].filter(Boolean).join(' · '))}</div>`:''}<div class="pool-mail">${p.email?esc(p.email):'<span class="c-amber">No email</span>'}</div>${hdrChipsHTML(p)}${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=safeUrl(p.profileLink); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr?`<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}Profile</a>`:''}</div>`:''; })()}
+      <td class="pool-who"><div class="pool-name-row"><button type="button" class="pool-name" data-pool-act="view" data-id="${p.id}" title="All details for ${esc(poolName(p))}">${esc(poolName(p))}</button>${affBadge(poolAff(p))}${p.active===false?'<span class="badge badge-gray">Inactive</span>':''}</div>${p.position||p.institution?`<div class="pool-sub">${esc([p.position,p.institution].filter(Boolean).join(' · '))}</div>`:''}<div class="pool-mail">${p.email?esc(p.email):'<span class="c-amber">No email</span>'}</div>${hdrChipsHTML(p)}${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=profileLinksHTML(p); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr}</div>`:''; })()}
         <div class="pool-meta">${esc(srcLbl[p.source]||p.source||'Source not recorded')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${slPoolChipsHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
       <td class="pool-disc"><div class="pool-discs">${disc}</div>${semDisc}<div class="text-xs text-muted" style="margin-top:5px">Applied as ${esc(LEVEL_SHORT[p.level]||p.level||'—')}</div>${poolRecHTML(p)}<div class="pool-camp" title="Campus">${icon('i-building')}<span>${(p.campusNames||[]).length?esc(p.campusNames.join(', ')):'No campus given'}</span></div></td>
       <td>${stCell}</td>
@@ -9303,7 +9313,7 @@ async function invitePoolInner(list, admin){
    the table can show who was asked and when. */
 const POOL_MISSING=[
   {k:'cv',       short:'CV',                     ask:'An up-to-date CV',                                                                                       test:p=>!poolCv(p) && !p.docFolder},
-  {k:'profile',  short:'ORCID / Scholar link',   ask:'Your ORCID iD or Google Scholar profile link',                                                           test:p=>!String(p.profileLink||'').trim()},
+  {k:'profile',  short:'Research profile',       ask:'Links to your research profiles: ORCID iD, Google Scholar and/or Scopus',                                 test:p=>!researchProfiles(p).length},
   {k:'disc',     short:'Discipline',             ask:'The Master of Research discipline(s) you can supervise: Business, Accounting, Information Technology and/or Early Childhood Education', test:p=>!(p.disciplines||[]).length},
   {k:'level',    short:'Supervision level',      ask:'The supervision role you are seeking: principal supervisor, associate (co-)supervisor, or both',         test:p=>!p.level},
   {k:'campus',   short:'Campus',                 ask:'The CIHE Australia campus(es) where you can supervise',                                                  test:p=>!(p.campusIds||[]).length && !(p.campusNames||[]).length},
@@ -9349,11 +9359,11 @@ function poolEmailTemplate(kind, targets){
     else { const sets=ps.map(p=>new Set(poolMissing(p).map(m=>m.k))); items=POOL_MISSING.filter(m=>sets.length && sets.every(st=>st.has(m.k))).map(m=>m.ask); }
     const list = items.length ? items.map(x=>'• '+x).join('\n') : '• [write the information you need here]';
     return { subject:'Additional information needed – supervisor pool, CIHE Australia',
-      body:`${greet}\n\nThank you for being part of the CIHE Australia Master of Research supervisor pool. To complete your record${sem?` and help us plan supervision for ${sem}`:''}, could you please send us the following:\n\n${list}\n\nYou can reply to this email with the details and attach any documents, or share a link that anyone with the link can open.${sign}` };
+      body:`${greet}\n\nThank you for being part of the CIHE Australia Master of Research supervisor pool. To complete your record${sem?` and help us plan supervision for ${sem}`:''}, could you please send us the following:\n\n${list}\n\nYou can reply to this email with the details and attach your CV, or share a link to it that anyone with the link can open. Please do not send links to your PhD certificate or transcripts: if we need them, email a copy to ${PC_CONTACT.name}, ${PC_CONTACT.role}, at ${PC_CONTACT.email}.${sign}` };
   }
   if(kind==='docs'){
     return { subject:'Supporting documents – supervisor pool, CIHE Australia',
-      body:`${greet}\n\nTo keep your record in the CIHE Australia Master of Research supervisor pool up to date, could you please send us copies of:\n\n• Your current CV\n• Your PhD / doctoral certificate\n• Your academic transcripts\n\nYou can attach them to a reply, or share a Google Drive / OneDrive folder whose link is set so that anyone with the link can view and download.${sign}` };
+      body:`${greet}\n\nTo keep your record in the CIHE Australia Master of Research supervisor pool up to date, could you please:\n\n• Send us your current CV — attach it to a reply, or share a link that anyone with the link can view\n• Email a copy of your PhD / doctoral certificate and academic transcripts to ${PC_CONTACT.name}, ${PC_CONTACT.role}, at ${PC_CONTACT.email}. They contain personal information, so please email them rather than sharing links.\n\nIt also helps to send links to your research profiles (ORCID iD, Google Scholar, Scopus).${sign}` };
   }
   if(kind==='avail'){
     const s=sem||'the coming semester';
@@ -9418,7 +9428,7 @@ function openPoolModal(p, editing){
     body.innerHTML=`<div class="kv" style="margin-top:8px">
       ${kvHTML('Affiliation',affLabel(poolAff(p))||'Not set')}${kvHTML('Email',p.email)}${kvHTML('Phone',p.phone)}${kvHTML('Discipline',(p.disciplines||[]).map(discLong).join(', ')||'Not set')}${kvHTML('Supervision level',p.level)}
       ${kvHTML('Preferred campus',(p.campusNames||[]).join(', '))}${kvHTML('Institution',p.institution)}${kvHTML('Position',p.position)}${kvHTML('Sign-in account',acc?(acc.disabled?'Disabled':'Yes'):'Not yet — created when added to a semester')}
-      ${kvHTML('Research areas',p.researchAreas,'wide')}${kvHTML('CV',poolCv(p),'wide')}${p.docFolder?kvHTML('Documents folder',p.docFolder,'wide'):''}${kvHTML('ORCID / Google Scholar',p.profileLink,'wide')}
+      ${kvHTML('Research areas',p.researchAreas,'wide')}${kvHTML('CV',poolCv(p),'wide')}${p.docFolder?kvHTML('Documents folder',p.docFolder,'wide'):''}${researchProfiles(p).length?researchProfiles(p).map(o=>kvHTML(o.l,o.url||o.v,'wide')).join(''):kvHTML('Research profiles','','wide')}
       ${kvHTML('HDR supervised to completion',p.hdrCompleted)}${kvHTML('HDR currently supervising',p.hdrCurrent)}
       ${p.outcome?kvHTML('Registration outcome',p.outcome+(p.conditions?' — '+p.conditions:''),'wide'):''}
       ${['office','adr'].filter(k=>hasRev(p.review?.[k])).map(k=>kvHTML(`${REV_STAGES[k]} — reviewer comments`,`${revSummary(p.review[k])||'—'}${p.review[k].by?' ('+p.review[k].by+')':''}${p.review[k].comment?'\n'+p.review[k].comment:''}`,'wide')).join('')}
@@ -9453,7 +9463,10 @@ function openPoolModal(p, editing){
         <div class="form-group"><label>Research areas</label><input type="text" data-pf="researchAreas" value="${esc(p.researchAreas||'')}"/></div></div>
       <div class="form-group"><label>Affiliation <span class="opt">(Internal = CIHE Australia full-time or sessional staff; External = not affiliated)</span></label><select data-pf="affiliation">${affOptionsHTML(p.affiliation||poolAccount(p)?.affiliation||'')}</select></div>
       <div class="form-group"><label>CV link <span class="opt">(optional — Google Drive, OneDrive, etc.)</span></label><input type="url" data-pf="docCv" placeholder="https://drive.google.com/…" value="${esc(p.docCv||'')}"/>${p.docFolder?`<div class="text-xs text-muted" style="margin-top:4px">Documents folder from their registration: <a href="${esc(safeUrl(p.docFolder)||'#')}" target="_blank" rel="noopener noreferrer">${esc(p.docFolder)}</a></div>`:''}</div>
-      <div class="form-group"><label>ORCID iD / Google Scholar profile link <span class="opt">(optional)</span></label><input type="text" data-pf="profileLink" placeholder="https://orcid.org/0000-0000-0000-0000 or https://scholar.google.com/…" value="${esc(p.profileLink||'')}"/></div>
+      <div class="g2"><div class="form-group"><label>ORCID iD <span class="opt">(optional)</span></label><input type="text" data-pf="profileOrcid" maxlength="300" placeholder="https://orcid.org/0000-0000-0000-0000" value="${esc(p.profileOrcid||'')}"/></div>
+        <div class="form-group"><label>Google Scholar profile <span class="opt">(optional)</span></label><input type="text" data-pf="profileScholar" maxlength="300" placeholder="https://scholar.google.com/…" value="${esc(p.profileScholar||'')}"/></div>
+        <div class="form-group"><label>Scopus author profile <span class="opt">(optional)</span></label><input type="text" data-pf="profileScopus" maxlength="300" placeholder="https://www.scopus.com/…" value="${esc(p.profileScopus||'')}"/></div>
+        <div class="form-group"><label>Other research profile <span class="opt">(optional)</span></label><input type="text" data-pf="profileLink" maxlength="300" placeholder="https://…" value="${esc(p.profileLink||'')}"/></div></div>
       <div class="g2"><div class="form-group"><label>HDR students supervised to completion <span class="opt">(optional)</span></label>${hdrInputHTML('data-pf="hdrCompleted"',p.hdrCompleted||'')}</div>
         <div class="form-group"><label>HDR students currently supervising <span class="opt">(optional)</span></label>${hdrInputHTML('data-pf="hdrCurrent"',p.hdrCurrent||'')}</div></div>
       <div class="form-group"><label>Notes</label><textarea data-pf="notes" rows="2">${esc(p.notes||'')}</textarea></div>
@@ -9475,7 +9488,7 @@ async function poolModalAct(kind,p,isNew,btn){
       return confirmPoolRemove([p]);
     } else if(kind==='save'){
       const f=k=>m.querySelector(`[data-pf="${k}"]`)?.value.trim()||'';
-      const d={title:f('title'),firstName:f('firstName'),lastName:f('lastName'),email:f('email'),phone:f('phone'),level:f('level'),institution:f('institution'),position:f('position'),researchAreas:f('researchAreas'),notes:f('notes'),profileLink:f('profileLink').slice(0,300),hdrCompleted:f('hdrCompleted'),hdrCurrent:f('hdrCurrent'),docCv:f('docCv').slice(0,500),affiliation:f('affiliation')};
+      const d={title:f('title'),firstName:f('firstName'),lastName:f('lastName'),email:f('email'),phone:f('phone'),level:f('level'),institution:f('institution'),position:f('position'),researchAreas:f('researchAreas'),notes:f('notes'),profileOrcid:f('profileOrcid').slice(0,300),profileScholar:f('profileScholar').slice(0,300),profileScopus:f('profileScopus').slice(0,300),profileLink:f('profileLink').slice(0,300),hdrCompleted:f('hdrCompleted'),hdrCurrent:f('hdrCurrent'),docCv:f('docCv').slice(0,500),affiliation:f('affiliation')};
       d.disciplines=readDiscChecks('pf-disc');
       d.campusIds=[...m.querySelectorAll('[data-pf-campus]:checked')].map(c=>c.dataset.pfCampus);
       d.campusNames=d.campusIds.map(id=>campusLabel(CAMPUSES.find(c=>c.id===id)));
@@ -9570,10 +9583,10 @@ function confirmPoolRemove(list){
 
 /* ── Export ── */
 function poolRows(list){
-  const rows=[['Title','First Name','Last Name','Full Name','Email','Phone','Affiliation','Discipline','Supervision Level','Supervisor Type','Preferred Campus','Institution','Position','Research Areas','CV Link','Documents Folder','ORCID / Google Scholar','HDR Completed','HDR Current','Supervision Mode','Source','Registration Ref','Registration Outcome','Conditions','Approved / Recommended Role','Reviewer Comments','Admin Recommends','Admin Note for ADR','Has Account','Selected For','On the List For','Status','Notes'].map(csvCell)];
+  const rows=[['Title','First Name','Last Name','Full Name','Email','Phone','Affiliation','Discipline','Supervision Level','Supervisor Type','Preferred Campus','Institution','Position','Research Areas','CV Link','Documents Folder','ORCID iD','Google Scholar','Scopus','Other Research Profile','HDR Completed','HDR Current','Supervision Mode','Source','Registration Ref','Registration Outcome','Conditions','Approved / Recommended Role','Reviewer Comments','Admin Recommends','Admin Note for ADR','Has Account','Selected For','On the List For','Status','Notes'].map(csvCell)];
   [...list].sort((a,b)=>String(a.lastName||poolName(a)).localeCompare(String(b.lastName||poolName(b)))).forEach(p=>rows.push([
     p.title,p.firstName,p.lastName,poolName(p),p.email,p.phone,affLabel(poolAff(p)),(p.disciplines||[]).map(discLabel).join(' & ')||'Not set',p.level,({principal:'Principal',co:'Co-supervisor',both:'Principal & co'})[p.supervisorType]||'',
-    (p.campusNames||[]).join('; '),p.institution,p.position,p.researchAreas,poolCv(p),p.docFolder,p.profileLink,p.hdrCompleted,p.hdrCurrent,p.mode,p.source,p.registrationId,p.outcome,p.conditions,
+    (p.campusNames||[]).join('; '),p.institution,p.position,p.researchAreas,poolCv(p),p.docFolder,p.profileOrcid,p.profileScholar,p.profileScopus,p.profileLink,p.hdrCompleted,p.hdrCurrent,p.mode,p.source,p.registrationId,p.outcome,p.conditions,
     roleOpt((hasRev(p.review?.adr)?p.review.adr:p.review?.office)?.role)?.[2]||'',
     ['office','adr'].filter(k=>hasRev(p.review?.[k])).map(k=>`${REV_SHORT[k]}: ${revSummary(p.review[k])}${p.review[k].comment?' — '+p.review[k].comment:''}`).join(' | '),
     ROLE_WORD[p.adminNote?.rec]||'', p.adminNote?.text||'',
@@ -9638,7 +9651,9 @@ async function previewPoolImport(file){
       position:g(r,'Position','Position Title','Title / Position'),researchAreas:g(r,'Research Areas','Research Area','Expertise'),notes:g(r,'Notes','Comments'),
       affiliation:normAff(g(r,'Affiliation','Internal / External','Internal/External','Employment','Employment Type','Staff Type','CIHE Staff')),
       docCv:(u=>safeUrl(u)?u.slice(0,500):'')(g(r,'CV Link','CV','CV URL','Curriculum Vitae','Resume','Résumé')),
-      profileLink:g(r,'ORCID / Google Scholar','ORCID','Google Scholar','ORCID iD','Profile Link','Research Profile','Research Profile Link','Scholar Profile').slice(0,300),
+      profileOrcid:g(r,'ORCID iD','ORCID').slice(0,300), profileScholar:g(r,'Google Scholar','Google Scholar Profile','Scholar Profile','Scholar').slice(0,300),
+      profileScopus:g(r,'Scopus','Scopus Profile','Scopus Author Profile','Scopus ID').slice(0,300),
+      profileLink:g(r,'Other Research Profile','Profile Link','Research Profile','Research Profile Link','ORCID / Google Scholar').slice(0,300),
       hdrCompleted:hdrKeep(g(r,'HDR Completed','HDR Completions','HDR Supervised to Completion','HDR Students Supervised to Completion','Completed HDR','HDR Completion'),REG_OPTS.hdrCompleted),
       hdrCurrent:hdrKeep(g(r,'HDR Current','Current HDR','Current Supervision','HDR Current Supervision','HDR Students Currently Supervising','Current HDR Students'),REG_OPTS.hdrCurrent)});
   });
@@ -9872,8 +9887,8 @@ function renderSlDetail(){
 
   const body=en.length ? en.map((e,i)=>{
     const p=slPool(e.pid), name=p?poolName(p):(e.name||'—'), d=slDec(s,e.pid), warn=slWarnings(s,e,p);
-    const cv=p&&safeUrl(poolCv(p)), fo=p&&!cv&&safeUrl(p.docFolder), pr=p&&safeUrl(p.profileLink);
-    const links=cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr?`<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">${icon('i-ext','ic-sm')}Profile</a>`:''}</div>`:'';
+    const cv=p&&safeUrl(poolCv(p)), fo=p&&!cv&&safeUrl(p.docFolder), pr=p?profileLinksHTML(p):'';
+    const links=cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr}</div>`:'';
     const pid=esc(e.pid);
     const roleCell = ed
       ? `<select class="sel-as" data-sl-role="${pid}" title="The role you recommend">${['principal','co','both'].map(k=>`<option value="${k}" ${e.role===k?'selected':''}>${esc(ROLE_WORD[k])}</option>`).join('')}</select>${p&&poolRecType(p)&&poolRecType(p)!==e.role?`<div class="text-xs text-muted" style="margin-top:4px">Pool suggests ${esc(ROLE_WORD[poolRecType(p)]||'')}</div>`:''}`
@@ -10324,11 +10339,11 @@ function slSendModal(s){
 }
 function slRows(s){
   const sem=s.semester;
-  const rows=[['#','Name','Email','Affiliation','Discipline(s)','Applied as','Recommended as','Campus(es)','Position','Institution','Research areas','HDR completed','HDR current','CV','ORCID / Google Scholar','Comment for the ADR','ADR decision','ADR note',`In the pool${sem?' · '+semesterLabel(sem):''}`]];
+  const rows=[['#','Name','Email','Affiliation','Discipline(s)','Applied as','Recommended as','Campus(es)','Position','Institution','Research areas','HDR completed','HDR current','CV','Research profiles','Comment for the ADR','ADR decision','ADR note',`In the pool${sem?' · '+semesterLabel(sem):''}`]];
   slEntries(s).forEach((e,i)=>{
     const p=slPool(e.pid), d=slDec(s,e.pid), st=p&&sem?poolSemState(p,sem):'';
     rows.push([String(i+1), p?poolName(p):e.name, p?.email||e.email||'', p?affLabel(poolAff(p)):'', p?(p.disciplines||[]).map(discLabel).join(' & '):'', p?(LEVEL_SHORT[p.level]||p.level||''):'', ROLE_WORD[e.role]||'',
-      p?(p.campusNames||[]).join('; '):'', p?.position||'', p?.institution||'', p?.researchAreas||'', p?.hdrCompleted||'', p?.hdrCurrent||'', p?poolCv(p):'', p?.profileLink||'', e.comment||'',
+      p?(p.campusNames||[]).join('; '):'', p?.position||'', p?.institution||'', p?.researchAreas||'', p?.hdrCompleted||'', p?.hdrCurrent||'', p?poolCv(p):'', p?profilesText(p):'', e.comment||'',
       d?(SL_DEC[d.d]?.l||d.d)+(d.d==='approve'&&d.role?' as '+ROLE_WORD[d.role]:''):'', d?.note||'', !p?'No longer in the pool':st==='invited'?'On the list':st==='selected'?'Selected':'']);
   });
   return rows;
@@ -10438,7 +10453,7 @@ function selfStr(d, k, lo, hi) { return d[k] is string && d[k].size() >= lo && d
 function poolSelfAdd(id, d) {
   return d.keys().hasOnly(['title','firstName','lastName','name','email','emailLower','phone',
       'affiliation','position','institution','disciplines','level','supervisorType','campusIds',
-      'campusNames','researchAreas','hdrCompleted','hdrCurrent','profileLink','docCv','notes',
+      'campusNames','researchAreas','hdrCompleted','hdrCurrent','profileOrcid','profileScholar','profileScopus','profileLink','docCv','notes',
       'source','linkId','linkLabel','active','selected','invited','addedAt'])
     && d.source == 'link' && d.active == true && d.selected == [] && d.invited == []
     && d.addedAt == request.time
@@ -10447,6 +10462,7 @@ function poolSelfAdd(id, d) {
     && selfStr(d,'title',0,20) && selfStr(d,'phone',0,40) && selfStr(d,'position',1,120)
     && selfStr(d,'institution',0,160) && selfStr(d,'level',1,80) && selfStr(d,'researchAreas',1,1000)
     && selfStr(d,'hdrCompleted',1,10) && selfStr(d,'hdrCurrent',1,10) && selfStr(d,'profileLink',0,300)
+    && selfStr(d,'profileOrcid',0,300) && selfStr(d,'profileScholar',0,300) && selfStr(d,'profileScopus',0,300)
     && selfStr(d,'docCv',0,500) && selfStr(d,'notes',0,1000) && selfStr(d,'linkLabel',0,80)
     && d.supervisorType in ['principal','co','both']
     && d.disciplines is list && d.disciplines.size() >= 1 && d.disciplines.size() <= 4
@@ -10625,7 +10641,7 @@ function openPlkShare(l, fresh){
    import, a manual entry or an approved registration) is merged into that record. The
    person's own, newer answers replace the older ones where they gave them; selection,
    semester lists, the account link, reviews and admin notes stay as they were. */
-const LINK_PROFILE_KEYS=['title','firstName','lastName','name','phone','position','institution','disciplines','level','campusIds','campusNames','researchAreas','hdrCompleted','hdrCurrent','profileLink','docCv'];
+const LINK_PROFILE_KEYS=['title','firstName','lastName','name','phone','position','institution','disciplines','level','campusIds','campusNames','researchAreas','hdrCompleted','hdrCurrent','profileOrcid','profileScholar','profileScopus','profileLink','docCv'];
 async function mergeLinkDuplicates(){
   if(!isAdminUser()) return 0;
   const key=p=>lc(p.emailLower||p.email);
@@ -10659,7 +10675,7 @@ function joinEntry(d, link){
   return {title:d.title||'', firstName:d.firstName, lastName:d.lastName, name:[d.title,d.firstName,d.lastName].filter(Boolean).join(' '),
     email:d.email, emailLower, phone:d.phone||'', affiliation:d.affiliation, position:d.position, institution:d.institution||'',
     disciplines:d.disciplines, level:d.level, supervisorType:LEVEL_TYPE[d.level]||'both', campusIds:d.campusIds||[], campusNames:d.campusNames,
-    researchAreas:d.researchAreas, hdrCompleted:d.hdrCompleted, hdrCurrent:d.hdrCurrent, profileLink:d.profileLink||'', docCv:d.docCv||'', notes:d.notes||'',
+    researchAreas:d.researchAreas, hdrCompleted:d.hdrCompleted, hdrCurrent:d.hdrCurrent, profileOrcid:d.profileOrcid||'', profileScholar:d.profileScholar||'', profileScopus:d.profileScopus||'', profileLink:d.profileLink||'', docCv:d.docCv||'', notes:d.notes||'',
     source:'link', linkId:link.id, linkLabel:String(link.label||'').slice(0,80), active:true, selected:[], invited:[], addedAt:serverTimestamp()};
 }
 const joinDocId=email=>'ln_'+lc(email);
@@ -10729,7 +10745,7 @@ async function submitJoin(){
   const link=JOIN_LINK; if(!link) return;
   const v=id=>(el(id)?.value||'').trim();
   const d={title:v('jn-title'), firstName:v('jn-first'), lastName:v('jn-last'), email:v('jn-email'), phone:v('jn-phone'), position:v('jn-position'), institution:v('jn-institution'),
-    level:v('jn-level'), researchAreas:v('jn-areas'), hdrCompleted:v('jn-hdr-done'), hdrCurrent:v('jn-hdr-now'), profileLink:v('jn-profile'), docCv:v('jn-cv'), notes:v('jn-notes')};
+    level:v('jn-level'), researchAreas:v('jn-areas'), hdrCompleted:v('jn-hdr-done'), hdrCurrent:v('jn-hdr-now'), profileOrcid:v('jn-orcid'), profileScholar:v('jn-scholar'), profileScopus:v('jn-scopus'), profileLink:v('jn-profile'), docCv:v('jn-cv'), notes:v('jn-notes')};
   if(!d.firstName) return joinError('Please enter your first name.','jn-first');
   if(!d.lastName) return joinError('Please enter your last name.','jn-last');
   if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(d.email)) return joinError('Please enter a valid email address.','jn-email');
@@ -10759,6 +10775,7 @@ async function submitJoin(){
         <li>${icon('i-check','ic-sm')}<span>Each semester the Associate Dean Research selects supervisors from the pool.</span></li>
         <li>${icon('i-mail','ic-sm')}<span>If you are selected, you will receive an email at <strong>${esc(d.email)}</strong> with a link to sign in to Assign Supervisor and choose your students.</span></li>
         <li>${icon('i-users','ic-sm')}<span>Being in the pool does not mean you will be asked to supervise.</span></li>
+        <li>${icon('i-file','ic-sm')}<span>Please email a copy of your PhD certificate and academic transcripts to ${esc(PC_CONTACT.name)}, ${esc(PC_CONTACT.role)}, at <a href="${esc(pcMailto(`${d.firstName} ${d.lastName}`,'',d.email))}">${esc(PC_CONTACT.email)}</a>.</span></li>
       </ul>
       <p class="text-sm text-muted" style="margin-top:16px">To change your details later, email <a href="mailto:${esc(RESEARCH_OFFICE_EMAIL)}">${esc(RESEARCH_OFFICE_EMAIL)}</a>.</p></div>`;
     show('jn-done'); window.scrollTo({top:0,behavior:'smooth'});
