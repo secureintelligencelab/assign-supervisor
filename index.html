@@ -1081,7 +1081,7 @@ button.sup-chip:hover{border-color:currentColor}
       <button class="icon-btn theme-toggle" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="ic i-moon"><use href="#i-moon"/></svg><svg class="ic i-sun"><use href="#i-sun"/></svg></button>
       <div class="login-box">
         <h2>Welcome back</h2>
-        <p class="lead">Sign in with the account your administrator created for you.</p>
+        <p class="lead">Type the email your administrator added, and we'll email you a sign-in link. No password needed.</p>
         <div id="login-error" class="alert alert-danger hidden"></div>
         <div class="form-group">
           <label for="login-email">Email address</label>
@@ -1092,10 +1092,16 @@ button.sup-chip:hover{border-color:currentColor}
           <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
         </div>
         <button class="btn btn-primary login-submit" id="login-btn">Sign in</button>
+        <div id="login-link-sent" class="alert alert-info hidden"></div>
+        <div style="display:grid;gap:8px;margin-top:10px">
+          <button type="button" class="btn" id="login-link-btn"><svg class="ic"><use href="#i-mail"/></svg>Email me a sign-in link</button>
+          <button type="button" class="btn" id="login-google-btn">Sign in with Google</button>
+        </div>
+        <p class="text-xs text-muted" style="margin-top:8px">The password box is optional. Leave it empty and use the email link or Google instead.</p>
         <div class="divider">or</div>
         <a href="#students" id="goto-student-link" class="portal-link">
           <span class="pl-ic"><svg class="ic"><use href="#i-cap"/></svg></span>
-          <span><span class="pl-t" style="display:block">I'm a student</span><span class="pl-s">Look up your supervisors with your Student ID</span></span>
+          <span><span class="pl-t" style="display:block">I'm a student</span><span class="pl-s">See your supervisors: sign in with your student or personal email</span></span>
           <svg class="ic ic-arrow"><use href="#i-arrow"/></svg>
         </a>
         <a href="#register" id="goto-register-link" class="portal-link" style="margin-top:10px">
@@ -1387,7 +1393,7 @@ button.sup-chip:hover{border-color:currentColor}
             <span class="share-ic"><svg class="ic"><use href="#i-link"/></svg></span>
             <div style="min-width:0;flex:1">
               <h3>Assign Supervisor link</h3>
-              <p class="text-sm text-muted" style="margin-top:2px">Supervisors open this link to choose their students, signing in with the email and password you set for them. Attendance, CoC, thesis examination and appeals are handled in <a data-shub-link href="#" target="_blank" rel="noopener">Supervision Hub</a>, which is separate.</p>
+              <p class="text-sm text-muted" style="margin-top:2px">Supervisors open this link to choose their students, signing in with an email link sent to their address (no password needed). Attendance, CoC, thesis examination and appeals are handled in <a data-shub-link href="#" target="_blank" rel="noopener">Supervision Hub</a>, which is separate.</p>
               <div class="link-field">
                 <code data-hub-url></code>
                 <button class="btn btn-sm" data-copy="hub"><svg class="ic"><use href="#i-copy"/></svg>Copy</button>
@@ -1420,7 +1426,7 @@ button.sup-chip:hover{border-color:currentColor}
             <div class="form-group"><label>Full name</label><input type="text" id="sup-name" placeholder="Dr. Jane Smith"/></div>
             <div class="form-group"><label>Email address</label><input type="email" id="sup-email" placeholder="jane@university.edu"/></div>
             <div class="form-group"><label>Alternative email <span class="opt">(optional — shown to students)</span></label><input type="email" id="sup-alt-email" placeholder="jane.personal@email.com"/></div>
-            <div class="form-group"><label>Password <span id="sup-pass-note" class="opt">(required for new)</span></label><input type="password" id="sup-password" placeholder="Min. 6 characters"/></div>
+            <div class="form-group"><label>Password <span id="sup-pass-note" class="opt">(optional: leave empty and they sign in with an email link)</span></label><input type="password" id="sup-password" placeholder="Leave empty, or at least 10 characters" autocomplete="new-password"/></div>
             <div class="form-group"><label>Campus</label><select id="sup-campus"><option value="">— Select Campus —</option></select></div>
             <div class="form-group"><label>Supervisor type</label>
               <select id="sup-type">
@@ -1446,7 +1452,7 @@ button.sup-chip:hover{border-color:currentColor}
           <div class="g3">
             <div class="form-group"><label>Full name</label><input type="text" id="st-name" placeholder="e.g. Dr. Jane Smith"/></div>
             <div class="form-group"><label>Email address</label><input type="email" id="st-email" placeholder="jane@cihe.edu.au"/></div>
-            <div class="form-group"><label>Password</label><input type="password" id="st-pass" placeholder="Min. 6 characters" autocomplete="new-password"/></div>
+            <div class="form-group"><label>Password <span class="opt">(optional: leave empty and they sign in with an email link)</span></label><input type="password" id="st-pass" placeholder="Leave empty, or at least 10 characters" autocomplete="new-password"/></div>
           </div>
           <div class="form-actions"><button class="btn btn-primary" id="st-add-btn"><svg class="ic"><use href="#i-shield"/></svg>Create administrator</button></div>
         </div>
@@ -1561,7 +1567,7 @@ button.sup-chip:hover{border-color:currentColor}
                 <div class="form-group"><label>Full name</label><input type="text" id="of-name" placeholder="e.g. Research Office"/></div>
                 <div class="form-group"><label>Email address</label><input type="email" id="of-email" placeholder="research.office@cihe.edu.au"/></div>
               </div>
-              <div class="form-group"><label>Password</label><input type="password" id="of-pass" placeholder="Min. 6 characters" autocomplete="new-password"/></div>
+              <div class="form-group"><label>Password <span class="opt">(optional: leave empty and they sign in with an email link)</span></label><input type="password" id="of-pass" placeholder="Leave empty, or at least 10 characters" autocomplete="new-password"/></div>
             </div>
             <label>Stages this person handles</label>
             <label class="check-row"><input type="checkbox" id="of-r-office"/> <span><strong>Course Coordinator / Research Officer</strong> — checks documents, forwards the form, keeps the office checklist</span></label>
@@ -1959,16 +1965,20 @@ button.sup-chip:hover{border-color:currentColor}
     <div style="text-align:center;margin-bottom:26px">
       <span class="eyebrow">Student portal</span>
       <h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin:8px 0 10px">Find your supervisors</h1>
-      <p style="color:var(--text2);font-size:16px;max-width:520px;margin:0 auto">Enter your Student ID to see your principal supervisor and co-supervisor, with their contact details.</p>
+      <p style="color:var(--text2);font-size:16px;max-width:520px;margin:0 auto">Type your student email, or the personal email on your record. We'll email you a link that opens your supervisors' details. No password needed.</p>
     </div>
-    <div class="card" style="padding:10px;border-radius:16px">
+    <div class="card" id="student-signin-card" style="padding:10px;border-radius:16px">
       <div style="display:flex;gap:8px;align-items:center">
         <div class="search-wrap" style="flex:1">
-          <span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span>
-          <input type="text" id="student-lookup-id" class="search-input" placeholder="Student ID, e.g. cihe260140" style="width:100%;height:46px;font-size:16px;border-color:transparent;background:transparent;box-shadow:none" autocomplete="off"/>
+          <span class="search-icon"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <input type="email" id="student-lookup-id" class="search-input" placeholder="Your student or personal email" style="width:100%;height:46px;font-size:16px;border-color:transparent;background:transparent;box-shadow:none" autocomplete="email"/>
         </div>
-        <button class="btn btn-primary" id="student-lookup-btn" style="height:44px;padding:0 22px">Search</button>
+        <button class="btn btn-primary" id="student-lookup-btn" style="height:44px;padding:0 22px">Email me a link</button>
       </div>
+    </div>
+    <div id="student-signed-in" class="hidden" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="text-sm text-muted" id="student-signed-in-as"></span>
+      <button class="btn btn-sm" id="student-signout-btn">Sign out</button>
     </div>
     <div id="student-lookup-result" style="margin-top:20px"></div>
   </div>
@@ -2231,7 +2241,9 @@ button.sup-chip:hover{border-color:currentColor}
 import { initializeApp }                              from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword,
          signOut, onAuthStateChanged,
-         createUserWithEmailAndPassword, sendPasswordResetEmail }              from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+         createUserWithEmailAndPassword, sendPasswordResetEmail,
+         sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink,
+         GoogleAuthProvider, signInWithPopup, linkWithCredential }              from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc,
          getDocs, getDoc, addDoc, setDoc,
          updateDoc, deleteDoc, query, where,
@@ -2253,12 +2265,28 @@ const app  = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db   = getFirestore(app);
 
+/* Optional: Firebase App Check (reCAPTCHA Enterprise) slows down bots that
+   spam the public registration and join forms. Leave the key empty to skip
+   it. To use it: create a reCAPTCHA Enterprise key for this site, register
+   the web app under Firebase Console → App Check, paste the key here, watch
+   the App Check metrics for a few days, then press "Enforce" for Firestore
+   and Authentication. */
+const APP_CHECK_SITE_KEY = '';
+async function startAppCheck(a){
+  if(!APP_CHECK_SITE_KEY) return;
+  try{
+    const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js");
+    m.initializeAppCheck(a,{provider:new m.ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),isTokenAutoRefreshEnabled:true});
+  }catch(e){ console.warn('App Check not started',e); }
+}
+startAppCheck(app);
+
 /* A second, throw-away Firebase app used only to create supervisor accounts.
    createUserWithEmailAndPassword() signs the new user in on whichever auth
    instance it is given — using a separate instance keeps the admin signed in. */
 let _provisionApp = null;
 function provisionApp(){
-  if(!_provisionApp) _provisionApp = initializeApp(FIREBASE_CONFIG, 'provision');
+  if(!_provisionApp){ _provisionApp = initializeApp(FIREBASE_CONFIG, 'provision'); startAppCheck(_provisionApp); }
   return _provisionApp;
 }
 
@@ -2296,7 +2324,12 @@ let adminAllocCampus = 'all'; // campus filter inside the Allocations tab
 let bysupCampus = 'all'; // campus filter inside the By Supervisor tab
 
 /* ── Helpers ────────────────────────────────────────────── */
-const esc  = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const esc  = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+/* A value placed inside an inline handler, e.g. onclick="f(${jsArg(x)})".
+   The browser decodes HTML entities in an attribute before running it, so
+   esc() alone can't stop a ' or \ in a name from breaking out of a '…'
+   string. JSON.stringify makes a proper JS string; esc() keeps the attribute intact. */
+const jsArg = x => esc(JSON.stringify(String(x??'')));
 const ini  = n => String(n||'').split(' ').map(w=>w[0]).filter(Boolean).slice(0,2).join('').toUpperCase();
 const el   = id => document.getElementById(id);
 const hide = id => el(id)?.classList.add('hidden');
@@ -2324,6 +2357,10 @@ function showErr(msg){
 }
 
 function toast(msg, type='info', ms=3500){
+  if(/missing or insufficient permissions|permission-denied/i.test(String(msg))){
+    msg='You don\'t have permission for that. Deleting records and adding administrators are now for the app owner only. You can deactivate or disable the item instead.';
+    ms=Math.max(ms,7000);
+  }
   const c=el('toast-container'), t=document.createElement('div');
   t.className=`toast ${type}`; t.textContent=msg; c.appendChild(t);
   setTimeout(()=>{ t.style.cssText='opacity:0;transform:translateX(40px);transition:all .3s'; setTimeout(()=>t.remove(),300); }, ms);
@@ -2784,7 +2821,7 @@ function renderContacts(){
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <span class="badge badge-blue">${esc(role)}</span>
-          ${s.email?`<button class="btn btn-sm btn-primary" onclick="emailStudent('${esc(s.id)}')">${icon('i-mail')}Email</button>`:''}
+          ${s.email?`<button class="btn btn-sm btn-primary" onclick="emailStudent(${jsArg(s.id)})">${icon('i-mail')}Email</button>`:''}
         </div>
       </div>
       ${s.proposalTitle?`<div class="text-sm" style="margin-top:10px;color:var(--text2)">${esc(s.proposalTitle)}</div>`:''}
@@ -2874,7 +2911,7 @@ function emailTemplate(kind, targets){
       : `Sign in with your university email address.`;
     return {
       subject:'Your access to Assign Supervisor',
-      body:`${greeting}\n\nYou can now use Assign Supervisor to review student proposals and select the students you would like to supervise (as principal or co-supervisor).\n\nOpen Assign Supervisor:\n${APP_URL}\n\n${signIn}\nUse the password provided by your administrator. If you have trouble signing in, just reply to this email.\n\nStudents can look up their assigned supervisors here:\n${STUDENT_URL}\n\nOnce students are allocated, attendance, CoC, thesis examination and appeals are managed in Supervision Hub (a separate system):\n${SUPERVISION_HUB_URL}${signoff}`
+      body:`${greeting}\n\nYou can now use Assign Supervisor to review student proposals and select the students you would like to supervise (as principal or co-supervisor).\n\nOpen Assign Supervisor:\n${APP_URL}\n\n${signIn}\nType that address on the sign-in page and press "Email me a sign-in link". You don't need a password. If you have trouble signing in, just reply to this email.\n\nStudents can see their assigned supervisors here, by signing in with their student or personal email:\n${STUDENT_URL}\n\nOnce students are allocated, attendance, CoC, thesis examination and appeals are managed in Supervision Hub (a separate system):\n${SUPERVISION_HUB_URL}${signoff}`
     };
   }
   // Templates aimed at fellow supervisors
@@ -3125,8 +3162,114 @@ function parseCSV(text){
   });
 }
 
+/* ── Password-free sign-in (email link and Google) ─────────
+   Staff and students type their email and get a one-time sign-in link.
+   Staff can also use Google. Passwords still work for anyone who has one. */
+const LINK_KEY='as-link-email';
+let PENDING_GOOGLE=null;   // Google credential to link after a password sign-in
+let LOGIN_MSG='';          // message to show on the login page after a failed link
+const linkContinueUrl=(hash)=> window.location.origin+window.location.pathname+(hash||'');
+async function sendEmailLink(addr, hash){
+  const a=String(addr||'').trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)) return {ok:false,msg:'Type your email address first.'};
+  try{
+    await sendSignInLinkToEmail(auth,a,{url:linkContinueUrl(hash),handleCodeInApp:true});
+    try{ localStorage.setItem(LINK_KEY,a); }catch(e){}
+    return {ok:true};
+  }catch(e){
+    console.warn('email link failed',e);
+    const c=e?.code||'';
+    return {ok:false,msg:/too-many|quota/i.test(c)?'Too many links have been sent. Please try again later.'
+      :/unauthorized-continue-uri|unauthorized-domain/i.test(c)?"This site isn't on the Firebase project's list of authorised domains yet."
+      :/operation-not-allowed/i.test(c)?"Email-link sign-in isn't switched on for this project yet."
+      :"Couldn't send the link. Please try again."};
+  }
+}
+/* Runs once before the auth listener. If the page was opened from a sign-in
+   link, finish signing in, then take the one-time code out of the address
+   bar so it isn't left in history or copied into a message. */
+async function finishEmailLinkSignIn(){
+  const href=window.location.href;
+  if(!isSignInWithEmailLink(auth,href)) return;
+  let addr=''; try{ addr=localStorage.getItem(LINK_KEY)||''; }catch(e){}
+  if(!addr) addr=String(window.prompt('Please type the email address this sign-in link was sent to.')||'').trim();
+  if(addr){
+    try{ await signInWithEmailLink(auth,addr,href); try{ localStorage.removeItem(LINK_KEY); }catch(e){} }
+    catch(e){
+      console.warn('email link sign-in failed',e);
+      const c=e?.code||'';
+      LOGIN_MSG=/expired|invalid-action/i.test(c)?'That sign-in link has expired or was already used. Send yourself a new one.'
+        :/invalid-email/i.test(c)?"That address doesn't match the one the link was sent to."
+        :"Couldn't finish signing in with that link. Send yourself a new one.";
+    }
+  }
+  // keep the #students route (if any) but drop the ?apiKey=…&oobCode=… part
+  try{ window.history.replaceState(null,'',linkContinueUrl(window.location.hash)); }catch(e){}
+}
+async function googleSignIn(){
+  const p=new GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+  const errEl=el('login-error');
+  try{ await signInWithPopup(auth,p); }
+  catch(e){
+    const c=e?.code||'';
+    if(c.includes('account-exists-with-different-credential')){
+      // The address already has a password login: keep the Google
+      // credential and link it after the next password sign-in.
+      PENDING_GOOGLE=GoogleAuthProvider.credentialFromError(e);
+      if(e?.customData?.email) el('login-email').value=e.customData.email;
+      errEl.textContent='This address already has a password. Sign in once with it (or with an email link) and Google will be linked, so the Google button works next time.';
+      show('login-error'); return;
+    }
+    if(c.includes('popup-closed')||c.includes('cancelled-popup')) return;
+    errEl.textContent=c.includes('unauthorized-domain')?"This site isn't on the Firebase project's list of authorised domains yet."
+      :c.includes('operation-not-allowed')?"Google sign-in isn't switched on for this project yet."
+      :String(e.message||e).replace('Firebase:','').trim();
+    show('login-error');
+  }
+}
+const lcEmail=v=>String(v||'').trim().toLowerCase();
+/* Lower-cased copies of the student's addresses. The rules match a signed-in
+   student to their record through these two fields. */
+function withEmailLc(data){
+  const out={...data};
+  if('email' in out) out.emailLc=lcEmail(out.email);
+  if('personalEmail' in out) out.personalEmailLc=lcEmail(out.personalEmail);
+  return out;
+}
+/* Fills emailLc / personalEmailLc on records made before this version.
+   Runs quietly after an admin signs in and only touches records that need it. */
+async function backfillEmailLc(){
+  try{
+    const all=await getDocs(collection(db,'students'));
+    let batch=writeBatch(db), n=0, total=0;
+    for(const d of all.docs){
+      const v=d.data(), upd={};
+      const e=lcEmail(v.email), p=lcEmail(v.personalEmail);
+      if((v.emailLc||'')!==e) upd.emailLc=e;
+      if((v.personalEmailLc||'')!==p) upd.personalEmailLc=p;
+      if(Object.keys(upd).length){ batch.update(d.ref,upd); n++; total++; }
+      if(n===400){ await batch.commit(); batch=writeBatch(db); n=0; }
+    }
+    if(n) await batch.commit();
+    if(total) console.info('emailLc filled on',total,'student records');
+  }catch(e){ console.warn('emailLc backfill skipped',e); }
+}
+/* A signed-in visitor with no staff profile: find student records that
+   carry their verified address. */
+async function findMyStudentRecords(user){
+  const addr=lcEmail(user?.email);
+  if(!addr||!user.emailVerified) return [];
+  const [a,b]=await Promise.all([
+    getDocs(query(collection(db,'students'),where('emailLc','==',addr))),
+    getDocs(query(collection(db,'students'),where('personalEmailLc','==',addr)))
+  ]);
+  const seen=new Map();
+  [...a.docs,...b.docs].forEach(d=>seen.set(d.id,{id:d.id,...d.data()}));
+  return [...seen.values()];
+}
+
 /* ── Auth ───────────────────────────────────────────────── */
-onAuthStateChanged(auth, async user => {
+finishEmailLinkSignIn().finally(()=>onAuthStateChanged(auth, async user => {
   try {
     if(user){
       ME = user;
@@ -3137,7 +3280,14 @@ onAuthStateChanged(auth, async user => {
       try{
         const snap = await getDoc(doc(db,'users',user.uid));
         if(snap.exists()) PROFILE = { uid: user.uid, ...snap.data() };
-        else noAccess = 'This sign-in is not set up in Assign Supervisor yet. Ask an administrator to add you.';
+        else {
+          // Not staff: a student who signed in with an email link?
+          const mine=await findMyStudentRecords(user).catch(e=>{ console.warn('student lookup failed',e); return []; });
+          if(mine.length){ PROFILE=null; openStudentPortal(mine); return; }
+          noAccess = window.location.hash==='#students'
+            ? 'No student record uses '+(user.email||'this address')+'. Use the student or personal email on your record, or contact the Research Office.'
+            : 'This sign-in is not set up in Assign Supervisor yet. Ask an administrator to add you.';
+        }
       } catch(e){
         console.warn('Could not read profile:', e.message);
         noAccess = 'Your profile could not be loaded. Check your connection and try again.';
@@ -3145,10 +3295,16 @@ onAuthStateChanged(auth, async user => {
       if(noAccess){
         await signOut(auth).catch(()=>{});
         ME=null; PROFILE=null;
+        if(window.location.hash==='#students'){ openStudentPortal(); studentMsg(noAccess,'danger'); return; }
         showPage('page-login');
         const errEl=el('login-error');
         if(errEl){ errEl.textContent=noAccess; errEl.classList.remove('hidden'); }
         return;
+      }
+      if(PENDING_GOOGLE){
+        const cr=PENDING_GOOGLE; PENDING_GOOGLE=null;
+        linkWithCredential(user,cr).then(()=>toast('Google sign-in linked. The Google button works from now on.','success'),
+          e=>console.warn('Google link failed',e));
       }
       if(PROFILE.role!=='admin' && PROFILE.disabled){
         // This supervisor account has been disabled by an admin.
@@ -3161,7 +3317,7 @@ onAuthStateChanged(auth, async user => {
       }
       if(window.location.hash.startsWith('#register')) openRegisterPortal(); // public form, also viewable while signed in
       else if(window.location.hash.startsWith('#join/')) openJoinPortal();   // staff self-add link, also viewable while signed in
-      else if(PROFILE.role==='admin') await mountAdmin();
+      else if(PROFILE.role==='admin'){ await mountAdmin(); backfillEmailLc(); }
       else if(PROFILE.role==='officer') await mountReview(); // review-only account
       else await mountSupervisor();
     } else {
@@ -3171,12 +3327,17 @@ onAuthStateChanged(auth, async user => {
       else if(window.location.hash.startsWith('#register')) openRegisterPortal();
       else if(window.location.hash.startsWith('#join/')) openJoinPortal();
       else showPage('page-login');
+      if(LOGIN_MSG){
+        const m=LOGIN_MSG; LOGIN_MSG='';
+        if(window.location.hash==='#students') studentMsg(m,'danger');
+        else { const errEl=el('login-error'); if(errEl){ errEl.textContent=m; errEl.classList.remove('hidden'); } }
+      }
     }
   } catch(e) {
     console.error('Fatal error:', e);
     showErr('Error loading application: '+e.message+'<br><br><button onclick="location.reload()" style="padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px">Retry</button>');
   }
-});
+}));
 
 /* ── Login ──────────────────────────────────────────────── */
 el('login-btn').addEventListener('click', async()=>{
@@ -3184,7 +3345,8 @@ el('login-btn').addEventListener('click', async()=>{
   const pass=el('login-password').value;
   const errEl=el('login-error');
   errEl.classList.add('hidden');
-  if(!email||!pass){ errEl.textContent='Email and password required.'; show('login-error'); return; }
+  if(!email){ errEl.textContent='Type your email address first.'; show('login-error'); return; }
+  if(!pass){ el('login-link-btn').click(); return; }   // no password: send a sign-in link instead
   const btn=el('login-btn'); btn.disabled=true; btn.textContent='Signing in…';
   try{ await signInWithEmailAndPassword(auth,email,pass); btn.disabled=false; btn.textContent='Sign in'; }
   catch(e){
@@ -3194,6 +3356,18 @@ el('login-btn').addEventListener('click', async()=>{
   }
 });
 el('login-password').addEventListener('keydown',e=>{ if(e.key==='Enter') el('login-btn').click(); });
+el('login-email').addEventListener('keydown',e=>{ if(e.key==='Enter') el('login-btn').click(); });
+el('login-link-btn').addEventListener('click',async()=>{
+  const email=el('login-email').value.trim(), errEl=el('login-error'), sent=el('login-link-sent');
+  hide('login-error'); hide('login-link-sent');
+  const btn=el('login-link-btn'); btn.disabled=true;
+  const r=await sendEmailLink(email,'');
+  btn.disabled=false;
+  if(!r.ok){ errEl.textContent=r.msg; show('login-error'); el('login-email').focus(); return; }
+  sent.textContent='We sent a sign-in link to '+email+'. Open it on this device to sign in. Check your junk folder too.';
+  show('login-link-sent');
+});
+el('login-google-btn').addEventListener('click',()=>{ hide('login-error'); googleSignIn(); });
 el('forgot-btn').addEventListener('click',async()=>{
   const email=el('login-email').value.trim(), errEl=el('login-error');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errEl.textContent='Type your email address above, then press "Forgot password?".'; show('login-error'); el('login-email').focus(); return; }
@@ -3205,57 +3379,63 @@ async function doLogout(){ if(svUnsub){svUnsub();svUnsub=null;} stopSvWatch(); a
 el('logout-btn-admin').addEventListener('click',doLogout);
 // logout-btn-sup bound in mountSupervisor
 
-/* ── Student portal (PUBLIC, no login) ──────────────────────
-   A public, read-only lookup. Students enter their Student ID to see their
-   principal supervisor + co-supervisor names and emails. No account or password
-   is required. Reads the students list and supervisor (users) list directly. */
-let studentDataLoaded = false;
-async function openStudentPortal(){
+/* ── Student portal (email-link sign-in) ────────────────────
+   Students type their student or personal email and get a one-time sign-in
+   link. Once signed in, the rules let them read only their own student
+   record(s) and their supervisors' profiles. (Previously this was a public
+   lookup by Student ID, which needed the whole students and users lists to
+   be readable by anyone.) */
+function studentMsg(text,tone){
+  const out=el('student-lookup-result'); if(!out) return;
+  out.innerHTML=`<div class="alert alert-${tone||'info'}">${esc(text)}</div>`;
+}
+function openStudentPortal(records){
   showPage('page-student');
-  window.location.hash = 'students';
-  el('student-to-login-btn').onclick = ()=>{ window.location.hash=''; showPage('page-login'); };
-  const input=el('student-lookup-id');
-  const out=el('student-lookup-result');
-  const go=()=>studentLookup(input.value.trim());
+  if(window.location.hash!=='#students') window.location.hash = 'students';
+  el('student-to-login-btn').onclick = async()=>{ if(!PROFILE&&ME) await signOut(auth).catch(()=>{}); window.location.hash=''; showPage('page-login'); };
+  const input=el('student-lookup-id'), out=el('student-lookup-result');
+  const signedIn=Array.isArray(records);
+  el('student-signin-card').classList.toggle('hidden',signedIn);
+  el('student-signed-in').classList.toggle('hidden',!signedIn);
+  if(signedIn){
+    el('student-signed-in-as').textContent='Signed in as '+(ME?.email||'');
+    el('student-signout-btn').onclick=async()=>{ await signOut(auth).catch(()=>{}); openStudentPortal(); };
+    renderStudentRecords(records);
+    return;
+  }
+  const go=async()=>{
+    const btn=el('student-lookup-btn'); btn.disabled=true;
+    const r=await sendEmailLink(input.value.trim(),'#students');
+    btn.disabled=false;
+    if(!r.ok){ studentMsg(r.msg,'danger'); return; }
+    studentMsg('If '+input.value.trim()+' is on a student record, a sign-in link is on its way. Open it on this device. Check your junk folder too.','info');
+  };
   el('student-lookup-btn').onclick=go;
   input.onkeydown=e=>{ if(e.key==='Enter') go(); };
   input.value=''; out.innerHTML='';
-  // Lazy-load data once (anonymous reads).
-  if(!studentDataLoaded){
-    out.innerHTML=`<div class="text-sm text-muted" style="text-align:center;padding:12px">Loading…</div>`;
-    try{
-      const [stuSnap,supSnap]=await Promise.all([
-        getDocs(collection(db,'students')),
-        getDocs(query(collection(db,'users'),where('role','==','supervisor')))
-      ]);
-      STUDENTS=stuSnap.docs.map(d=>({id:d.id,...d.data()}));
-      SUPS=supSnap.docs.map(d=>({id:d.id,...d.data()}));
-      studentDataLoaded=true;
-      out.innerHTML='';
-    }catch(e){
-      out.innerHTML=`<div class="alert alert-danger">Could not load data: ${esc(e.message)}</div>`;
-    }
-  }
   input.focus();
 }
 
-function studentLookup(idRaw){
+async function renderStudentRecords(records){
   const out=el('student-lookup-result');
-  const idQ=(idRaw||'').trim().toLowerCase();
-  if(!idQ){ out.innerHTML=`<div class="alert alert-info">Please enter your Student ID.</div>`; return; }
-  const matches=(STUDENTS||[]).filter(s=>
-    String(s.studentId||'').trim().toLowerCase()===idQ);
-  if(!matches.length){
-    out.innerHTML=`<div class="alert alert-info">No record found for Student ID <strong>${esc(idRaw)}</strong>. Please check the ID or contact your administrator.</div>`;
-    return;
-  }
-  out.innerHTML=matches.map(s=>{
-    const pName=s.principalSupervisorName||supName(s.principalSupervisorId);
-    const pEmail=supEmail(s.principalSupervisorId);
-    const pAlt=supAltEmail(s.principalSupervisorId);
-    const cName=s.coSupervisorName||supName(s.coSupervisorId);
-    const cEmail=supEmail(s.coSupervisorId);
-    const cAlt=supAltEmail(s.coSupervisorId);
+  out.innerHTML=`<div class="text-sm text-muted" style="text-align:center;padding:12px">Loading…</div>`;
+  // Read only the supervisors this student needs.
+  const ids=[...new Set(records.flatMap(s=>[s.principalSupervisorId,s.coSupervisorId]).filter(Boolean))];
+  const sup={};
+  await Promise.all(ids.map(async id=>{
+    try{ const d=await getDoc(doc(db,'users',id)); if(d.exists()) sup[id]=d.data(); }
+    catch(e){ console.warn('supervisor profile unavailable',id,e); }
+  }));
+  const nameOf=id=>sup[id]?.name||'';
+  const mailOf=id=>sup[id]?.email||'';
+  const altOf=id=>sup[id]?.altEmail||'';
+  out.innerHTML=records.map(s=>{
+    const pName=s.principalSupervisorName||nameOf(s.principalSupervisorId);
+    const pEmail=mailOf(s.principalSupervisorId);
+    const pAlt=altOf(s.principalSupervisorId);
+    const cName=s.coSupervisorName||nameOf(s.coSupervisorId);
+    const cEmail=mailOf(s.coSupervisorId);
+    const cAlt=altOf(s.coSupervisorId);
     const mail=(email)=> email
       ? `<a href="mailto:${esc(email)}">${esc(email)}</a>`
       : `<span class="text-muted">Not available yet</span>`;
@@ -3662,7 +3842,7 @@ function renderSVTable(students, filtered){
     const link=safeUrl(s.proposalLink);
     const ex=mt?rmExcerpt(summary,mt.hlU,SNIP):null;
     const propExtra = (summary?`<div class="prop-sum">${ex?ex.html:esc(summary.length>SNIP?summary.slice(0,SNIP).replace(/\s+\S*$/,'')+'…':summary)}</div>`:'')
-      + ((summary.length>SNIP||link)?`<div class="prop-links">${summary.length>SNIP?`<button class="read-more-btn" style="padding:0" onclick="svViewSummary('${s.id}')">Read full summary</button>`:''}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Open proposal ↗</a>`:''}</div>`:'');
+      + ((summary.length>SNIP||link)?`<div class="prop-links">${summary.length>SNIP?`<button class="read-more-btn" style="padding:0" onclick="svViewSummary(${jsArg(s.id)})">Read full summary</button>`:''}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Open proposal ↗</a>`:''}</div>`:'');
     const mail = s.email?`<a class="mini-link" href="mailto:${esc(s.email)}" title="Email ${esc(s.name)}">${icon('i-mail')}${esc(s.email)}</a>`:'';
     const pref = s.studentPreference?`<div class="pref-line" title="The student's preferred supervisor">⭐ Prefers ${esc(s.studentPreference)}</div>`:'';
     const deallocBtn=isAlloc&&(isAdmin||isMine)?`<div><button class="btn btn-sm btn-danger" data-action="dealloc" data-sid="${s.id}" title="Remove allocation">${icon('i-x')}Release</button></div>`:'';
@@ -4073,10 +4253,10 @@ const poolEntryFor=u=>u ? POOL.find(p=>p.uid===u.id || (p.email && u.email && lc
 function xlinksHTML(opts){
   const {acc, pool, here}=opts; const out=[];
   const q=esc(acc?.email||pool?.email||'');
-  if(here!=='pool' && pool) out.push(`<button type="button" onclick="gotoPoolEntry('${q}')" title="Open in the supervisor pool">${icon('i-users')}Pool</button>`);
-  if(here!=='semsup' && acc && adminSemester && supInSemester(acc,adminSemester) && (acc.role||'supervisor')==='supervisor') out.push(`<button type="button" onclick="gotoSemSupEntry('${q}')" title="Open in Semester supervisors (${esc(semesterLabel(adminSemester))})">${icon('i-user')}Semester list</button>`);
-  if(here!=='staff' && acc) out.push(`<button type="button" onclick="gotoStaffEntry('${q}')" title="Open the sign-in account in Staff & access">${icon('i-shield')}Account</button>`);
-  if(acc && (acc.role||'supervisor')==='supervisor'){ const n=supLoadAll(acc.id); if(n) out.push(`<button type="button" onclick="gotoStudentsOfSup('${esc(acc.id)}')" title="Their students${adminSemester?' in '+esc(semesterLabel(adminSemester)):''}">${icon('i-cap')}${n} student${n===1?'':'s'}</button>`); }
+  if(here!=='pool' && pool) out.push(`<button type="button" onclick="gotoPoolEntry(${jsArg(q)})" title="Open in the supervisor pool">${icon('i-users')}Pool</button>`);
+  if(here!=='semsup' && acc && adminSemester && supInSemester(acc,adminSemester) && (acc.role||'supervisor')==='supervisor') out.push(`<button type="button" onclick="gotoSemSupEntry(${jsArg(q)})" title="Open in Semester supervisors (${esc(semesterLabel(adminSemester))})">${icon('i-user')}Semester list</button>`);
+  if(here!=='staff' && acc) out.push(`<button type="button" onclick="gotoStaffEntry(${jsArg(q)})" title="Open the sign-in account in Staff & access">${icon('i-shield')}Account</button>`);
+  if(acc && (acc.role||'supervisor')==='supervisor'){ const n=supLoadAll(acc.id); if(n) out.push(`<button type="button" onclick="gotoStudentsOfSup(${jsArg(acc.id)})" title="Their students${adminSemester?' in '+esc(semesterLabel(adminSemester)):''}">${icon('i-cap')}${n} student${n===1?'':'s'}</button>`); }
   return out.length?`<div class="xlinks">${out.join('')}</div>`:'';
 }
 window.gotoPoolEntry=q=>{ poolQ=String(q||''); poolView='all'; poolMissF=''; gotoAdminTab('tab-pool'); };
@@ -4191,9 +4371,9 @@ function renderSemestersList(){
       <td><span class="badge badge-blue">${count}</span></td>
       <td><span class="badge badge-purple">${SUPS.filter(x=>!x.disabled && supInSemester(x,s.id)).length}</span></td>
       <td><div class="flex gap-8">
-        ${!s.isActive?`<button class="btn btn-sm" onclick="markActiveSemester('${s.id}')">Set Active</button>`:''}
-        <button class="btn btn-sm" onclick="editSemester('${s.id}')">Edit</button>
-        <button class="btn btn-sm btn-danger" onclick="delSemester('${s.id}')">Delete</button>
+        ${!s.isActive?`<button class="btn btn-sm" onclick="markActiveSemester(${jsArg(s.id)})">Set Active</button>`:''}
+        <button class="btn btn-sm" onclick="editSemester(${jsArg(s.id)})">Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="delSemester(${jsArg(s.id)})">Delete</button>
       </div></td>
     </tr>`;
   }).join('')}</tbody></table></div>`;
@@ -4285,8 +4465,8 @@ function renderCampusesList(){
       </div>
     </div>
     <div class="flex gap-8">
-      <button class="btn btn-sm" onclick="editCampus('${c.id}','${esc(c.name).replace(/'/g,"\\'")}','${esc(c.location||'').replace(/'/g,"\\'")}','${esc(c.semester||'').replace(/'/g,"\\'")}','${esc(c.year||'').replace(/'/g,"\\'")}')">Edit</button>
-      <button class="btn btn-sm btn-danger" onclick="delCampus('${c.id}')">Delete</button>
+      <button class="btn btn-sm" onclick="editCampus(${jsArg(c.id)},${jsArg(c.name)},${jsArg(c.location||'')},${jsArg(c.semester||'')},${jsArg(c.year||'')})">Edit</button>
+      <button class="btn btn-sm btn-danger" onclick="delCampus(${jsArg(c.id)})">Delete</button>
     </div></div>`).join('');
 }
 window.el=el; window.show=show; window.hide=hide;
@@ -4339,11 +4519,11 @@ function initSupervisorsTab(){
         if((before?.affiliation||'')!==affiliation) syncPoolAffiliation(editId, affiliation);
       }
       else{
-        if(!pass){ toast('Password required for new supervisor','error'); return; }
+        const np=newAccountPassword(pass); if(!np.ok){ toast(np.msg,'error'); return; }
         // Create the login on the secondary app so the admin stays signed in,
         // then write the profile as the new user (same permissions as before).
         const pApp=provisionApp(), pAuth=getAuth(pApp);
-        const cred=await createUserWithEmailAndPassword(pAuth,email,pass);
+        const cred=await createUserWithEmailAndPassword(pAuth,email,np.pass);
         const profile={name,email,altEmail,campus,supervisorType:type,role:'supervisor',semesters,disciplines,affiliation};
         try{
           await setDoc(doc(getFirestore(pApp),'users',cred.user.uid),profile);
@@ -4415,7 +4595,7 @@ function initStudentsTab(){
     try{
       if(editId){
         const b=STUDENTS.find(x=>x.id===editId)||{};
-        await updateDoc(doc(db,'students',editId),{...data,updatedAt:serverTimestamp()});
+        await updateDoc(doc(db,'students',editId),{...withEmailLc(data),updatedAt:serverTimestamp()});
         const changes=describeChanges(
           {...b, campusName:b.campusName||CAMPUSES.find(c=>c.id===b.campus)?.name||'', semesterName:b.semesterName||SEMESTERS.find(x=>x.id===b.semester)?.name||''},
           data,
@@ -4424,7 +4604,7 @@ function initStudentsTab(){
            ['proposalLink','Proposal link'],['studentPreference','Preference',1]]);
         if(changes) logAct('student.edit', name, changes, editId);
       } else {
-        const r=await addDoc(collection(db,'students'),{...data,createdAt:serverTimestamp()});
+        const r=await addDoc(collection(db,'students'),{...withEmailLc(data),createdAt:serverTimestamp()});
         logAct('student.add', name, [data.studentId, campusName, semesterName].filter(Boolean).join(' · '), r.id);
       }
       ['s-slno','s-name','s-id','s-email','s-personal-email','s-title','s-summary','s-link'].forEach(id=>{const e=el(id);if(e)e.value='';}); el('s-campus').value=''; el('s-pref').value=''; el('s-edit-id').value='';
@@ -4523,7 +4703,7 @@ function renderStudentsList(all){
     return;
   }
   const pg=pageSlice('students', students, JSON.stringify(STF)+'|'+adminSemester+'|'+adminDiscipline);
-  const supChip=(id,name,cls,role)=> name ? `<button type="button" class="badge ${cls} sup-chip" onclick="stuFilterSup('${esc(id||'')}','${esc(name).replace(/'/g,"\\'")}','${role}')" title="Show only ${esc(name)}'s students as ${role==='principal'?'principal':'co-supervisor'}">${esc(name)}</button>` : '<span class="text-xs text-muted">—</span>';
+  const supChip=(id,name,cls,role)=> name ? `<button type="button" class="badge ${cls} sup-chip" onclick="stuFilterSup(${jsArg(id||'')},${jsArg(name)},${jsArg(role)})" title="Show only ${esc(name)}'s students as ${role==='principal'?'principal':'co-supervisor'}">${esc(name)}</button>` : '<span class="text-xs text-muted">—</span>';
   const sx=sxSave(e);
   e.innerHTML=`<div class="scroll-wrap"><div class="tw scroll-box" tabindex="0" aria-label="Students table"><table class="stu-table lead2"><thead><tr><th>#</th><th>Student</th><th>ID</th><th>Email</th><th>Campus</th><th>Discipline</th><th>Semester</th><th>Status</th><th>Notes</th><th>Proposal Title</th><th>Principal</th><th>Co-Sup</th><th>Preference</th><th>Link</th><th>Actions</th></tr></thead><tbody>${pg.rows.map(s=>{
     const cn=CAMPUSES.find(c=>c.id===s.campus)?.name||'—';
@@ -4531,8 +4711,8 @@ function renderStudentsList(all){
     const isInactive = s.active===false;
     const statusBadge = isInactive?`<span class="badge badge-red">Inactive</span>`:`<span class="badge badge-green">Active</span>`;
     const toggleBtn = isInactive
-      ? `<button class="btn btn-sm" onclick="toggleStudentActive('${s.id}',true)">Activate</button>`
-      : `<button class="btn btn-sm" onclick="toggleStudentActive('${s.id}',false)">Deactivate</button>`;
+      ? `<button class="btn btn-sm" onclick="toggleStudentActive(${jsArg(s.id)},true)">Activate</button>`
+      : `<button class="btn btn-sm" onclick="toggleStudentActive(${jsArg(s.id)},false)">Deactivate</button>`;
     return `<tr class="${isInactive?'row-off':''}"><td class="text-xs text-muted">${s.slNo||''}</td><td class="fw-600">${esc(s.name)}</td><td class="text-xs text-muted">${esc(s.studentId)}</td>
     <td class="text-xs">${s.email?`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`:'<span class="text-muted">—</span>'}${s.personalEmail?`<div class="text-xs"><a href="mailto:${esc(s.personalEmail)}">${esc(s.personalEmail)}</a> <span class="text-muted">(personal)</span></div>`:''}</td>
     <td><span class="badge badge-gray">${esc(cn)}</span></td>
@@ -4544,8 +4724,8 @@ function renderStudentsList(all){
     <td>${supChip(s.principalSupervisorId,s.principalSupervisorName,'badge-blue','principal')}</td>
     <td>${supChip(s.coSupervisorId,s.coSupervisorName,'badge-purple','co')}</td>
     <td>${s.studentPreference?`<span class="pref-warn">⭐ ${esc(s.studentPreference)}</span>`:'<span class="text-xs text-muted">—</span>'}</td>
-    <td>${s.proposalLink?`<a href="${esc(s.proposalLink)}" target="_blank" class="btn btn-sm btn-ghost" title="Open proposal">${icon('i-ext')}</a>`:'—'}</td>
-    <td><div class="flex gap-8"><button class="btn btn-sm" onclick="editStudent('${s.id}')">${icon('i-edit')}Edit</button>${toggleBtn}${s.principalSupervisorId?`<button class="btn btn-sm" onclick="clearAlloc('${s.id}')">Clear</button>`:''}<button class="btn btn-sm btn-ghost" onclick="showHistory('${s.id}','${esc(s.name).replace(/'/g,"\\'")}')" title="Change history">${icon('i-history')}</button><button class="btn btn-sm btn-danger" onclick="delStudent('${s.id}')" title="Delete">${icon('i-trash')}</button></div></td></tr>`;
+    <td>${safeUrl(s.proposalLink)?`<a href="${esc(safeUrl(s.proposalLink))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost" title="Open proposal">${icon('i-ext')}</a>`:'—'}</td>
+    <td><div class="flex gap-8"><button class="btn btn-sm" onclick="editStudent(${jsArg(s.id)})">${icon('i-edit')}Edit</button>${toggleBtn}${s.principalSupervisorId?`<button class="btn btn-sm" onclick="clearAlloc(${jsArg(s.id)})">Clear</button>`:''}<button class="btn btn-sm btn-ghost" onclick="showHistory(${jsArg(s.id)},${jsArg(s.name)})" title="Change history">${icon('i-history')}</button><button class="btn btn-sm btn-danger" onclick="delStudent(${jsArg(s.id)})" title="Delete">${icon('i-trash')}</button></div></td></tr>`;
   }).join('')}</tbody></table></div></div>${pagerHTML(pg,'students')}`;
   sxRestore(e,sx,pgKey(pg));
   bindPager(e,'students',()=>renderStudentsList(scopedStudentsForAdmin()), el('students-filters'));
@@ -4657,8 +4837,8 @@ async function addNotes(students, category, text){
 function noteCellHTML(s){
   if(NOTES_STATE==='denied'||NOTES_STATE==='error') return `<span class="text-xs text-muted" title="Student notes could not be loaded">—</span>`;
   const ns=notesFor(s);
-  if(!ns.length) return `<button class="btn btn-sm btn-ghost" onclick="openNotes('${s.id}')" title="Add a note for this student">${icon('i-edit')}Add</button>`;
-  return `<button class="note-peek" onclick="openNotes('${s.id}')" title="${esc(ns[0].text)}">${noteBadge(ns[0].category)}<span class="note-snip">${esc(ns[0].text)}</span>${ns.length>1?`<span class="text-xs text-muted">+${ns.length-1} more</span>`:''}</button>`;
+  if(!ns.length) return `<button class="btn btn-sm btn-ghost" onclick="openNotes(${jsArg(s.id)})" title="Add a note for this student">${icon('i-edit')}Add</button>`;
+  return `<button class="note-peek" onclick="openNotes(${jsArg(s.id)})" title="${esc(ns[0].text)}">${noteBadge(ns[0].category)}<span class="note-snip">${esc(ns[0].text)}</span>${ns.length>1?`<span class="text-xs text-muted">+${ns.length-1} more</span>`:''}</button>`;
 }
 
 /* ── Notes for one student (modal) ── */
@@ -4679,8 +4859,8 @@ function resetNoteForm(){
 function noteItemHTML(n, s){
   const elsewhere = s && n.studentDocId!==s.id && n.semesterName ? ` · from ${esc(n.semesterName)}` : '';
   return `<div class="note-item"><div class="note-meta">${noteBadge(n.category)}<span class="text-xs text-muted">${esc(fmtDate(n.at))} · ${esc(n.by||'Admin')}${n.editedAt?' · edited':''}${elsewhere}</span><div class="spacer"></div>
-    <button class="btn btn-sm btn-ghost" onclick="startEditNote('${n.id}')" title="Edit note">${icon('i-edit')}</button>
-    <button class="btn btn-sm btn-ghost" onclick="delNote('${n.id}')" title="Delete note">${icon('i-trash')}</button></div>
+    <button class="btn btn-sm btn-ghost" onclick="startEditNote(${jsArg(n.id)})" title="Edit note">${icon('i-edit')}</button>
+    <button class="btn btn-sm btn-ghost" onclick="delNote(${jsArg(n.id)})" title="Delete note">${icon('i-trash')}</button></div>
     <div class="note-text">${esc(n.text)}</div></div>`;
 }
 function renderNoteModal(){
@@ -4838,7 +5018,7 @@ function renderNotesList(){
       <td>${noteBadge(n.category)}</td>
       <td class="note-cell">${esc(n.text)}</td>
       <td class="text-xs">${esc(n.by||'—')}</td>
-      <td><div class="flex gap-8">${s?`<button class="btn btn-sm" onclick="editNoteFromList('${n.id}')">${icon('i-edit')}Edit</button>`:''}<button class="btn btn-sm btn-danger" onclick="delNote('${n.id}')" title="Delete note">${icon('i-trash')}</button></div></td></tr>`;
+      <td><div class="flex gap-8">${s?`<button class="btn btn-sm" onclick="editNoteFromList(${jsArg(n.id)})">${icon('i-edit')}Edit</button>`:''}<button class="btn btn-sm btn-danger" onclick="delNote(${jsArg(n.id)})" title="Delete note">${icon('i-trash')}</button></div></td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 
@@ -4878,7 +5058,7 @@ async function handleCSV(file){
     <button class="btn btn-sm" id="cancel-csv" style="margin-left:6px">Cancel</button></div>
   <div class="tw mt-8"><table><thead><tr><th>#</th><th>Name</th><th>ID</th><th>Campus</th><th>Discipline</th><th>Semester</th><th>Proposal</th></tr></thead><tbody>${students.slice(0,8).map(s=>`<tr><td>${s.slNo}</td><td>${esc(s.name)}</td><td>${esc(s.studentId)}</td><td>${esc(s.campusName||'—')}</td><td>${s.discipline?discBadge(s.discipline):'<span class="badge badge-amber">Not set</span>'}</td><td>${esc(s.semesterName||'—')}</td><td class="pc">${esc(s.proposalTitle)}</td></tr>`).join('')}${students.length>8?`<tr><td colspan="7" class="text-muted text-xs" style="text-align:center">…and ${students.length-8} more</td></tr>`:''}</tbody></table></div>`;
   show('csv-preview');
-  el('confirm-csv').onclick=async()=>{ try{ const batch=writeBatch(db); students.forEach(s=>{const r=doc(collection(db,'students'));batch.set(r,{...s,createdAt:serverTimestamp()});}); await batch.commit(); logAct('student.import', `${students.length} students`, `From ${file.name||'CSV'} into ${fallbackSemName}`); const snap=await getDocs(query(collection(db,'students'),orderBy('slNo'))); STUDENTS=snap.docs.map(d=>({id:d.id,...d.data()})); renderStudentsList(scopedStudentsForAdmin()); hide('csv-preview'); toast(`Imported ${students.length} students`,'success'); }catch(e){ toast('Import error: '+e.message,'error'); } };
+  el('confirm-csv').onclick=async()=>{ try{ const batch=writeBatch(db); students.forEach(s=>{const r=doc(collection(db,'students'));batch.set(r,{...withEmailLc(s),createdAt:serverTimestamp()});}); await batch.commit(); logAct('student.import', `${students.length} students`, `From ${file.name||'CSV'} into ${fallbackSemName}`); const snap=await getDocs(query(collection(db,'students'),orderBy('slNo'))); STUDENTS=snap.docs.map(d=>({id:d.id,...d.data()})); renderStudentsList(scopedStudentsForAdmin()); hide('csv-preview'); toast(`Imported ${students.length} students`,'success'); }catch(e){ toast('Import error: '+e.message,'error'); } };
   el('cancel-csv').onclick=()=>hide('csv-preview');
 }
 
@@ -4931,10 +5111,10 @@ async function renderAllocations(){
     <td><div class="fw-600">${esc(s.name)}</div><div class="text-xs text-muted">${esc(s.studentId)}</div></td>
     <td><span class="badge badge-gray">${esc(cn)}</span>${s.discipline?' '+discBadge(s.discipline):' <span class="badge badge-amber">No discipline</span>'}<br><span class="badge badge-purple" style="margin-top:4px">${esc(sn)}</span></td>
     <td><div class="pc text-sm">${esc(s.proposalTitle||'—')}</div>${s.proposalSummary?`<span class="text-xs text-muted">Has summary</span>`:''}</td>
-    <td><select class="sup-select" onchange="aPrincipal('${s.id}',this)"><option value="">— Unassigned —</option>${supOptsFor(s,s.principalSupervisorId)}</select></td>
-    <td><select class="sup-select" onchange="aCo('${s.id}',this)"><option value="">— None —</option>${supOptsFor(s,s.coSupervisorId)}</select></td>
+    <td><select class="sup-select" onchange="aPrincipal(${jsArg(s.id)},this)"><option value="">— Unassigned —</option>${supOptsFor(s,s.principalSupervisorId)}</select></td>
+    <td><select class="sup-select" onchange="aCo(${jsArg(s.id)},this)"><option value="">— None —</option>${supOptsFor(s,s.coSupervisorId)}</select></td>
     <td class="text-xs">${lastAssignedCell(s)}</td>
-    <td><div class="flex gap-8"><button class="btn btn-sm btn-ghost" onclick="showHistory('${s.id}','${esc(s.name).replace(/'/g,"\\'")}')" title="Who changed this student's allocation">${icon('i-history')}History</button>${s.principalSupervisorId?`<button class="btn btn-sm btn-danger" onclick="clearAlloc('${s.id}').then(()=>renderAllocations())">Clear</button>`:''}</div></td></tr>`;
+    <td><div class="flex gap-8"><button class="btn btn-sm btn-ghost" onclick="showHistory(${jsArg(s.id)},${jsArg(s.name)})" title="Who changed this student's allocation">${icon('i-history')}History</button>${s.principalSupervisorId?`<button class="btn btn-sm btn-danger" onclick="clearAlloc(${jsArg(s.id)}).then(()=>renderAllocations())">Clear</button>`:''}</div></td></tr>`;
   }).join('');
   ALLOC_ROWS=students;
   // Set current selections
@@ -5063,7 +5243,7 @@ async function renderBySupervisor(refetch=true){
       ? `<div class="tw mt-8"><table><thead><tr><th>#</th><th>Student</th><th>ID</th><th>Email</th><th>Campus</th><th>Role</th><th>Proposal Title</th></tr></thead><tbody>${allRows}</tbody></table></div>`
       : `<div class="text-muted text-sm" style="padding:10px 4px">No students selected yet.</div>`;
     return `<div class="card mb-16">
-      <div class="card-header" style="cursor:pointer" onclick="toggleBysup('${r.sup.id}')">
+      <div class="card-header" style="cursor:pointer" onclick="toggleBysup(${jsArg(r.sup.id)})">
         <div class="flex items-center gap-12" style="flex-wrap:wrap">
           <h3 style="margin:0">${esc(r.sup.name||'(unknown)')}${cn?` <span class="text-xs text-muted">· ${esc(cn)}</span>`:''}</h3> ${supDiscBadges(r.sup)}
           <span class="badge ${tot?'badge-green':'badge-gray'}">${tot} student${tot===1?'':'s'} total</span>
@@ -5569,11 +5749,11 @@ function renderSemSupRows(){
       <td>${loadCellHTML(L.c[s.id]||0, supLimit(s,'c',sem), supOwnLimit(s,'c',sem)!==null, canBeC(t))}</td>
       <td>${s.disabled?'<span class="text-xs text-muted">—</span>':accessBadge(s,sem)}</td>
       <td><div class="flex gap-8" style="flex-wrap:wrap;justify-content:flex-end">
-        <button class="btn btn-sm" onclick="semSupLimits(['${s.id}'])" title="How many students ${esc(s.name||'')} may take in ${esc(semesterLabel(sem))}">${icon('i-sliders')}Limits</button>
-        ${s.disabled?'':`<button class="btn btn-sm" onclick="supAccess('${s.id}')" title="When they see the students">${icon('i-eye')}</button>`}
-        ${!s.disabled&&s.email?`<button class="btn btn-sm btn-soft" onclick="inviteSup('${s.id}')" title="Email the Assign Supervisor link">${icon('i-send')}</button>`:''}
-        <button class="btn btn-sm" onclick="staffEditSup('${s.id}')" title="Edit the account (Staff & access)">${icon('i-edit')}</button>
-        <button class="btn btn-sm btn-danger" onclick="toggleSupSemester('${s.id}')" title="Remove from ${esc(semesterLabel(sem))}">${icon('i-x')}Remove</button>
+        <button class="btn btn-sm" onclick="semSupLimits([${jsArg(s.id)}])" title="How many students ${esc(s.name||'')} may take in ${esc(semesterLabel(sem))}">${icon('i-sliders')}Limits</button>
+        ${s.disabled?'':`<button class="btn btn-sm" onclick="supAccess(${jsArg(s.id)})" title="When they see the students">${icon('i-eye')}</button>`}
+        ${!s.disabled&&s.email?`<button class="btn btn-sm btn-soft" onclick="inviteSup(${jsArg(s.id)})" title="Email the Assign Supervisor link">${icon('i-send')}</button>`:''}
+        <button class="btn btn-sm" onclick="staffEditSup(${jsArg(s.id)})" title="Edit the account (Staff & access)">${icon('i-edit')}</button>
+        <button class="btn btn-sm btn-danger" onclick="toggleSupSemester(${jsArg(s.id)})" title="Remove from ${esc(semesterLabel(sem))}">${icon('i-x')}Remove</button>
       </div></td></tr>`;
   }).join('')}</tbody></table></div></div>${pagerHTML(pg,'supervisors')}`:`<div class="text-muted text-sm" style="padding:16px">No supervisors match these filters.${semSupQ||supTypeF||supCampusF||supAffF?' <button class="read-more-btn" data-ss-reset>Clear filters</button>':''}</div>`);
   sxRestore(e,sx,pgKey(pg));
@@ -7432,14 +7612,14 @@ async function regAct(r, act, btn){
       if(!['approved'].includes(r.status) || !r.decision?.outcome){ fail('An account can only be created for an approved registration.'); return; }
       const dn=v('ra-name'), email=v('ra-email'), pass=el('ra-pass').value, campus=v('ra-campus'), type=v('ra-type'), semesters=readSemChecks('ra-sem-box');
       if(!dn || !email){ fail('Display name and sign-in email are required.'); return; }
-      if(pass.length<6){ fail('Set a temporary password of at least 6 characters.'); return; }
+      const np=newAccountPassword(pass); if(!np.ok){ fail(np.msg); return; }
       const disciplines=readDiscChecks('ra-disc');
       if(!disciplines.length){ fail('Tick the discipline(s) this supervisor covers — Business, Accounting, IT and/or Early Childhood Education.'); return; }
       if(type!=='co' && !campus){ fail('Choose a campus — principal supervisors can only take students from their own campus.'); return; }
       if(Array.isArray(semesters) && !semesters.length && !confirm('No semester is ticked, so this supervisor will not appear in any semester\'s list yet. Continue?')) return;
       const pApp=provisionApp(), pAuth=getAuth(pApp);
       let cred;
-      try{ cred=await createUserWithEmailAndPassword(pAuth,email,pass); }
+      try{ cred=await createUserWithEmailAndPassword(pAuth,email,np.pass); }
       catch(e){ fail(String(e.code||'').includes('email-already-in-use') ? 'A sign-in account already exists for that email address.' : 'Could not create the account: '+String(e.message||'').replace('Firebase:','').trim()); return; }
       const profile={name:dn,email,altEmail:'',campus,supervisorType:type,role:'supervisor',semesters,disciplines,registrationId:r.id};
       try{ await setDoc(doc(getFirestore(pApp),'users',cred.user.uid),profile); }
@@ -7451,7 +7631,7 @@ async function regAct(r, act, btn){
       const snap=await getDocs(query(collection(db,'users'),where('role','==','supervisor'))); SUPS=snap.docs.map(d=>({id:d.id,...d.data()}));
       renderSupervisorsList(); renderPrefDropdown(); renderOfficers();
       closeReg(); toast(`${dn} can now sign in`,'success');
-      if(confirm(`${dn} can now sign in.\n\nOpen an email to send them the Assign Supervisor link? (Send the temporary password separately.)`)) openEmailComposer([{name:dn,email}], dn, 'invite');
+      if(confirm(`${dn} can now sign in.\n\nOpen an email to send them the Assign Supervisor link? (They sign in with an email link, so there is no password to send.)`)) openEmailComposer([{name:dn,email}], dn, 'invite');
     }
   }catch(e){
     console.error('Registration action refused:', act, e.code, e.message, e);
@@ -7549,8 +7729,8 @@ function renderOfficers(){
   const rows=[...OFFICERS].sort((a,b)=>rank(a)-rank(b) || String(a.name||'').localeCompare(String(b.name||'')));
   list.innerHTML = rows.length ? `<div class="tw"><table><thead><tr><th>Officer</th><th>Stages</th><th></th></tr></thead><tbody>${rows.map(o=>`<tr style="${o.disabled?'opacity:.6':''}">
       <td><div class="fw-600">${esc(o.name||'—')}</div><div class="text-xs text-muted">${esc(o.email||'')} · ${roleLbl(o)}${o.disabled?' · disabled':''}</div></td>
-      <td>${(o.officeRoles||[]).map(k=>`<span class="badge badge-blue stage-chip">${esc(STAGES[k]||k)}<button type="button" onclick="removeOfficerStage('${o.id}','${k}')" title="Remove ${esc(o.name||o.email)} from the ${esc(STAGES[k]||k)} stage" aria-label="Remove from ${esc(STAGES[k]||k)}">×</button></span>`).join('')}${o.officeSchool?`<div class="text-xs text-muted">${esc(o.officeSchool)}</div>`:''}</td>
-      <td><div class="flex gap-8"><button class="btn btn-sm" onclick="editOfficer('${o.id}')">Edit</button><button class="btn btn-sm btn-danger" onclick="removeOfficer('${o.id}')" title="Remove from every review stage">Remove</button></div></td></tr>`).join('')}</tbody></table></div>`
+      <td>${(o.officeRoles||[]).map(k=>`<span class="badge badge-blue stage-chip">${esc(STAGES[k]||k)}<button type="button" onclick="removeOfficerStage(${jsArg(o.id)},${jsArg(k)})" title="Remove ${esc(o.name||o.email)} from the ${esc(STAGES[k]||k)} stage" aria-label="Remove from ${esc(STAGES[k]||k)}">×</button></span>`).join('')}${o.officeSchool?`<div class="text-xs text-muted">${esc(o.officeSchool)}</div>`:''}</td>
+      <td><div class="flex gap-8"><button class="btn btn-sm" onclick="editOfficer(${jsArg(o.id)})">Edit</button><button class="btn btn-sm btn-danger" onclick="removeOfficer(${jsArg(o.id)})" title="Remove from every review stage">Remove</button></div></td></tr>`).join('')}</tbody></table></div>`
     : `<div class="alert alert-warning" style="margin:0">No officers yet, so every stage currently falls to the administrators.</div>`;
 }
 function fillOfficerForm(uid){
@@ -7615,9 +7795,9 @@ async function saveOfficer(){
     } else {
       name=el('of-name').value.trim(); const email=el('of-email').value.trim(), pass=el('of-pass').value;
       if(!name || !email){ toast('Name and email are required for a new account','error'); return; }
-      if(pass.length<6){ toast('Password must be at least 6 characters','error'); return; }
+      const np=newAccountPassword(pass); if(!np.ok){ toast(np.msg,'error'); return; }
       const pApp=provisionApp(), pAuth=getAuth(pApp);
-      const cred=await createUserWithEmailAndPassword(pAuth,email,pass);
+      const cred=await createUserWithEmailAndPassword(pAuth,email,np.pass);
       const profile={name,email,role:'officer',officeRoles:roles,officeSchool:school};
       try{ await setDoc(doc(getFirestore(pApp),'users',cred.user.uid),profile); }
       catch(err){ await setDoc(doc(db,'users',cred.user.uid),profile); }
@@ -7975,19 +8155,19 @@ function staffRowHTML(u){
   const r=userRole(u), me=u.id===PROFILE?.uid;
   const cn=CAMPUSES.find(c=>c.id===u.campus)?.name;
   const status=u.disabled?`<span class="badge badge-red badge-dot">Disabled</span>`:`<span class="badge badge-green badge-dot">Enabled</span>`;
-  const nm=esc(u.name||u.email||'—').replace(/'/g,"\\'");
+  const nmRaw=u.name||u.email||'—', nm=esc(nmRaw);
   const a=[];
   if(r==='supervisor'){
-    a.push(`<button class="btn btn-sm" onclick="staffEditSup('${u.id}')">${icon('i-edit')}Edit</button>`);
-    if(!u.disabled && u.email) a.push(`<button class="btn btn-sm btn-soft" onclick="inviteSup('${u.id}')" title="Email this supervisor the Assign Supervisor link">${icon('i-send')}Send link</button>`);
+    a.push(`<button class="btn btn-sm" onclick="staffEditSup(${jsArg(u.id)})">${icon('i-edit')}Edit</button>`);
+    if(!u.disabled && u.email) a.push(`<button class="btn btn-sm btn-soft" onclick="inviteSup(${jsArg(u.id)})" title="Email this supervisor the Assign Supervisor link">${icon('i-send')}Send link</button>`);
   }
-  if(r==='supervisor' || r==='officer' || r==='admin') a.push(`<button class="btn btn-sm" onclick="staffStages('${u.id}')" title="Registration review stages">${icon('i-clip')}Review stages</button>`);
+  if(r==='supervisor' || r==='officer' || r==='admin') a.push(`<button class="btn btn-sm" onclick="staffStages(${jsArg(u.id)})" title="Registration review stages">${icon('i-clip')}Review stages</button>`);
   if(!me){
-    a.push(`<button class="btn btn-sm btn-soft" onclick="staffRole('${u.id}')" title="Make this person an administrator, a supervisor or a review-only officer">${icon('i-shield')}Change role</button>`);
-    if(r!=='admin') a.push(`<button class="btn btn-sm" onclick="staffToggle('${u.id}',${u.disabled?'false':'true'})">${u.disabled?'Enable':'Disable'}</button>`);
+    a.push(`<button class="btn btn-sm btn-soft" onclick="staffRole(${jsArg(u.id)})" title="Make this person an administrator, a supervisor or a review-only officer">${icon('i-shield')}Change role</button>`);
+    if(r!=='admin') a.push(`<button class="btn btn-sm" onclick="staffToggle(${jsArg(u.id)},${u.disabled?'false':'true'})">${u.disabled?'Enable':'Disable'}</button>`);
   }
-  a.push(`<button class="btn btn-sm btn-ghost" onclick="showHistory('${u.id}','${nm}')" title="Change history">${icon('i-history')}</button>`);
-  if(!me) a.push(`<button class="btn btn-sm btn-danger" onclick="staffDelete('${u.id}')" title="Delete this account">${icon('i-trash')}</button>`);
+  a.push(`<button class="btn btn-sm btn-ghost" onclick="showHistory(${jsArg(u.id)},${jsArg(nmRaw)})" title="Change history">${icon('i-history')}</button>`);
+  if(!me) a.push(`<button class="btn btn-sm btn-danger" onclick="staffDelete(${jsArg(u.id)})" title="Delete this account">${icon('i-trash')}</button>`);
   const semInfo = r==='supervisor' ? `<div class="text-xs text-muted" style="margin-top:3px">${esc(semListLabel(u))}</div>` : '';
   const links = r==='supervisor' ? xlinksHTML({acc:u, pool:poolEntryFor(u), here:'staff'}) : '';
   return `<tr style="${u.disabled?'opacity:.6':''}">
@@ -8147,12 +8327,12 @@ window.staffToggle=async(id,disable)=>{
 async function addAdminAccount(){
   const name=el('st-name').value.trim(), email=el('st-email').value.trim(), pass=el('st-pass').value;
   if(!name||!email){ toast('Name and email are required','error'); return; }
-  if(pass.length<6){ toast('Password must be at least 6 characters','error'); return; }
-  if(!confirm(`Create an administrator account for ${name} (${email})?`)) return;
+  const np=newAccountPassword(pass); if(!np.ok){ toast(np.msg,'error'); return; }
+  if(!confirm(`Create an administrator account for ${name} (${email})?\n\nOnly the app owner can create administrators once the new rules are published.`)) return;
   const btn=el('st-add-btn'); btn.disabled=true;
   try{
     const pApp=provisionApp(), pAuth=getAuth(pApp);
-    const cred=await createUserWithEmailAndPassword(pAuth,email,pass);
+    const cred=await createUserWithEmailAndPassword(pAuth,email,np.pass);
     const profile={name,email,role:'admin',campus:null};
     try{ await setDoc(doc(getFirestore(pApp),'users',cred.user.uid),profile); }
     catch(err){ await setDoc(doc(db,'users',cred.user.uid),profile); }
@@ -9193,28 +9373,28 @@ function renderPoolRows(){
     const stCell = st==='invited'
       ? `<span class="badge badge-blue badge-dot">On the list</span>${acc?`<div class="text-xs text-muted" style="margin-top:3px">${esc(TYPE_LBL[acc.supervisorType||'both'])}</div>`:''}${C.canAccess&&acc?accessBadge(acc,poolSem):''}`
       : st==='selected'
-      ? `<span class="badge badge-purple badge-dot">Selected${role?' as '+esc(ROLE_WORD[role]||role):''}</span>${C.canSelect?`<div style="margin-top:5px">${selAsHTML(p,`data-pool-role="${p.id}"`,'Change role…')}</div>`:''}`
+      ? `<span class="badge badge-purple badge-dot">Selected${role?' as '+esc(ROLE_WORD[role]||role):''}</span>${C.canSelect?`<div style="margin-top:5px">${selAsHTML(p,`data-pool-role="${esc(p.id)}"`,'Change role…')}</div>`:''}`
       : `<span class="text-xs text-muted">Not selected</span>`;
     const disc=(p.disciplines||[]).length ? p.disciplines.map(d=>discBadge(d)).join(' ') : '<span class="badge badge-amber">Discipline not set</span>';
     const sdCur=poolSelDisc(p,poolSem);
     const semDisc = !poolSem || !poolMultiDisc(p) ? ''
-      : C.canSelect && p.active!==false ? `<div class="pool-semdisc" style="margin-top:6px"><div class="text-xs text-muted" style="margin-bottom:2px">For ${esc(semLbl)}:</div>${semDiscSelHTML(p,`data-pool-semdisc="${p.id}"`)}</div>`
+      : C.canSelect && p.active!==false ? `<div class="pool-semdisc" style="margin-top:6px"><div class="text-xs text-muted" style="margin-bottom:2px">For ${esc(semLbl)}:</div>${semDiscSelHTML(p,`data-pool-semdisc="${esc(p.id)}"`)}</div>`
       : sdCur.length ? `<div class="text-xs" style="margin-top:5px">For ${esc(semLbl)}: <strong>${esc(sdCur.map(discLabel).join(' & '))} only</strong></div>` : '';
     const main=[], more=[], nm=esc(poolName(p)), hasNote=!!(p.adminNote?.text||p.adminNote?.rec);
     if(C.canSelect && p.active!==false && st!=='invited'){
-      if(st==='selected') main.push(`<button class="btn btn-sm" data-pool-act="unselect" data-id="${p.id}">Unselect</button>`);
-      else main.push(selAsHTML(p,`data-pool-selas="${p.id}"`,'Select as…'));
+      if(st==='selected') main.push(`<button class="btn btn-sm" data-pool-act="unselect" data-id="${esc(p.id)}">Unselect</button>`);
+      else main.push(selAsHTML(p,`data-pool-selas="${esc(p.id)}"`,'Select as…'));
     }
-    if(C.canInvite && p.active!==false && st!=='invited') main.push(`<button class="btn btn-sm ${st==='selected'?'btn-primary':''}" data-pool-act="invite" data-id="${p.id}" title="Put ${nm} on the ${esc(semesterLabel(poolSem))} list">${icon('i-userplus')}Add to semester</button>`);
-    if(C.canAccess && st==='invited' && acc) main.push(`<button class="btn btn-sm" data-pool-act="access" data-id="${p.id}" title="When ${nm} sees the students">${icon('i-eye')}Student access</button>`);
-    const ib=(act,ic,tip,cls='')=>`<button class="btn btn-sm btn-ghost btn-ic ${cls}" data-pool-act="${act}" data-id="${p.id}" title="${tip}" aria-label="${tip}">${icon(ic)}</button>`;
+    if(C.canInvite && p.active!==false && st!=='invited') main.push(`<button class="btn btn-sm ${st==='selected'?'btn-primary':''}" data-pool-act="invite" data-id="${esc(p.id)}" title="Put ${nm} on the ${esc(semesterLabel(poolSem))} list">${icon('i-userplus')}Add to semester</button>`);
+    if(C.canAccess && st==='invited' && acc) main.push(`<button class="btn btn-sm" data-pool-act="access" data-id="${esc(p.id)}" title="When ${nm} sees the students">${icon('i-eye')}Student access</button>`);
+    const ib=(act,ic,tip,cls='')=>`<button class="btn btn-sm btn-ghost btn-ic ${cls}" data-pool-act="${act}" data-id="${esc(p.id)}" title="${tip}" aria-label="${tip}">${icon(ic)}</button>`;
     if(C.canEmail && p.email) more.push(ib('email','i-mail',`Email ${nm}, e.g. to ask for more information`));
     if(C.canComment) more.push(ib('note','i-edit',hasNote?'Edit the note for the Associate Dean Research':'Write a note for the Associate Dean Research',hasNote?'has-note':''));
     if(C.canComment && p.active!==false) more.push(ib('shortlist','i-list',`Add ${nm} to a shortlist for the Associate Dean Research`));
     more.push(ib('view','i-eye',`All details for ${nm}`));
     return `<tr class="${st==='selected'?'row-sel':st==='invited'?'row-inv':''}" style="${p.active===false?'opacity:.55':''}">
-      <td><input type="checkbox" data-pool-check="${p.id}" ${POOL_CHECK.has(p.id)?'checked':''} style="width:auto"/></td>
-      <td class="pool-who"><div class="pool-name-row"><button type="button" class="pool-name" data-pool-act="view" data-id="${p.id}" title="All details for ${esc(poolName(p))}">${esc(poolName(p))}</button>${affBadge(poolAff(p))}${p.active===false?'<span class="badge badge-gray">Inactive</span>':''}</div>${p.position||p.institution?`<div class="pool-sub">${esc([p.position,p.institution].filter(Boolean).join(' · '))}</div>`:''}<div class="pool-mail">${p.email?esc(p.email):'<span class="c-amber">No email</span>'}</div>${hdrChipsHTML(p)}${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=profileLinksHTML(p); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr}</div>`:''; })()}
+      <td><input type="checkbox" data-pool-check="${esc(p.id)}" ${POOL_CHECK.has(p.id)?'checked':''} style="width:auto"/></td>
+      <td class="pool-who"><div class="pool-name-row"><button type="button" class="pool-name" data-pool-act="view" data-id="${esc(p.id)}" title="All details for ${esc(poolName(p))}">${esc(poolName(p))}</button>${affBadge(poolAff(p))}${p.active===false?'<span class="badge badge-gray">Inactive</span>':''}</div>${p.position||p.institution?`<div class="pool-sub">${esc([p.position,p.institution].filter(Boolean).join(' · '))}</div>`:''}<div class="pool-mail">${p.email?esc(p.email):'<span class="c-amber">No email</span>'}</div>${hdrChipsHTML(p)}${(()=>{ const cv=safeUrl(poolCv(p)), fo=!cv&&safeUrl(p.docFolder), pr=profileLinksHTML(p); return cv||fo||pr?`<div class="text-xs pool-links">${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}CV</a>`:''}${fo?`<a href="${esc(fo)}" target="_blank" rel="noopener noreferrer">${icon('i-file','ic-sm')}Documents</a>`:''}${pr}</div>`:''; })()}
         <div class="pool-meta">${esc(srcLbl[p.source]||p.source||'Source not recorded')}${p.source==='link'&&p.linkLabel?` (${esc(p.linkLabel)})`:''}${p.selfUpdatedAt&&p.source!=='link'?' · <span title="They updated their details through a staff self-add link">updated by them via a staff link</span>':''}${p.outcome==='Conditionally Approved'?' · <span class="c-amber">Conditional</span>':''}${acc?(acc.disabled?' · account disabled':(p.source==='account'?'':' · has an account')):' · no account yet'}</div>${poolMailedHTML(p)}${poolMissF?poolMissHTML(p):''}${poolNoteHTML(p)}${slPoolChipsHTML(p)}${adminHere?xlinksHTML({acc, pool:p, here:'pool'}):''}</td>
       <td class="pool-disc"><div class="pool-discs">${disc}</div>${semDisc}<div class="text-xs text-muted" style="margin-top:5px">Applied as ${esc(LEVEL_SHORT[p.level]||p.level||'—')}</div>${poolRecHTML(p)}<div class="pool-camp" title="Campus">${icon('i-building')}<span>${(p.campusNames||[]).length?esc(p.campusNames.join(', ')):'No campus given'}</span></div></td>
       <td class="pool-prevcell">${poolPrevHTML(p,cmpSem)}</td>
@@ -9291,6 +9471,14 @@ function poolBulk(kind, role){
 }
 
 /* ── Invite (admin): create the account if needed, put them on the semester list, email them ── */
+/* A typed password must be at least 10 characters; an empty box gets a long
+   random one that nobody is told, because the person signs in by email link. */
+function newAccountPassword(typed){
+  const p=String(typed||'');
+  if(!p) return {ok:true,pass:randomPassword()};
+  if(p.length<10) return {ok:false,msg:'A password must be at least 10 characters. Or leave it empty: they can sign in with an email link.'};
+  return {ok:true,pass:p};
+}
 function randomPassword(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!#%+', n=crypto.getRandomValues(new Uint32Array(20)); return [...n].map(x=>a[x%a.length]).join(''); }
 async function invitePool(list, sem){
   sem = sem || poolSem;
@@ -9311,7 +9499,7 @@ async function invitePoolInner(list, admin){
   const noDisc=list.filter(p=>!(p.disciplines||[]).length);
   const newAcc=list.filter(p=>!poolAccount(p));
   const roles=list.map(p=>poolSelRole(p,poolSem)).filter(Boolean);
-  if(!confirm(`Add ${list.length} supervisor(s) to the ${semesterLabel(poolSem)} list, so they can select students?\n\n• ${newAcc.length} new sign-in account(s) will be created; each new person gets an email from the system to set their own password.${roles.length?`\n• Their role is set to the one chosen when they were selected (principal / associate).`:''}${noDisc.length?`\n• ${noDisc.length} have no discipline set and will be offered for both Business and IT students.`:''}\n• They will see the students ${ruleText(semAccessRule(poolSem))} (change this under "When invited supervisors see students").\n\nYour email app then opens with an invitation to send them.`)) return;
+  if(!confirm(`Add ${list.length} supervisor(s) to the ${semesterLabel(poolSem)} list, so they can select students?\n\n• ${newAcc.length} new sign-in account(s) will be created; each new person signs in with an email link sent to their address (no password to set).${roles.length?`\n• Their role is set to the one chosen when they were selected (principal / associate).`:''}${noDisc.length?`\n• ${noDisc.length} have no discipline set and will be offered for both Business and IT students.`:''}\n• They will see the students ${ruleText(semAccessRule(poolSem))} (change this under "When invited supervisors see students").\n\nYour email app then opens with an invitation to send them.`)) return;
   const done=[], failed=[];
   for(const p of list){
     try{
@@ -9342,7 +9530,6 @@ async function invitePoolInner(list, admin){
         catch(err){ await setDoc(doc(db,'users',cred.user.uid),profile); }
         finally{ await signOut(pAuth).catch(()=>{}); }
         acc={id:cred.user.uid,...profile};
-        try{ await sendPasswordResetEmail(auth,p.email); }catch(e){ console.warn('reset email',e); }
         logAct('sup.add', poolName(p), `${p.email} · from the supervisor pool`, cred.user.uid);
       }
       await updateDoc(doc(db,POOL_COL,p.id),{uid:acc.id, invited:arrayUnion(poolSem), selected:arrayRemove(poolSem), lastInvitedAt:serverTimestamp(), updatedAt:serverTimestamp()});
@@ -9362,7 +9549,7 @@ async function invitePoolInner(list, admin){
     : arAt ? `The student proposals will be available to you from ${fmtWhen(arAt)}. From then, please sign in to Assign Supervisor, review the proposals and select the students you would like to supervise (as principal or co-supervisor):`
     : 'The student proposals will be released to you shortly — we will email you when you can select students. You can already sign in to check your access:';
   openRouteEmail(targets, targets.length===1?targets[0].name:`${targets.length} supervisors`, `Invitation to supervise – ${semesterLabel(poolSem)}`,
-    `Dear ${targets.length===1?studentFirstName(targets[0]):'colleagues'},\n\nYou are invited to supervise Master of Research students${targets.length===1&&poolSelDisc(done[0].p,poolSem).length?' in '+poolSelDisc(done[0].p,poolSem).map(discLong).join(' and '):''} at CIHE Australia in ${semesterLabel(poolSem)}.\n\n${accLine}\n${APP_URL}\n\nSign in with your email address. If this is your first time, you will receive a separate email to set your password — please check your junk folder if it has not arrived. You can also use "Forgot password?" on the sign-in page at any time.\n\nOnce students are allocated, attendance, CoC, thesis examination and appeals are managed in Supervision Hub (a separate system):\n${SUPERVISION_HUB_URL}\n\nBest regards,\n${myDisplayName()}`);
+    `Dear ${targets.length===1?studentFirstName(targets[0]):'colleagues'},\n\nYou are invited to supervise Master of Research students${targets.length===1&&poolSelDisc(done[0].p,poolSem).length?' in '+poolSelDisc(done[0].p,poolSem).map(discLong).join(' and '):''} at CIHE Australia in ${semesterLabel(poolSem)}.\n\n${accLine}\n${APP_URL}\n\nTo sign in, type your email address and press "Email me a sign-in link", then open the link we send you (check your junk folder if it has not arrived). You don't need a password. If your university uses Google accounts, "Sign in with Google" works too.\n\nOnce students are allocated, attendance, CoC, thesis examination and appeals are managed in Supervision Hub (a separate system):\n${SUPERVISION_HUB_URL}\n\nBest regards,\n${myDisplayName()}`);
 }
 
 /* ── Email supervisors in the pool (admin / ADR) ──
@@ -10302,7 +10489,7 @@ function slPoolChipsHTML(p){
   if(!on.length) return '';
   const adm=isAdminUser();
   return `<div class="sl-chips">${on.map(s=>{ const d=slDec(s,p.id), lbl=`${icon('i-list','ic-sm')}${esc((s.title||'Shortlist').slice(0,56))}${d?' · '+esc(SL_DEC[d.d]?.l||''):' · '+esc(slStatus(s).l)}`;
-    return adm?`<button type="button" class="badge badge-gray sup-chip" onclick="gotoShortlist('${esc(s.id)}')" title="On this ADR shortlist — open it">${lbl}</button>`:`<span class="badge badge-gray" title="On this ADR shortlist">${lbl}</span>`; }).join('')}</div>`;
+    return adm?`<button type="button" class="badge badge-gray sup-chip" onclick="gotoShortlist(${jsArg(s.id)})" title="On this ADR shortlist — open it">${lbl}</button>`:`<span class="badge badge-gray" title="On this ADR shortlist">${lbl}</span>`; }).join('')}</div>`;
 }
 
 /* ── Select the approved people in the pool; then add them to the semester (admin) ── */
